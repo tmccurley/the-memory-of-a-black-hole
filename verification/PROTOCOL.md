@@ -1,0 +1,7 @@
+# Diagnostic sequence
+
+The three manuscripts and all comparison outcomes were available at the start. This is a retrospective verification, with no external time stamp. The parent calculations and thresholds remain unchanged.
+
+1. Recalculate normalization, root interpolation and late waveforms. Reconstruct paired flare decisions, photometric slopes and contrast counts from the reduced integration file.
+2. Inspect the local mass derivative at the original endpoints. The unusually large dependence on combining reference subtraction with donor limiting motivated a replay along both final coarse trajectories. Sample the right hand side at each integer advanced time from 110 to 180, retaining the trajectory for all four instantaneous tests.
+3. After inspecting this diagnostic, run one sensitivity pair. Restart the final coarse A and B preparations at the existing checkpoint 110, disabling only the equilibrium subtraction flag on continuation. Keep the positivity limiter, face stencils, respective support, mass boundary, clock, earlier fields and both seeds fixed. Report the local and global balance, number loss through other faces, late and full fluences, signed shape discrepancy and transferred decisions. Compare on the original gates with no phase alignment. The change at 110 is diagnostic and cannot repair the prior trajectory. No alternate switch times, fine-grid retuning or selection by agreement.

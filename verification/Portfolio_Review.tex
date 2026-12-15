@@ -1,0 +1,67 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,booktabs,amsmath,graphicx,fancyhdr,microtype}
+\usepackage[top=.94in,bottom=.96in,left=.91in,right=.91in,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The Memory of a Black Hole | Computational review},pdfauthor={Project research record}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\textsc{The Memory of a Black Hole}}\rhead{\footnotesize Internal computational review}
+\lfoot{\small 14 December 2026}\rfoot{\small\thepage\quad/\quad 2}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}
+\newcommand{\heading}[1]{\par\vspace{5pt}{\large\bfseries #1}\par\nobreak}
+\newcommand{\ttl}[1]{{\LARGE\bfseries #1}\par\smallskip}
+\begin{document}
+\ttl{What changed in the driven-shell calculation?}
+\textbf{The large late mass defect and the failure of the coarse decision rule can be separated.}
+A restart greatly reduced the additional local imbalance. The received contrast barely changed, and the original decision still failed when a sloping background was allowed. Paper 2 now reports this sensitivity experiment in Section 4.1 and Appendix A.3.
+
+\heading{One intervention after the transition}
+The Eulerian code subtracts the equilibrium flux to hold the initial shell steady. It limits outgoing transport to avoid a negative density. On saved coarse states, applying both operations produced a much larger imbalance than either alone. We then evolved both histories again from their original $110M$ checkpoints through $180M$. Only equilibrium subtraction was disabled after restart. The limiter, probe, previous fields and history-specific grids were retained.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Diagnostic & Original coarse & Modified coarse\\
+\midrule
+Change in differential mass residual, $v/M=110$ to 178 & $+0.285595M$ & $+0.000151M$\\
+Total differential residual at $v=178M$ & $+0.283951M$ & $-0.001493M$\\
+Received energy ratio $E_B/E_A$, $165\le U/M\le178$ & 2.037063 & 2.036463\\
+A margin with quadratic background, in peak units & $-0.0011444$ & $-0.0011445$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\centerline{\includegraphics[width=.97\linewidth]{restart.pdf}}
+{\small The residual is enclosed mass change minus integrated physical flux, differenced B minus A. The dashed curve on the right magnifies the change in the signed contrast by 500. The two panels use different clocks. Radiation received at $U$ need not have encountered the shell at the same numerical value of $v$.}
+
+\heading{What this rules out}
+The late change in the contrast was 0.0707\% of its original coarse $L^2$ norm. Suppressing this late imbalance alone did not restore the fixed particle decision. The original coarse-to-fine difference was 12.1\% of the coarse norm. Earlier errors remain, and about 7\% of the modified A population still left through boundaries other than the inner cut. A stability estimate and matched refinement with consistent transport are needed before quoting a continuum uncertainty.
+\newpage
+\ttl{Which results can be reproduced?}
+The common archive separates a propagation experiment, a dynamical calculation and a photometric analysis. Only the first and third use telescope data. They share the 2024 measurements and therefore cannot count as independent confirmations.
+
+\heading{Paper 1 \quad Static geometry and infrared timing}
+The ray, timing and statistical scripts regenerated all 33 reference tables within the comparison tolerances. A separate least-squares calculation reproduced all 96 prescribed-flare decisions. Each of 24 blocks at each position supplied one background for two alternative synthetic injections.
+
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Background & Correct labels & Both labels correct & Equal-date accuracy\\
+\midrule
+Sagittarius A$^*$ & 24/48 & 0/24 & 0.500\\
+Field star & 41/48 & 17/24 & 0.852\\
+\bottomrule
+\end{tabular*}
+\end{center}
+The two counts answer different questions. Choosing the same geometry twice on one source background earns one correct label but fails to distinguish the alternatives. The reported 13.76\% power at 5\% size refers to a specified Gaussian source law and an emitter at nine gravitational radii. It is a separate model calculation.
+
+\heading{Paper 2 \quad What the refinement checks establish}
+The evolved moments use $4\pi^2f$ after angular integration. The manuscript now displays this normalization. An integration at five radii reproduced the equilibrium loads to $3.0\times10^{-14}$ in relative error. The code already included the factor. Refitting the records through $75M$ gave transition separations of $(2.67532,2.71971,2.72456)\times10^{-6}$ on the three grids. The fine Eulerian and particle late ratios were 2.18073 and 2.34523. Their signed contrasts had cosine 0.999908 with an 8.27\% relative norm discrepancy. Aligned waveforms need not agree in amplitude.
+
+\heading{Paper 3 \quad What the camera comparison measures}
+A different implementation using third differences to remove a quadratic recovered 18/19, 24/28 and 20/25 lower-count order choices from the reduced integration table. The pooled count is 62/72. Equal weighting of the dates gives 0.868, with the original block interval $[0.791,0.937]$ conditional on the observed dates and selection. This statistic measures interband agreement. It cannot establish an intrinsic direction of time.
+
+On April 7 the 532 matched high-count integrations gave $r=0.96656$. The fitted slope 2.1931 divided by the transferred slope 5.3784 gives 0.40777. The curves agree in shape while the transferred amplitude fails. The original calibration stopping decision stands. This review did not reprocess the detector ramps.
+
+\heading{Release status}
+{\small Thomas McCurley directed the project. OpenAI ChatGPT (Codex) performed this internal review, including the calculations, figure and text. The record does not certify human verification or external replication. The project remains private. The archive includes a review log, replay commands and the source for this note in \texttt{verification/}.}
+\end{document}
