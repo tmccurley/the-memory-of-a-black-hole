@@ -1,0 +1,35 @@
+Static shell experiment, revision 2
+Reference inputs and replay boundary
+
+Original Static_Shell_Replay.zip
+SHA256 353cda0248ae4846c45e49d6727e7d1543c21e263e1b9f4a5eb92ec2035e6745
+Stage52_Light_Curves.csv
+SHA256 e07a14d2803270e95f036e08529807b2bf4857c3607349a1a423404da73b62d5
+
+The original release manifest was checked before revision. A fresh working copy
+was used for numerical replay. All 29 original CSVs were compared with the
+original results. The additional radius calculation was run twice. The v2
+comparator verified the 31 tables against the newly generated results. The
+runs of the added calculation included the two original source laws and the
+separate-component construction. The four Matplotlib figures agreed pixel
+for pixel when rendered with PyMuPDF at 144 dpi. The rerun of crosscheck.py
+matched CROSSCHECK.txt. These are internal, AI-assisted calculations.
+
+The 5356-row input is custom photometry. The analysis uses 4900 scheduled
+integrations from the three 2024 visits. The 4834 usable F210M source values
+give 4722 complete curvature stencils. Pulse comparisons use 4506 common
+rows in 24 complete blocks after the within-block measurement mask.
+The formal errors omit some calibration uncertainties. The synthetic models
+condition on the actual masks and do not repeat detector flagging or fitting.
+
+The source geometry test held the variability scale in direct flux units and
+the empirical masks fixed. Radius powers use an inversion of the Gaussian
+likelihood distributions. The finer grid is a numerical sensitivity check.
+The reported difference is in probability units. Multiply by 100 for
+percentage points. The standard table uses three simulation steps per cadence.
+No detector-level reduction, stability calculation or time-dependent numerical
+evolution was performed in this replay.
+
+Verifier output
+31 CSV files compared. Geometry, timing, likelihood, transfer, paired-flare and radius checks passed.
+Maximum absolute probability change on temporal refinement: 3.478299893211467e-05
