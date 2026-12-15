@@ -1,0 +1,40 @@
+# Stage 51 table guide
+
+Read visits as strings with leading zeros. Blank entries mean unavailable or inapplicable. When reading the combined light curve with pandas use `.eq(True)` on Boolean columns that include blanks. Keep the unit, channel pair and sample together. An aperture change can be negative. No cross-date luminosity or color calibration was performed.
+
+## Stage51_Light_Curves.csv
+
+There are 5,461 paired records. Use (visit, segment, integration_number) as a unique key. In 2024 IDs span a visit. In 2023 they restart within each exposure. Window and cell are zero based across a visit. The short and long mission clocks, nominal overlap and midpoint offsets follow COLUMNS.md. Stage 51 keeps all 2024 Stage 50 columns. The original scored, eligible, window_ok and selection fields belong to the historical O-only comparison.
+
+- `SW` is the short source, an alias of short on both date types. The control is star. In 2024 `O` aliases long and `C1` is its inherited comparison star. A and B are new source sums and D is the new control on C1. The unit is differential aperture µJy. `*_err` is a conditional positive error if supplied. `*_valid` gives individual usability. For SW and O use short_valid and long_valid.
+- A, B and D use suffixes pixels (pipe-separated x,y in pixel order), why0 and why1, late_sat (number of distinct pixels flagged saturated after group 3), step (larger of two Z values), ref (visit zero), motion, field, corr and unc. The last five are in aperture µJy. Corrected equals unc plus corr, where corr is motion minus field. SW_corr equals minus short_corr to express its additive sign. The old O_corr is the centered additive Stage 50 correction. Offsets disappear after projection.
+- For new pairs, why bits 1 through 128 are native OR flags on groups 1 to 3, including 1 do not use, 2 saturation and 4 jump. Add 256 for bad static calibration, 512 for Z above 7 and 1024 for invalid rate, error or step. Both pixels must have zero mask and reg_ok must be true. See columns47.md for the older why0 through why3, which use different bit positions. The long first-read proxy is DN/s.
+- September uses position-specific short and long changes in aperture DN/s. `L23` and `R4` are the source and comparison long changes. See long_valid, long_reason, R4_valid, R4_reason, pixel_ids, R4_pixels, dq23, veto23, R4_dq and R4_veto. The inherited adjacent_scale_DN_s includes source variation. Short star and target use their own pixel strings, reason, validity, DQ OR and propagated error. sw_dx and sw_dy in 2023 are gradient coefficients in pixels. sw_field is the fitted DN/s offset. The SW zeroes are in apertures23.csv. No short measurement is assigned on P4.
+- `candidate_SAMPLE` is the joint pre-completeness ID mask. `use_SAMPLE` selects all rows entering a scored window for that sample. grid includes only scheduled full slots and, in September, candidate rows during the first 12 minutes of each dwell. September cell = −1 denotes a tail. In all cases require whole_lw and whole_sw as well. `level` is the original Stage 50 long-only window brightness in µJy. The dominant and bright fields have no scientific meaning in September and are stored as false there.
+
+## Stage51_Window_Results.csv
+
+One record per (day, sample, window, x, y). To use the main comparison select sample OA, x SW, y O or A, pair_ok true. For outside use dominant false. For the fainter outside subset also use bright false. Use `sample` as a column name, not the pandas sample method.
+
+| Sample | Membership before completeness |
+|---|---|
+| O, A, B | SW and the named long measurement |
+| OA, OB, OAB | SW and every named long measurement |
+| OAfield, OBfield | As above plus star, C1 and D |
+| Sep, SepField | SW and L23, adding star and R4 for SepField |
+
+Within each sample, source comparisons and extra pairs use the identical selected IDs. If a nonrequired comparison is incomplete on those IDs its whole pair window is missing. Use the field samples for direct comparisons of controls. In September segment = window + 1. No cross-dither trend is fit. The new 2024 window metadata use position 0 and no segment because windows may cross segment boundaries.
+
+- `ok` is window completeness. `pair_ok` includes availability of both quantities. eligible counts pre-completeness IDs. min_cell is the smallest cell count. ids gives selected ID count. Sum counts only once per slot, without duplicating pairs.
+- K, E1 and E2 are signed cross-product, x energy and y energy divided by three. Units are the product of the two native aperture scales. r is the within-window normalized dot product. fraction is signed K divided by that pair's full-sample K sum, not the share within a later subset. Recompute pooled r as sum(K) divided by sqrt(sum(E1) times sum(E2)). Do not average the individual r values. formal1 and formal2 are propagated error energies on each side when available.
+- smooth_K and smooth_E1 use the centered fitted component, also divided by three. ntrain and slope give eligible training count and fitted coefficient. loss is the squared transfer error divided by three. September never fits the transfer. Read the report for the projection and training equations.
+
+## Results directory
+
+- summary.csv gives all pooled estimates, valid counts, positive K counts, conditional 95% bounds and invalid replicates. Display intervals only for at least three slots. full, outside, dominant, faint, out_faint and out_bright retain the same 2024 selector. September reports full and positions P1 to P4. slow and fast are descriptive ratios of summed cross-product to summed predictor energy. slope_med summarizes the test-specific slopes. delta_loss is loss minus mean E2. Positive gain is beneficial. max_slot and r_drop remove the largest absolute K. Very small samples, control coefficients and one-slot drop estimates require caution.
+- paired.csv gives differences with the same draws, including gain differences in percentage points. field_contrasts.csv compares the source with control pairs on identical field subsets. Intervals are unadjusted sensitivities. The seed is YYYYMMDD + 51, with 20,000 draws of four scheduled slots per block. Only conditional time sampling is represented.
+- cells.csv stores member counts, means and signed residuals. coverage.csv gives window additions and losses relative to native O, by date and subset. checks.csv reports ID and polynomial verification.
+- candidates.csv reports initial DQ-only geometric screening with original eligibility. The slope is unconverted summed DN/s versus the proxy. maps.csv gives native stamp locations, masks, clean fraction, median rate, gradients, and per-pixel DN/s regression on the proxy. response.csv uses all integrations by proxy bin (lo, hi], also the full (0, 70000] bin. Slopes there require at least 20 common rows with O and use aperture µJy per 1000 DN/s. Counts overlap across flag types. D's row is a control.
+- localization.csv gives all pixels with at least one complete recalculated slot, after an additional pixel-specific intersection on outside OAfield. Only those with at least eight are plotted. The field map has the same mask as the source. No multiple-testing significance is attached to a spatial maximum.
+- attenuation.csv gives model predictions for scaled A with added independent noise power, response_test.csv the fixed-row nonlinear sensitivity with full slope refit. dependence.csv reports same-detector partial r removing a linear SW fit, additive correction correlation and cross-products.
+- finer.csv and finer_slots.csv document the post-inspection shorter contrasts on the common field sample. For cell_line, terms is the summed degrees of freedom after fitting a line in each cell. For same and next it is overlapping triple count. In next_minus_same the r field is a paired difference. xy, xx and yy are unnormalized sums. apertures23.csv records the September WCS predictions, fitted positions, aperture support, registered counts and position medians. The per-date series figures show unbinned measurements. All output tables can be reproduced offline.

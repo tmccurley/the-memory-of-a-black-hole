@@ -1,0 +1,66 @@
+THE MEMORY OF A BLACK HOLE | STAGE 51
+Independent long-wave photometry and broader observational tests of shared near-infrared fluctuations
+
+Continue the astrophysics investigation using the attached Stage51_Handoff.zip. Read the included Stage50 reports, decision, review and source archives. This is an observational research stage, not an audit or a repeat of the same statistical test without new measurement information.
+
+RESEARCH DIRECTION
+
+Determine whether the correlated short-time-scale 2.1 and 4.8 micron structure observed in Sagittarius A* persists when the 4.8 micron light curve is measured from different detector pixels, and whether the same behavior occurs in another observing episode. Keep an open mind: if the measured data reveal a more informative scientific question, pursue it and explain the change. Favor actual observations, interpret imperfect data carefully, and do not require unattainable calibration perfection before doing substantive analysis.
+
+CURRENT, VERIFIED CHECKPOINT
+
+Stage 50 studied JWST/NIRCam F210M (2.1 micron) and F480M (4.8 micron) on March 21, April 5 and April 7, 2024. It used six two-minute cells per 12-minute window and independently removed a quadratic from each camera. The correlation of the residual vectors outside the brightest 96-minute run selected from F480M was:
+
+March 21: r=0.283, conditional within-night interval [-0.037, 0.568], 22 windows.
+April 5: r=0.359, interval [0.209, 0.514], 37 windows.
+April 7: r=0.462, interval [0.327, 0.614], 38 windows.
+
+The two April dates offer the clearer source-versus-field-control contrast; March is less decisive. The excluded run still accounts for a large portion of the total signal. Outside does NOT mean quiescent. The report's later smooth-component calculation found reductions in long-wave squared residual error of 7.9%, 12.0% and 20.3% using contemporaneous short-wave measurements, with notable uncertainty on March. The independent Stage50 review reproduced the numerical study and explored two post-inspection controls. Excluding more of the flare neighborhood leaves the April residual correlation positive. Learning the smooth-to-residual scaling with the dominant interval excluded from training yields reductions of about 7.3%, 12.8% and 20.1%. These are exploratory checks, not fresh confirmations or causal forecasts.
+
+The historical Stage 47 response acceptance criterion for the provisional four-pixel F480M estimator was not met (0.832 versus a 0.850 lower bound). Keep that decision intact. Repeated positive correlations do not retroactively validate absolute flux calibration. Stage 49's proposed universal rise-versus-decline asymmetry remains unsupported. These studies do not measure carrier phase or demonstrate gravitational memory.
+
+INPUTS AND EXACT DEPENDENCIES
+
+The attached ZIP contains Stage50_Reproducibility.zip (all Stage50 source measurements, 2.1 micron calibrated cutouts, masks, time tables, full analysis and results), Stage50_Review_Package.zip (independent verification and additional controls), Stage50_Observational_Report.pdf, Stage50_Review.pdf, Stage50_DECISION.md, and Stage45_Reproducibility.zip.
+
+IMPORTANCE: Stage50 is fully self-contained for reproducing its reported analysis, BUT its long1.npz etc. under Stage50/data contain the F480M integration timing arrays only. A new spatially independent F480M detector extraction requires Stage45's archived NRCBLONG detector stamps, calibration maps, group flags and reduction code, or acquisition of those same original public telescope products. Stage45_Reproducibility.zip has been included specifically for that purpose. Do not infer detector pixels from the Stage50 light-curve CSV alone. Verify the files are present and read the historical reduction/provenance documentation.
+
+The three fixed-pointing visits already have Stage45 and Stage50 photometric products. Other published JWST observations in 2023 may offer additional episodes, but they use dithered pointing and different cadence. Candidate dates in the published 2023-2024 campaign are April 13 and 16, 2023, and September 22, 2023 (both bands). April 18, 2023 is not a full two-band target in the published observing table. Verify actual public products, timestamps and usable field geometry before committing; see SOURCE_LEADS.md. Additional data acquisition is authorized. Do not count different publications of the same measurements as independent observations.
+
+RESEARCH TASKS
+
+1. Establish a small, scientifically motivated set of spatially independent F480M measurements.
+
+Inspect the actual Stage45 read cubes and quality maps. Identify one practical, higher-sensitivity measurement using pixels disjoint from the originally used four-pixel footprint. If possible create a second spatially independent alternative or a robust same-support negative control. Document exact pixel locations, any overlap with older twelve-pixel wing sectors, background subtraction, field-motion treatment, usable early read groups, saturation/jump flags and count-dependent response. Do not choose an aperture to maximize correlation with F210M or agreement with a desired astrophysical result. Keep effective read/time support comparable across extracted F480M measurements.
+
+A spatially disjoint measurement on the same detector is not a wholly independent instrument. Quantify shared upstream corrections and the possibility of correlated read noise. A faint signal may be measurable only with a noisy sector; report the response and noise limitations rather than declaring it automatically unusable or perfectly calibrated.
+
+2. Recompute one honest matched-sample two-band analysis.
+
+Retain the original nonoverlapping 12-minute windows, six two-minute cells, quadratic projection, and long-wave-only selection of the brightest contiguous eight windows when analyzing the 2024 fixed-pointing dates. Require common integration IDs and appropriate exposure containment. On EXACTLY the same scored rows report the original provisional F480M series and new spatially separate F480M series against the same F210M source, then compare their differences. Track newly recovered and lost windows, effective aperture throughput and measurement errors. Report K, residual energies, normalized r, positive K counts, individual window contributions, whole-visit and outside-run results, and matched comparison stars. Avoid comparing differently selected samples as if only the detector pixels changed.
+
+Use at least one control for correlated field residuals, and inspect the faint signal-to-noise regime carefully. Sensitivity checks may include removing the brightest window or expanding the fixed excluded interval, but avoid searching flare boundaries for a stronger effect. Carry uncertainty from within-visit temporal dependence and from plausible calibration/selection changes. Do not treat thousands of integrations from a single event as independent observing nights.
+
+3. Examine the smooth-to-residual relationship on the new measurement.
+
+Stage50's transfer is a contemporaneous description, not an independent physical spectrum. Test whether a single aperture scaling inferred from smooth changes predicts the residual relationship when neighboring and dominant-interval windows are excluded from training. Repeat on the spatially separate F480M measurement and field controls. Report signed gain and error changes, visit by visit. If the relationship fails on independent pixels, investigate whether the failure is consistent with noise, detector response or genuinely different temporal structure. Do not add a brightness-dependent rule merely to improve a fit unless the observations supply a clear new motivation.
+
+4. Add another genuine observing episode if practical.
+
+Prefer a genuinely different date, using published 2023 NIRCam program 2235 observations or another verified usable dataset. Inspect the 2023 April and September candidates, available F210M/F480M pipeline products, registration, readout method, extraction footprint and independent control sources. The 2023 data are dithered, so do NOT blindly impose the 2024 12-minute grid or treat detector positions as one stable pixel series. Establish a natural analysis interval and matched time support from the actual observation. Compare the scientific quantity conceptually while documenting sampling differences. If acquiring or reducing the other visit would consume most of the stage, finish the measurement-rich 2024 study and specify the precise remaining acquisition step. Do not turn the work into another feasibility-only report.
+
+5. Follow the actual observations where they lead.
+
+A recurring outside-flare correlation would strengthen the observational description, but it might arise naturally from a common synchrotron component. If the measurements reveal a change in noise properties, spectral variability, interband response, or event morphology that is better supported than a simple correlation, pursue one focused extension and distinguish it from the original question. Record what was exploratory and what was decided before inspecting the specific outcome. A negative or mixed result is substantive if the measurement demonstrates what the source or detector does and why.
+
+INTERPRETATION REQUIREMENTS
+
+The published 2025 JWST study already found correlated two-band emission, spectral loops, and second-scale delays across seven epochs. Do not claim priority for ordinary interband correlation. The possible extension here concerns common *detrended* temporal structure beyond dominant flares and its persistence under detector-independent pixel choices. Correlations in intensity do not demonstrate a second emission component, spectral color in a physically calibrated aperture, a time delay, or gravitational phase memory. Neither the original theoretical photon-shell study nor the historically stopped forecasting method is being validated here.
+
+Preserve the distinctions among: telescope data; upstream reduction; new AI-generated photometry; simulation-based sensitivity; prior published findings; and exploratory conclusions. Note that separate code checks are not student replication or external peer review.
+
+DELIVERABLES
+
+Produce Stage51_Observational_Report.pdf, Stage51_Light_Curves.csv, Stage51_Window_Results.csv, DECISION.md and Stage51_Reproducibility.zip. Include measured integration-level fluxes and flags for each estimator, a detailed per-visit matched sample, pixel/quality maps, source and control light curves, monochrome figures with distinguishable markers and line styles, exact numerical summaries, analysis scripts, source citations, checksums and a working offline replay. State exactly which parent archives remain required if the release is not standalone.
+
+Use readable scientific language and enough mathematical detail to make the test independently reproducible. If preparing a manuscript, use AASTeX 7.0.1, but the observational report and calculations take priority. Attribute the observing teams and AI contributions accurately. End with the supported scientific result, its specific uncertainty, and a considered next research direction. Do the observational work in this stage, not merely propose it. No requirement to obtain a positive signal, meet an arbitrary calibration threshold, or produce a perfect solution.
