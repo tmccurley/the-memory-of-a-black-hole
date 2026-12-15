@@ -1,0 +1,425 @@
+% Static geometry and conditional sensitivity. Build with pdfLaTeX, BibTeX, pdfLaTeX three more times.
+\documentclass[twocolumn]{aastex701}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[english]{babel}
+\hypersetup{hidelinks,pdftitle={Can Unresolved Infrared Light Curves Distinguish Two Black Hole Geometries?},pdfauthor={Thomas McCurley}}
+\setlength{\emergencystretch}{1.5em}
+\journalinfo{}
+\shorttitle{Distinguishing two black hole geometries}
+\shortauthors{McCurley}
+\newcommand{\sg}{Sgr~A$^{*}$}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\uj}{\ensuremath{\mu\mathrm{Jy}}}
+\newcommand{\br}{\beta_{\mathrm{eff}}}
+\newcommand{\dem}{\mathrm{em}}
+\newcommand{\mc}{M_{\rm c}}
+\newcommand{\mt}{M_{\rm t}}
+\newcommand{\Tr}{\mathsf{T}}
+\begin{document}
+
+\title{Can Unresolved Infrared Light Curves Distinguish Two Black Hole Geometries?\\
+A Static Photon Shell on the JWST Observing Schedule of Sagittarius A$^{*}$}
+\correspondingauthor{Thomas McCurley}
+\author{Thomas McCurley}
+\affiliation{Independent Researcher}
+\email[show]{tcmc921@gmail.com}
+\lefthyphenmin=3 \righthyphenmin=3
+
+\begin{abstract}
+A second pulse from an unresolved black hole could be another episode of emission or a delayed image of the first. We compare a Schwarzschild black hole with a static, transparent Einstein--Vlasov shell surrounding a smaller hole at the same total mass. In this deliberately massive shell, rays that would otherwise be captured can return to the observer. For a face-on source at nine gravitational radii and the mass of Sagittarius A$^{*}$, the leading additional images arrive 1251.5 and 1252.9~s after the direct image and carry 1.032\% of its fluence. For the computed image sum, a change in the emitted light curve smaller than 1.20\% of its peak absolute fluctuation can exactly conceal the difference. A timing statistic evaluated on 4834 measurements at 2.1~\um\ with the James Webb Space Telescope changes sign between visits. When we add a prescribed flare propagated through each geometry to the same measurements, a comparison of the predicted profiles distinguishes both cases in 0 of 24 source intervals and 17 of 24 field-star intervals. For a specified Gaussian variability law, even the optimal test on these schedules has 13.76\% power at 5\% size. At this radius, power cannot exceed 21.91\% for any fixed mixture of two specified independent components. Moving the emitter to six gravitational radii raises the power for the original law to 23.94\%. The data show no consistent signal at the predicted delays and provide little leverage to exclude these images under the assumed conditions.
+\end{abstract}
+
+\section{Introduction}
+
+A delayed image can carry a small fraction of the light from a flare to the observer long after the primary image arrives. If the images are unresolved, the extra flux adds to whatever the source emits in the meantime. Even with a known lens geometry, identifying that contribution requires some information about the intrinsic variability. We ask how small a change in emission can compensate for a change in propagation, and how well one could distinguish the geometries if the statistical properties of the emitter were known.
+
+Static configurations of massless collisionless matter provide a useful example \citep{Shell,Hole}. A shell surrounding a black hole can separate two unstable circular null orbits. In such a metric part of the radiation that would be captured by a vacuum black hole returns to the observer. Multiple images and their delay structure in spacetimes with more than one photon sphere have been studied by \citet{Multiple} and \citet{Delay}. The difficulty for photometry is that the images are superposed. Intrinsic temporal correlations can obscure secondary peaks \citep{Absence}. Observations with different angular weights could help separate the paths \citep{Wong}.
+
+Our example places nearly 45\% of the gravitational mass in a compact shell. Holding the total mass fixed leaves all exterior paths identical to those in vacuum. This separates the effect of returning rays from an overall change in the gravitational time scale. We use the infrared measurements of Sagittarius A$^{*}$ (\sg) by \citet{JW} to specify the sampling and to measure the fluctuations against which the additional paths would have to be distinguished. No evidence for such a shell at \sg\ is assumed.
+
+With an arbitrary emission history we can construct identical records in the two geometries. With a prescribed flare we can ask whether the difference between its two predicted profiles survives on a measured background. Between these cases lies the usual observational problem, in which a model for the source specifies probabilities for different histories. We calculate the power of the best possible test for particular choices of those probabilities. This last calculation concerns the design of the experiment. The data themselves allow us to check some of the assumptions on which it depends. We had studied all three visits before specifying the timing test. The flare experiment and the likelihood calculations followed the timing result and use the same visits.
+
+\section{Light paths through a static shell}\label{sec:optics}
+
+\subsection{The equilibrium as a propagation benchmark}
+
+Use $G=c=1$ and let $\mc$ and $\mt$ denote the central and total gravitational masses. We require two properties of the example. The matter must lie between two unstable circular null orbits, and the inner potential barrier must be higher than the outer one. Light can then enter the intervening region and escape again. A vacuum black hole of mass $\mt$ provides a comparison with the same exterior metric and no such returning branch.
+
+We use the bound part of a massless collisionless distribution with an angular momentum cutoff and a cutoff in Killing energy (Appendix~\ref{app:metric}). The cutoffs confine the occupied orbits to a narrow radial interval. This choice produces both barriers with an appreciable range of returning impact parameters. We have not optimized their separation or the received flux over equilibria. The emitter is exterior to the matter and has negligible gravitational influence. Propagation is transparent and incoherent in the geometric-optics limit.
+
+The equilibrium gives $\mt/\mc=1.8170175$. Setting $\mt=4.297\times10^6\,M_\odot$ \citep{Orbit} gives $\mc=11.6481$~s and $\mt=21.1648$~s in geometrical time, using $GM_\odot/c^3=4.92549~\mu{\rm s}$. About $1.93\times10^6\,M_\odot$ of the total gravitational mass lies outside the central vacuum region. The mass is a scale for the calculation. The distribution of that mass is hypothetical.
+
+A stationary solution of the field equations \citep{Hole} need not be stable. We hold the distribution fixed throughout each visit and over the path histories of the arriving light. An evolving distribution could change the delays or remove a branch of images during the propagation of a single pulse. Our results apply only while one transfer function describes the record. The calculation addresses the optical consequences of an equilibrium and supplies no estimate of its lifetime.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{figures/optics.pdf}
+\caption{Propagation through the equilibrium shell. (a) The solid curve gives the shell potential, the dashed curve the vacuum potential at the same total mass. Shading marks the matter. The dotted level $b_o^2/b^2$ crosses the inner barrier after clearing the outer one. (b) The direct image and next six orders following a point flash at $9\mt$, viewed from the pole. Filled circles are present in both metrics. Open triangles mark images that return through the shell. Two images at about 21 minutes nearly coincide horizontally. The calculation includes orders through eight. Plotted with Matplotlib using code generated with ChatGPT (Codex).}\label{fig:optics}
+\end{figure*}
+
+\subsection{Two critical impact parameters}
+
+In units of $\mc$, write the static solution as
+\begin{align}
+ \dd s^2&=-A\,\dd t^2+F^{-1}\dd r^2+r^2\dd\Omega^2,\\
+ F&=1-2m/r,\qquad B=\sqrt{A/F}.
+\end{align}
+We integrated the field equations for the bound distribution (Appendix~\ref{app:metric}). Matter extends from $r=4$ to $4.955014$. Inside, $A=k^2(1-2/r)$ with $k=0.589462$. Outside, $A=1-2\mt/r$, exactly the metric of the equal-mass vacuum comparison. The maxima of $A/r^2$ at $3$ and $3\mt$ have respective critical impact parameters
+\begin{equation}
+ b_i=3\sqrt{3}/k=8.81508,\qquad
+ b_o=3\sqrt{3}\mt=9.44150 .
+\end{equation}
+An inward ray from outside with $b_i<b<b_o$ passes the outer maximum and turns before capture by the central hole (Figure~\ref{fig:optics}). In vacuum it would be captured. All rays turning outside the outer maximum have identical trajectories in both spacetimes. In particular the strongest delayed image cannot distinguish the two.
+
+For parallel rays incident from infinity, the fraction of the vacuum capture area occupied by this annulus is
+\begin{equation}
+ \frac{\pi(b_o^2-b_i^2)}{\pi b_o^2}
+ =1-(b_i/b_o)^2=0.1283 .
+\end{equation}
+This area measures the change in which rays escape. The fluence from a localized source depends instead on which of those rays reach a particular observer and on the angular magnification of each image.
+
+For a source at $r_s$ and angle $\beta$ to the line of sight, set $Q=1-b^2A/r^2$. The conserved impact parameter is angular momentum divided by energy at infinity. The null constraint gives the following positive path elements
+\begin{equation}\label{eq:rays}
+ \frac{\dd \phi}{|\dd r|}=\frac{B b}{r^2\sqrt Q},\qquad
+ \frac{\dd t}{|\dd r|}=\frac{B}{A\sqrt Q}.
+\end{equation}
+To the outward integral from $r_s$ to infinity add twice the integral from the turning point to $r_s$ for initially inward rays. Subtract the common radial flight time on the outward leg. Solve for total swept angle $\phi(b)=n\pi+\beta$ for even $n$ and $n\pi+\pi-\beta$ for odd $n\ge1$. Differences from the direct time give the delays.
+
+For isotropic emission in a static frame, $\sin\alpha=b/b_{\max}$ with $b_{\max}=r_s/\sqrt{A_s}$. Mapping the emitted solid angle into the solid angle at infinity gives
+\begin{equation}\label{eq:jac}
+ w=\left|\frac{\dd\cos\alpha}{\dd\cos\beta}\right|
+   =\frac{b}{b_{\max}^2\sqrt{Q_s}\sin\beta\,|\phi'(b)|}.
+\end{equation}
+Weights below are divided by the direct weight. For an equatorial circular emitter viewed from the pole every ray reaching the observer has zero angular momentum about the orbital axis. The Doppler and redshift factors are then common to the rays. At other angles we only calculate instantaneous static examples. An inclined moving source would require separate Doppler factors and a time-dependent transfer.
+
+\subsection{Predicted arrival times}
+
+The fiducial radius $r_s=9\mt$ is motivated by infrared flare astrometry \citep{Orbit}. We fixed it internally before examining the lag statistic on previously studied visits. It is not a size estimate for these particular JWST flares. Table~\ref{tab:images} gives the first arrivals. The sweep angle on the returning branch has a minimum of 10.47739~rad. For $\beta=90^\circ$, the first accessible order has $\phi=7\pi/2$. Two roots on opposite sides of the minimum yield a 1.377~s separation, well below the sampling interval. Together they give 1.0321\% of the direct fluence. Summed through order eight, all extra paths give 1.1371\%. The ordinary delayed images sum to 3.9981\%.
+
+\begin{table}[t]
+\centering
+\caption{First arrivals for $r_s=9\mt$ and $\beta=90^\circ$\label{tab:images}}
+\begin{tabular}{lrrr}
+\toprule
+Path & $b/\mc$ & Delay (s) & Fluence (\%)\\
+\midrule
+Direct & 18.0827 & 0 & 100\\
+Exterior 1 & 10.2299 & 520.515 & 3.8638\\
+Exterior 2 & 9.4727 & 874.455 & 0.1286\\
+Exterior 3 & 9.4428 & 1220.300 & 0.0055\\
+Return 3, inner & 8.8914 & 1251.532 & 0.3818\\
+Return 3, outer & 9.2219 & 1252.909 & 0.6503\\
+\bottomrule
+\end{tabular}
+\tablecomments{The extra paths traverse the matter twice. The suffix distinguishes the two sides of the minimum deflection. Digits describe the fixed numerical problem. Uncertainties in geometry dominate the timing precision in a physical application.}
+\end{table}
+
+At $6\mt$ and $12\mt$ the pair carries 1.80\% and 0.71\% of the direct fluence, with arrivals near 1158 and 1338~s. At $9\mt$ the two order-three roots merge at $\beta_c=4\pi-\phi_{\min}=119.69^\circ$ and disappear for larger angles. A circular orbit viewed at inclination $i$ to its axis reaches $\beta=90^\circ+i$ on the far side. It first touches this fold at $i=29.69^\circ$. The point-source magnification diverges there. For static strips centered on the fold and uniform per unit solid angle, integrating Equation~(\ref{eq:jac}) gives finite pair fractions of 8.18\%, 3.62\% and 2.53\% for half-widths of $1^\circ$, $5^\circ$ and $10^\circ$.
+
+To isolate the effect of source size away from the fold, consider a strip at $9\mt$ spanning $85^\circ\le\beta\le95^\circ$ that flashes simultaneously in the static time coordinate. Since $\dd t/\dd\phi=b$ and $\phi=4\pi-\beta$, both returns arrive earlier from the larger-$\beta$ edge. The two branches overlap in arrival time. Together they span 19.80~s on a common clock, compared with 1.377~s for the central point and 18.24~s between JWST samples. The direct image itself spans 36.73~s. These are geometric arrival ranges before exposure averaging. We retain the face-on point source for the timing test.
+
+\section{Distinguishing the metrics with an unknown input}\label{sec:blind}
+
+Let $x$ be the emission history in direct-image units, expressed on the observer's clock. For one band write
+\begin{align}
+ y_j&=g W (I+K_j)x+Z\eta+\epsilon ,\label{eq:obs}\\
+ (K_jx)(t)&=\sum_{k\ne0}a_{jk}x(t-\tau_{jk}).
+\end{align}
+Here $a_{jk}=w_{jk}/w_{j0}$, the $\tau_{jk}$ are delays, $W$ describes exposure averaging and sampling, $g>0$ is a gain, $Z\eta$ a smooth background, and $\epsilon$ measurement error. 
+
+Subscripts 0 and 1 refer to vacuum and shell. We now ask whether a single noiseless record determines $j$ when the input is free. For bounded inputs, the induced supremum norms for the face-on sum at $9\mt$ through order eight satisfy
+\begin{align}
+ \|K_0\|_\infty&\le0.039982,\qquad
+ \|K_1\|_\infty\le0.051353,\\
+ \|K_1-K_0\|_\infty&\le0.011371 .
+\end{align}
+
+For either hypothesis the inverse is the convergent series $\sum_{n\ge0}(-K_j)^n$. If nonzero input $x_0$ produces a given record in vacuum, the input
+\begin{align}
+ x_1&=x_0-(I+K_1)^{-1}(K_1-K_0)x_0 ,\\
+ \frac{\|x_1-x_0\|_\infty}{\|x_0\|_\infty}
+ &\le\frac{0.011371}{1-0.051353}<0.0120
+ \label{eq:ambiguity}
+\end{align}
+produces exactly the same record through the shell. Any subsequent common measurement operator preserves the equality. The reverse construction exists as well. Both transfers are bijections on the space of bounded signed histories, so their ranges agree even before fitting a gain or background. The bound in Equation~(\ref{eq:ambiguity}) is sufficient for the specified transfer. It need not be the smallest input change capable of matching finitely sampled data. The calculation concerns signed deviations from an unknown reference. For bounded histories with unrestricted constant background a sufficiently large steady level can keep the total emission positive. A known absolute baseline or independently constrained emission history would change the problem.
+
+A second wavelength supplies a second view of the received radiation. For co-spatial isotropic emission and a common achromatic transfer $T=I+K$, both input histories can be transformed by the same inverse construction. In particular a fixed proportionality between the bands is preserved. In the frequency domain the intrinsic cross spectrum is multiplied by $|\widetilde T|^2$, which preserves its phase wherever the spectrum and transfer are nonzero. This statement assumes that differing exposure responses have been accounted for. A physical restriction on the joint emission process could add information. An uncalibrated second band alone does not supply the signal before propagation.
+
+\section{A timing test on JWST observations}\label{sec:data}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/light.pdf}
+\caption{JWST data from 2024. (a) Differential F210M aperture photometry, with a separate vertical scale for each visit and no replacement of missing values. (b) Paired correlation of the four-step second differences. The dashed line marks 1252~s from the metric calculation. The timing score also includes weaker paths. The surrounding lags are displayed to show the local structure and were not searched for a best fit. Plotted with Matplotlib using code generated with ChatGPT (Codex).}\label{fig:data}
+\end{figure*}
+
+\subsection{Observed record}
+
+We use the 2024 fixed pointings in JWST NIRCam programs 2235 and 3559 \citep{JW}. The F210M series $S$ is the field-corrected aperture change from calibrated integration images on NRCB1, using a radius of 1.7 pixels. The corresponding comparison star is $T$. The F480M series $H$ uses the first read of the central pair of pixels on NRCBLONG to reduce losses at high counts. $U$ uses an adjacent, disjoint pair, and $F$ is a long-camera star. We retain the same custom aperture photometry and masks throughout the timing test. The quantities in \uj\ refer to differential apertures, without total-flux or extinction corrections. Formal errors omit uncertain motion and field corrections. The primary statistic uses $S$ alone. It retains nearly every integration across the observed range of brightness.
+
+The recorded integration midpoints give about 18.2391~s between integrations, with less than $10^{-6}$~s deviation from an affine fit within each F210M visit. This describes the recorded grid, not the absolute clock precision of each pixel. There are 4834 usable $S$ values in 4900 slots (Figure~\ref{fig:data}). We use all source states and do not join visits. All timing scores omit invalid samples without filling gaps.
+
+The leading pair is delayed by about 69 sampling intervals. To compare the curvature of the light curve at two times we suppress the slower drift with a centered second difference. For $D_i=S_{i-4}-2S_i+S_{i+4}$, define
+
+\begin{equation}\label{eq:score}
+ r_l=\frac{2\sum_i D_iD_{i+l}}
+ {\sum_i(D_i^2+D_{i+l}^2)} .
+\end{equation}
+Both sums require complete stencils at both endpoints. A delayed positive copy contributes curvature of the same sign as the direct signal. We interpolate $r_l$ at each extra delay through order five, average with the corresponding positive weights normalized to sum to one, then average the three dates equally. These orders carry 99.66\% of the extra fluence through order eight. This score is dimensionless and does not estimate a delayed fraction. Ordinary exterior images enter both simulation laws.
+
+\begin{table}[t]
+\centering
+\caption{Measurements at the predicted delays\label{tab:data}}
+\begin{tabular}{lrrrr}
+\toprule
+2024 & $S$ values & $D$ values & Score & Omit date\\
+\midrule
+March 21 & 1230 & 1194 & $+0.0742$ & $+0.0011$\\
+April 5 & 1795 & 1759 & $+0.0604$ & $+0.0079$\\
+April 7 & 1809 & 1769 & $-0.0583$ & $+0.0673$\\
+\midrule
+All & 4834 & 4722 & $+0.0254$ & \\
+\bottomrule
+\end{tabular}
+\tablecomments{The final column recalculates the equal-date mean on the other two visits. Curvatures overlap. Counts of stencils are not independent sample sizes.}
+\end{table}
+
+The measured score is 0.02544. The April 7 contribution is negative (Table~\ref{tab:data}). Excluding the eight consecutive 12-minute windows of greatest mean long-camera brightness on each date gives 0.02615. Long-camera scores are 0.04298 and 0.02370 for $H$ and $U$. The control stars give 0.01731 and 0.02682 for $T$ and $F$. The last control score is as large as the source score. These comparisons share observing conditions.
+
+As a separate illustration of Equation~(\ref{eq:ambiguity}) we complete the gaps of the differential short-camera record at its subtracted reference, take zero prior perturbation and split each delay between adjacent samples. Sixteen iterations of $x\leftarrow y-K_j x$ reproduce every retained measurement to better than $10^{-9}$~\uj. On the observed samples the rms difference between the two constructed inputs divided by the rms record is 0.774\%, 1.041\% and 1.029\% in date order. These inputs absorb measurement noise. They are witnesses of ambiguity, with no claim to describe the plasma. The rms comparison and the supremum bound use different denominators.
+
+\subsection{Can the second band supply the input?}\label{sec:ref}
+
+Even a calibrated copy of the received light would share the ambiguity of Section~\ref{sec:blind}. We checked a weaker requirement for using the second band as a reference. Does a fixed conversion inferred from smooth, faint emission predict the short-term fluctuations when \sg\ brightens? The published observations show a brightness-dependent flux relation \citep{JW}. We repeated the comparison on the same integration identifiers in both cameras (Appendix~\ref{app:ref}).
+
+On April 7, the residual correlation in 16 high-count windows was 0.967. The slope in long per short aperture units was 2.193, only 0.408 $[0.349,0.579]$ of the transferred low-count slope of 5.378. Most of the change was already present in the smooth light curves. Unequal read durations and detector response can contribute alongside intrinsic color changes. We therefore do not condition the source model on a scaled copy of the second light curve.
+
+\subsection{A prescribed flare on measured backgrounds}\label{sec:flare}
+
+Suppose we knew the shape and epoch of a flare independently. How often would the additional images change the interpretation of a measured light curve? We can answer this question for a specified decision rule by adding the same flare twice to each observed interval, once with the vacuum paths and once with all the shell paths. In this experiment the observed flux of \sg\ itself is the background. We repeat the experiment on the comparison star using identical sampling.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.93\textwidth]{figures/pulse.pdf}
+\caption{A prescribed flare on measured F210M backgrounds. (a) Predicted light curves for one artificial pulse, with identical direct and exterior contributions. Only the extra images differ. (b) Each point gives the absolute measured background in the decision direction divided by the margin on the affected side. A point in the shaded region means that both labels are recovered on that background. Blocks are ordered in time. Both series use the same 4506 short-camera integrations. Plotted with Matplotlib using code generated with ChatGPT (Codex).}\label{fig:pulse}
+\end{figure*}
+
+The direct pulse is Gaussian with a dispersion of 60~s and a peak of 100~\uj, within the observed aperture range on each date. Its principal extra images blend into an increment of about 1~\uj\ near 21 minutes (Figure~\ref{fig:pulse}a). We integrate the shifted profiles over the nominal rate window of Appendix~\ref{app:noise}. From each visit start we take full blocks of 192 successive scheduled integrations. The peak is 240~s after the first midpoint. We retain rows with finite measurements and errors for both objects. The masks and field corrections remain fixed and we add no new counting noise.
+
+Let $f_0,f_1$ be the predicted increments in a block of $n$ retained samples. For the additive term in Equation~(\ref{eq:obs}), take $Z$ to contain powers of time through degree $d$. For distinct times and $n>d$, $P_t=I-ZZ^+$ removes $d+1$ trend directions and leaves $n-d-1$ independent contrasts. Here $+$ denotes the Moore--Penrose inverse. We use $d=2$ and equal weights. If each fit has its own positive gain, two nonzero projected templates can give the same mean exactly when their directions agree. For distinct directions define
+\begin{equation}
+ u_j=\frac{P_t f_j}{\|P_t f_j\|},\qquad
+ q=\frac{u_1-u_0}{\|u_1-u_0\|}.
+\end{equation}
+We choose the shell for a positive projection onto $q$. For a measured background $b$, both labels are recovered if and only if
+\begin{equation}
+ -q^\Tr f_1<q^\Tr b<-q^\Tr f_0 ,
+\end{equation}
+apart from ties. With $\theta=\arccos(u_0^\Tr u_1)$, the distance to the decision boundary is $m_j=|q^\Tr f_j|=\|P_t f_j\|\sin(\theta/2)$. For independent Gaussian formal errors the predicted correct fraction is $\Phi(m_j/\sqrt{\sum_i q_i^2\sigma_i^2})$, where $\Phi$ is the standard normal cumulative distribution.
+
+Although $\|P_t(f_1-f_0)\|\le\|f_1-f_0\|$, the angle can grow. Across the 24 blocks, allowing a quadratic background in place of a known one increased the median angle from $0.593^\circ$ to $0.659^\circ$. The median shell template norm fell from 241 to 199~\uj, reducing the median shell margin from 1.25 to 1.15~\uj. For independent Gaussian errors with common standard deviation $\sigma$ and no other variability, a 95\% correct choice rate under each label requires $\min_j m_j\ge1.645\sigma$. The median required ratio of direct peak to $\sigma$ rose from 132 to 144.
+
+The median absolute background projection was 26.38~\uj\ on \sg\ and 0.56~\uj\ on the field star. None of the 24 source blocks changed its classification when the extra paths were added (Figure~\ref{fig:pulse}b). On the star both labels were recovered in 4 of 6 March blocks, 7 of 9 on April 5 and 6 of 9 on April 7.
+
+Because $q^\Tr f_1>q^\Tr f_0$, a block yields either one or two correct labels. There were 24 correct choices out of 48 on the source and 41 of 48 on the star. Averaging the fractions within dates and weighting dates equally gives 50.0\% and 85.2\%, respectively. Independent Gaussian formal errors alone predicted 79.6\% and 72.6\%. The source and star differ substantially in the variability left along the decision direction. Photometric systematics can contribute to this difference. The comparison does not isolate a particular origin of the fluctuations.
+
+The two injections in each block share the same data. The percentages measure forced-choice accuracy for this template and clock. For a source of unknown shape, the relevant question is how often a statistical test detects the shell at a specified false-alarm probability.
+
+\subsection{Conditional sensitivity}\label{sec:power}
+
+Equation~(\ref{eq:ambiguity}) permits a change of the input. To obtain a test we now restrict its probability law. We generate locally scaled Gaussian innovations filtered by $(1+2\pi i f\,600\,{\rm s})^{-2}$. In continuous time, constant innovation variance gives a Mat\'ern $3/2$ covariance. Variable innovation power approximates the pronounced changes in activity within each visit. We also use stationary innovations and a variable-scale exponential response with filter exponent $-1$ (Ornstein--Uhlenbeck or OU). We use 600~s as an illustrative correlation scale, fixed across all three laws. It is longer than the curvature stencil and shorter than the additional delay. These are working models conditional on observed scales. The input law is the same for both geometries in each experiment.
+
+All paths through order eight act on the entire synthetic driver. We include finite sample averaging, the observed gaps and Gaussian measurement noise with the individual formal variances (Appendix~\ref{app:noise}). From 4000 paired simulations per law we use the first half to fix the 95th percentile of the vacuum statistic. The second half estimates false alarms and recovery. In an internal protocol before inspecting the timing outcomes we required a score above all three cutoffs, consistent signs by date, controls without a comparable response and at least 80\% recovery.
+
+The primary cutoff was 0.05613. The fraction of vacuum draws at or above the measured score with a one-count correction was 0.206. This conditional tail fraction is descriptive since the observation also set the variance profile. The added paths raised the mean score by 0.00770 against a null standard deviation of 0.03761. The test rejected in 105 of 2000 vacuum realizations and 153 of 2000 shell realizations. Wilson 95\% intervals for these Monte Carlo fractions, conditional on the cutoff, are 4.36--6.32\% and 6.56--8.90\%. Artificially multiplying only the extra paths by 3, 10 and 20 gave 15.75\%, 65.2\% and 99.2\% recovery. These factors describe the sensitivity of this test. They do not constrain the actual delayed fluence.
+
+\subsection{Does the variability model reproduce another time scale?}\label{sec:scale}
+
+The source normalization matches the observed curvature energy at a separation of four steps by construction. In a subsequent diagnostic we doubled the separation without changing the law. For $D_{k,i}=S_{i-k}-2S_i+S_{i+k}$ let $V_k$ be the mean of $D_{k,i}^2$ over its complete stencils. We compare $V_8/V_4$, including photometric noise, with the same ratio in 4000 vacuum realizations. The separations from the center are approximately 146 and 73~s. Their ratio tests the variation with time scale that a single normalization leaves unspecified.
+
+The observed ratios are 4.06, 4.06 and 3.11 in date order. The local Mat\'ern model gives medians 5.00, 6.59 and 6.85. Only 97 of the March simulations fall below the measured ratio, and none of the April simulations do. The local OU process instead gives 1.71, 2.00 and 2.04. The local Mat\'ern law is too smooth on this diagnostic, and the OU law is too rough. The stationary Mat\'ern case also overpredicts all three values. The comparison reuses the data that set the normalization, so the ranks are diagnostics of model mismatch.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.97\textwidth]{figures/sensitivity.pdf}
+\caption{Source uncertainty and detectability. (a) The horizontal segments give measured ratios. Symbols and bars give medians and central 95\% ranges of the conditional vacuum simulations for the local smooth and rough laws and their equal variance mixture. (b) Optimal power when repeating the three schedules independently at fixed size 0.05. The upper curve grants separate access to the two components of the mixture. Each curve ends at the first integer number of campaigns giving 80\% power. All curves use $r_s=9\mt$. Plotted with Matplotlib using code generated with ChatGPT (Codex).}\label{fig:limit}
+\end{figure*}
+
+\section{Information in the full record}\label{sec:limit}
+\subsection{A known stochastic law}
+
+Does the timing score discard most of the available information? To answer this we use the entire short-camera record before differencing. We give the hypothetical observer the true probability laws for both hypotheses, including all nuisance parameters. The likelihood is evaluated on the specified simulation laws alone. The discrepancy in Section~\ref{sec:scale} precludes treating either law as an established likelihood for \sg.
+
+Let $C_0,C_1$ be the two covariance matrices for the full record with identical known mean. They include the source dynamics, delayed images and measurement errors. For the generalized eigenvalues $C_1 v_i=\lambda_i C_0 v_i$ the relative entropy and squared Hellinger distance are
+\begin{align}
+ \mathcal D_{10}&=\tfrac12\sum_i(\lambda_i-1-\ln\lambda_i),\label{eq:kl}\\
+ H^2&=1-\prod_i
+ \frac{\lambda_i^{1/4}}{[(1+\lambda_i)/2]^{1/2}} .
+\end{align}
+Whitening by $C_0$ and rotating to diagonalize the alternative reduces both formulae to independent one-dimensional Gaussian integrals.
+
+Let $p$ denote power and $\alpha$ the false-alarm probability. Integrating the log likelihood ratio separately over rejection and acceptance sets and applying the log-sum inequality gives
+\begin{equation}\label{eq:bound}
+ p\ln\frac{p}{\alpha}+(1-p)\ln\frac{1-p}{1-\alpha}
+ \le \mathcal D_{10}.
+\end{equation}
+At $p>0.05$ and $\alpha\le0.05$ the weakest restriction is obtained at $\alpha=0.05$. In the primary case $\mathcal D_{10}=0.15304$ nats and $H^2=0.03753$. Solving Equation~(\ref{eq:bound}) gives $p\le0.2084$. This includes nonlinear functions of all 4834 simulated samples. No choice of lag statistic or classifier can achieve 80\% power in this experiment at the stated size.
+
+\subsection{Optimal test at fixed size}
+
+Whiten by $C_0$ and rotate to diagonalize the alternative. The coordinates $z_i$ are independent centered Gaussians of variance 1 in vacuum and $\lambda_i$ with the shell. Their log likelihood ratio is
+\begin{equation}\label{eq:llr}
+ L=\tfrac12\sum_i[(1-1/\lambda_i)z_i^2-\ln\lambda_i].
+\end{equation}
+At fixed false-alarm probability, rejecting for the largest values of $L$ maximizes power for these simple hypotheses. We evaluate both distributions by numerical inversion of the characteristic function (Appendix~\ref{app:noise}). This fixes the size at 0.05 without fitting a critical value to a finite set of trials.
+
+\begin{table}[t]
+\centering
+\caption{Sensitivity on the measured short-camera schedules\label{tab:power}}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Law & FA & Score & Optimal & Cap & $\mathcal D_{10}$\\
+\midrule
+Smooth & 5.25 & 7.65 & 13.76 & 20.84 & 0.153\\
+Stationary & 5.20 & 9.55 & 10.75 & 15.93 & 0.082\\
+Rough & 5.85 & 9.10 & 16.51 & 24.99 & 0.225\\
+Equal mix & \ldots & \ldots & 15.58 & 23.62 & 0.200\\
+Separate & \ldots & \ldots & 21.91 & 32.52 & 0.378\\
+\bottomrule
+\end{tabular}
+\tablecomments{FA and Score are the empirical false alarms and power of Equation~(\ref{eq:score}) with the simulated cutoffs. Optimal and Cap give the likelihood power and relative-entropy bound at size 0.05. All four columns are percentages. The final column is in nats. Smooth and rough use locally varying innovation power. The stationary case uses the smooth filter. Separate is a hypothetical observation of both components.}
+\end{table}
+
+The primary full-record power is 13.76\% (Table~\ref{tab:power}). A previous Monte Carlo estimate of 13.91\% used a simulated cutoff, with measured false alarms of 5.04\%. The difference is consistent with its conditional sampling error of 0.17 percentage points, even before allowing for cutoff uncertainty. Doubling the number of temporal grid points per cadence changes the optimal power by less than 0.001 percentage points for each of the original three laws.
+
+\subsection{A bound for a family of source spectra}\label{sec:mixture}
+
+A more useful question arises from the mismatch in Figure~\ref{fig:limit}a. Could an intermediate spectrum make the two metrics easy to distinguish? Consider two independent records $Y_{j,s}$ and $Y_{j,r}$ from the local smooth and rough models under metric $j$, each centered and including an independent copy of the same formal measurement noise. Both have been normalized to the same expected four-step signal energy. For each visit take a fixed $0\le w\le1$ and form
+\begin{equation}\label{eq:mix}
+ Y_{j,w}=\sqrt{w}\,Y_{j,s}+\sqrt{1-w}\,Y_{j,r}.
+\end{equation}
+The covariance is $w C_{j,s}+(1-w)C_{j,r}$. The noise covariance is unchanged since the squared coefficients sum to one. The same $w$ applies under both metric hypotheses. It may differ between visits.
+
+An observer given the two records separately can compute Equation~(\ref{eq:mix}) and apply any test designed for that mixture. Consequently, for each fixed choice of weights, the optimal power on the pair bounds that on the sum. This argument allows the mixture observer to know the weights. An observer required to control size uniformly without knowing them cannot do better at any one choice. The covariance of the pair is block diagonal, so the generalized eigenvalue list is the concatenation of the two lists. At $r_s=9\mt$ this gives an upper bound of 21.91\% at 5\% size for all mixtures in this family. The separate experiment contains 9668 measurements and is more informative than the actual schedule. Its power need not be attainable by any mixture.
+
+For illustration the equal mixture gives 15.58\% power. Its central 95\% simulation ranges for the variance ratio are $[2.70,4.21]$, $[3.16,5.68]$ and $[3.30,5.80]$. The April 7 observation remains below the last range. We chose the mixture family after inspecting the scale discrepancy. The bound requires the specified component laws and independent fluctuations. It does not cover arbitrary spectra, non-Gaussian flares, or a source that changes with the metric.
+
+\subsection{Dependence on the position of the emitter}\label{sec:radius}
+
+The power bound concerns the chosen transfer as well as the source law. To separate these dependencies, we repeated the information calculation for the other two face-on emitter positions already used in Section~\ref{sec:optics}. We changed both the exterior and returning paths at each radius. The direct-image variability law, including its normalization at $9\mt$, was held fixed in observed flux units. This compares different propagation at a common direct brightness. A source of fixed proper luminosity need not have the same direct brightness at different radii.
+
+\begin{table}[t]
+\centering
+\caption{Sensitivity to emitter radius\label{tab:radius}}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrr}
+\toprule
+$r_s/\mt$ & Pair & All extra & Smooth & Rough & Separate\\
+\midrule
+6  & 1.803 & 2.035 & 23.94 & 29.66 & 42.37\\
+9  & 1.032 & 1.137 & 13.76 & 16.51 & 21.91\\
+12 & 0.705 & 0.766 & 10.46 & 11.97 & 15.00\\
+\bottomrule
+\end{tabular}
+\tablecomments{Pair and All extra give percentages of the direct fluence in the first returning pair and in all returns through order eight. The remaining columns give optimal power in percent at size 0.05 for one three-visit campaign. Separate bounds the power for mixtures at that radius.}
+\end{table}
+
+At $6\mt$ the smooth law alone gives 23.94\% power, exceeding the mixture bound at $9\mt$ (Table~\ref{tab:radius}). The bound for that family at $6\mt$ is 42.37\%. Doubling the time resolution changed the nine powers by less than 0.004 percentage points. These comparisons illustrate the geometrical dependence even at fixed shell mass. We did not evaluate the measured timing score at the alternative radii or select the geometry by its agreement with the observations.
+
+\subsection{Repeated observations}
+
+For independent repetitions of a complete three-visit design the log likelihood ratios add. Under the primary law Equation~(\ref{eq:bound}) requires at least 13 such campaigns for 80\% power, since the required relative entropy is 1.9064 nats. Direct inversion of the summed log likelihood gives 79.64\% after 20 campaigns and 81.33\% after 21. Even the separate-component experiment gives only 79.22\% after eight (Figure~\ref{fig:limit}b). These are information comparisons under repeated fixed schedules and independent emission. They cannot serve as an observing-time request for a source whose law and persistence are unknown.
+
+\section{Discussion and conclusions}\label{sec:discussion}
+
+For this geometry the first delayed image carries nearly four times the fluence of the leading additional pair. Yet it contains no contrast between the metrics. Both rays responsible for the new pair must cross the outer light ring and return from inside the shell. The relative delay and strength of this pair depend on the angular position of the source. A search based on the strongest secondary peak would therefore target a feature shared by both hypotheses.
+
+The magnitude of the shell mass does not furnish an upper limit on the visibility of the additional images. An annulus covering 12.8\% of the vacuum capture area produces a leading pair with only about 1\% of the direct fluence in the fiducial configuration. A source near the fold can illuminate those paths quite differently. Determining how long such a geometry would survive in an accreting system is a separate dynamical problem.
+
+For an unrestricted input, Equation~(\ref{eq:ambiguity}) gives an exact ambiguity for the finite image sum. For a prescribed input, the test in Section~\ref{sec:flare} resolves both labels on many field-star backgrounds and on none of the source backgrounds. That outcome concerns one decision rule. A bound applying to every decision rule requires a specified statistical experiment. In Section~\ref{sec:mixture} the observer is even allowed separate access to two independent variability components. Observing an additional wavelength through the same transfer does not in general provide those components.
+
+The measured timing score changes sign across visits and a field control gives a comparable score. The observations provide no consistent evidence for the extra images. Since neither component law reproduces the scale dependence of the source fluctuations, the calculated powers cannot be used to set an upper limit on the delayed flux of \sg.
+
+The static model has a spatial prediction. For the inner capture edge $b_i/b_o-1=-0.06635$. At an illustrative angular mass scale of $5.125~\mu$as \citep{EHTa,EHTb}, the inner and outer critical diameters are 49.73 and 53.26~$\mu$as. These numbers alone should not be compared as two measured ring diameters. The brightness depends on radiative transfer and the illumination of the returning paths. The shadow calibration for an ordinary black hole has not been established for this double-barrier metric.
+
+Following the motivation of \citet{Wong}, an observation that distinguishes image directions could constrain the source without presuming its temporal power spectrum. For a small stationary source with common driver $x$, suppose two spatial channels have transfer functions $T_1(f),T_2(f)$ after subtracting backgrounds. In the noise-free case,
+\begin{equation}
+ \frac{Y_2(f)}{Y_1(f)}
+  =\frac{g_2 T_2(f)}{g_1 T_1(f)}
+ \quad\hbox{where }Y_1(f)\ne0 .
+\end{equation}
+For positive gains the phase of this ratio depends only on the two transfers. If the channels isolate direct and returning light its frequency dependence constrains a delay. Disjoint NIRCam pixels sampling the same unresolved point-spread function do not provide those spatial channels. A useful next calculation would propagate a finite moving emitter into interferometric observables with different angular weights, including the equal-mass vacuum reference. It would have to demonstrate measurable contrast and stable geometry before motivating new observations.
+
+The timing calculation thus identifies a limitation of unresolved photometry for a specified lens. Establishing an astrophysical constraint on the mass distribution would require evidence for the source geometry and for a sufficiently stationary transfer over the measured interval.
+
+\section*{Data and code availability}
+The \href{https://doi.org/10.17909/0z7e-gf46}{MAST observations} are from JWST programs 2235 and 3559 \citep{JW}. The \texttt{static\_shell} directory of the accompanying research archive contains the reduced photometry, masks, ray calculations and analysis scripts. The companion reduction in \texttt{jwst\_nircam\_sgrA} uses the same integration table. These analyses share data. The static calculation requires no evolving shell. \input{record.tex}
+
+\begin{acknowledgments}
+Thomas McCurley directed the research. We credit F. Yusef-Zadeh and collaborators for the JWST observations and published analysis. STScI, operated by AURA for NASA, provided data products and calibrations for NASA/ESA/CSA JWST.
+
+\textit{AI use disclosure.} Thomas McCurley used OpenAI ChatGPT (Codex) to help derive the equations, write and run the ray-tracing and statistical code, check calculations, review literature, interpret results and draft the text. The photometric reduction also used these tools. Python scripts generated the figures from archived measurements or calculations. Revision suggestions included feedback from Google Gemini. The verification scripts provide internal computational checks.
+\end{acknowledgments}
+
+\facilities{JWST(NIRCam)}
+\appendix
+\renewcommand{\theHequation}{app.\Alph{section}.\arabic{equation}}
+\renewcommand{\theequation}{\Alph{section}\arabic{equation}}
+\makeatletter\@addtoreset{equation}{section}\makeatother
+
+\section{Equilibrium and ray checks}\label{app:metric}
+
+On the bound radial component use $f=10(1-\mathcal E/\mathcal E_0)_+(L-16)_+^{1/2}$, with $L$ squared angular momentum and $\mathcal E$ Killing energy. For local momentum magnitude $u$, $a=4/r$ and $h=\mathcal E_0/\sqrt A$, integration over the allowed polar angles gives
+\begin{align}
+ \binom{\rho}{p_r}
+ &=10\pi^2r\int_a^h(1-u/h)(u^2-a^2)
+ \binom{u^2}{(u^2-a^2)/4}\,\dd u,\\
+ m'&=4\pi r^2\rho,\qquad
+ (\ln h)'=-\frac{m+4\pi r^3p_r}{r(r-2m)} .
+\end{align}
+The integral vanishes for $h\le a$. Start at $m(4)=h(4)=1$ and terminate at the first descending crossing $h=a$. Five-point Gauss integration handles the polynomial moments. DOP853 integration with maximum step 0.003 and relative tolerance $3\times10^{-13}$ gives $\mt=1.817017492$, $\mathcal E_0=0.416812394$ by matching to vacuum at the outer edge, and $k=\sqrt2\,\mathcal E_0$.
+
+Changing the maximum radial step from 0.012 to 0.001, the relative tolerance from $10^{-10}$ to $5\times10^{-14}$ and the angular and time quadratures from 64 to 180 nodes changed the first additional delays by less than $10^{-8}$~s and their combined relative fluence by less than $10^{-11}$. These are numerical comparisons within the assumed solution, not bounds on the physical model.
+
+The ray solver splits at vacuum boundaries, removes turning-point singularities and resolves the near-critical maximum separately. It finds roots on each side of the minimum deflection and evaluates derivatives by a five-point difference. Switching from 96 to 180 quadrature nodes changes tabulated delays by at most 0.0022~s for the fiducial calculation, largest on a negligible high-order path. Adaptive integration at the same impact parameters, with a separately solved turning radius, agrees within $10^{-8}$~s for paths above $10^{-5}$ of direct fluence. For those paths $|\dd t/\dd\phi\,/b-1|<10^{-5}$. For finite strips we integrate the absolute changes of $\cos\alpha$ along the two branches up to the fold and divide by the direct change. As a separate check on the Jacobian, integration over a strip of half-width $0.001^\circ$ at $90^\circ$ gives the first six relative weights within $3\times10^{-8}$ fractionally. The finite sum does not bound omitted orders.
+
+\section{Simulation law and information calculation}\label{app:noise}
+
+On a grid with three samples per cadence, pad the record by at least 15,000~s with about 10,000~s before the first observation. Gaussian innovation variance is proportional to the observed $D_i^2$ less its formal variance, smoothed with a 300~s Gaussian and normalized by the similarly smoothed validity mask. Divide by the visit mean excess variance and impose a floor of 0.05. Outside the fitted span use unity. Multiplying independent unit normal deviates by the square root of this profile precedes filtering. The stationary variant uses unity throughout. Normalize the filter so that the expected mean squared vacuum curvature, before noise, equals the measured excess. The calculation uses the convolution of the innovation variance with the squared impulse response. This normalization applies to both geometries.
+
+For a nominal equally weighted ten-read line fit, increment $a=1,\ldots,9$ has weight $a(10-a)/165$. This follows by summing the slope coefficients on the subsequent reads. Average each 1.65624~s increment with a boxcar centered at $(a-5)$ frame intervals from the reference center. Apply the resulting Fourier response and the delayed factors $\sum_k w_k\exp(-2\pi i f\tau_k)$ using weights relative to direct. This models the rate window approximately. Actual pipeline jump segmentation, pixel timing and signal-dependent rejections can change it. The Gaussian calculations condition on fixed masks.
+
+For each visit let $A_j$ contain the rows of the padded circular convolution at the retained observation indices multiplied columnwise by the innovation standard deviations. Then $C_j=A_j A_j^\Tr+\mathrm{diag}(\sigma_i^2)$. We verify the curvature variance by direct differencing of this matrix.
+
+For Equation~(\ref{eq:llr}) write $L=c+\tfrac12\sum a_i Z_i^2$, with independent standard normals $Z_i$, $c=-\tfrac12\sum\ln\lambda_i$ and $a_i=1-1/\lambda_i$ or $\lambda_i-1$ under the null or alternative, respectively. For $m$ independent campaigns the characteristic function is
+\begin{equation}
+ \varphi_m(t)=\exp\!\left[m\left(itc-\tfrac12\sum_i\ln(1-it a_i)\right)\right].
+\end{equation}
+We sum the individual complex logarithms, keeping the phase continuous from zero. The survival probability follows from Fourier inversion \citep{Gil,Imhof},
+\begin{equation}
+ \Pr(L_{\rm sum}>x)=\tfrac12+\frac1\pi\int_0^\infty
+ \frac{\mathrm{Im}\{e^{-itx}\varphi_m(t)\}}{t}\,\dd t .
+\end{equation}
+The integrand at zero is the summed mean minus $x$. First find $x$ giving 0.05 under vacuum by a bracketed root solve, then evaluate at that same $x$ under the alternative. We use Simpson integration to $T=70$ with 1400 subintervals. For $t\ge T$, $-\dd\ln|\varphi_1|/\dd\ln t$ is increasing and at least $s_T=\tfrac12\sum_i(Ta_i)^2/[1+(Ta_i)^2]$. The omitted tail in absolute probability is bounded by $|\varphi_1(T)|^m/(\pi m s_T)$. Repeating to 80 with 3200 subintervals changed the reported powers by less than $10^{-8}$. This checks quadrature at the computed eigenvalues. The original Monte Carlo comparison used 40,000 calibration trials and 40,000 test trials per law with shared normal deviates across hypotheses.
+
+\section{Matched two-band measurement}\label{app:ref}
+
+We divide each 12-minute window into six 120~s cells, using the historical aperture-weighted first-read core rate as a count proxy on the scheduled grid. Low windows have median proxy at most 27,000~DN~s$^{-1}$ outside the previously identified dominant run. High windows exceed 30,000~DN~s$^{-1}$. Both integrations in each paired ID must be contained in the same cell. The short aperture, the long first-read pixels $(329,314)$ and $(330,314)$, and a historical outer aperture must all be valid, with at least four IDs in each cell. The outer aperture enters only through selection. Its measured response relative to prediction in a reserved March interval was 0.832, below the required 0.850. We retain the original calibration decision. Long first-read rates are especially sensitive to reset errors. Short slopes can use different numbers of reads after flags.
+
+For each eligible window $i$, let $s_i,h_i$ be the six cell means. Let $P$ project off a quadratic on the six cell centers and $G=I-P-\mathbf{1}\mathbf{1}^\Tr/6$. The pooled slope over any set $\mathcal A$ for $Q=P$ (residual) or $G$ (smooth) is
+\begin{equation}
+ b_Q(\mathcal A)=\frac{\sum_{i\in\mathcal A}s_i^\Tr Qh_i}
+ {\sum_{i\in\mathcal A}s_i^\Tr Qs_i}.
+\end{equation}
+For high window $i$ fit $b_i$ from low windows at least four slots away on the same date, using $G$ and truncating negative slopes at zero. At least two distinct training windows must be present. The transferred slope is the mean of $b_i$ over high windows weighted by $s_i^\Tr P s_i$. The smooth slopes were 5.376 for the 25 low windows and 2.367 for the high windows. The slight difference between 5.376 and 5.378 comes from the window separation rule and weights.
+
+The intervals are percentiles from 10,000 paired draws of circular blocks of four scheduled windows on April 7, resampling the 46 slots including unavailable positions and refitting each training slope. Five draws lacked a defined transfer and four lacked a defined same-state comparison. The intervals condition on the date, selection and calibration, and do not measure population variation. The errors in the short predictor are not deconvolved. This calculation reuses observations studied by \citet{JW}.
+
+For the 532 matched integrations in the 16 high-count windows, the residual slope divided by the high-count smooth slope was 0.927 $[0.788,1.081]$. The high-to-low smooth slope ratio was 0.440 $[0.351,0.664]$. These intervals and the one in Section~\ref{sec:ref} are conditional 95\% intervals. The first ratio permits a further difference between smooth and rapid fluctuations. The change in the second ratio precludes treating the low-state slope as a known calibration at high counts.
+
+\bibliography{references}
+\bibliographystyle{aasjournalv7}
+\end{document}
