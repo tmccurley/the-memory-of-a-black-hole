@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "This research collection is under author review. Identify the relevant manuscript and the Git commit used. Credit the original observations separately."
+title: "The Memory of a Black Hole"
+type: software
+authors:
+  - given-names: "Thomas"
+    family-names: "McCurley"
+abstract: "Numerical photon-shell experiments and archival infrared photometry of Sagittarius A*. The papers document the use of AI assistance. The observations do not establish a photon shell."
+keywords:
+  - general relativity
+  - astronomical time series
+  - JWST
+  - numerical methods
