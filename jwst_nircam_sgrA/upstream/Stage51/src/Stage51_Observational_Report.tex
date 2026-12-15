@@ -1,0 +1,257 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,array,tabularx,fancyhdr,microtype}
+\usepackage[margin=.87in,top=.86in,bottom=.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\headheight}{14pt}\setlength{\emergencystretch}{15pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize THE MEMORY OF A BLACK HOLE}\rhead{\footnotesize STAGE 51\quad /\quad DISJOINT DETECTOR PIXELS}
+\lfoot{\footnotesize Research direction by Thomas McCurley}\rfoot{\small\thepage}
+\newcommand{\ttl}[1]{\clearpage{\LARGE\bfseries #1\par}\vspace{5pt}}
+\newcommand{\subt}[1]{{\large\bfseries #1}\par}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=#1\linewidth]{figures/#2.pdf}\end{center}{\small #3}\par}
+\renewcommand{\arraystretch}{1.15}
+\hypersetup{pdftitle={Stage 51 | Shared infrared structure in Sagittarius A*},pdfauthor={OpenAI | Research directed by Thomas McCurley}}
+\newcommand{\uj}{\ensuremath{\mu\mathrm{Jy}}}
+\newcommand{\sq}{\ensuremath{\mu\mathrm{Jy}^2}}
+\begin{document}
+{\small\bfseries OBSERVATIONAL REPORT\hfill JWST / NIRCAM\quad 2023 \& 2024}\par
+\vspace{6pt}{\fontsize{23}{26}\selectfont\bfseries Shared infrared fluctuations in Sgr A*\\survive a change of detector pixels\par}
+\vspace{4pt}{\small Stage 51 of \textit{The Memory of a Black Hole} \hfill 11 December 2026}\par
+\medskip
+\textbf{The clearest evidence is in the lower-count data.} On three fixed-pointing visits, a new two-pixel measurement of 4.8~$\mu$m emission closely tracks the 2.1~$\mu$m fluctuations left after removing a smooth curve every 12 minutes. Each date gives $r$ near 0.85 outside its brightest 96-minute run. The earlier measurement gives about 0.31 on exactly the same integrations. A second disjoint pair also recovers much of the structure.
+
+\fig{.99}{summary}{\textbf{1 \quad Same samples, different long-wave pixels.} Filled squares mark the new pair A and open circles mark the original four pixels O. Bars are conditional 95\% time-block intervals. Fainter means at or below the original visit median. The two April 7 panels share all their data.}
+
+\begin{center}\small
+\begin{tabular}{lrrccc}\toprule
+2024 outside & Slots & IDs & $r_{\rm O}$ & $r_{\rm A}$ [95\%] & Paired $r_{\rm A}-r_{\rm O}$ [95\%]\\\midrule
+March 21&20&647&.312&.847 [.703, .923]&+.535 [.136, .913]\\
+April 5&29&941&.292&.857 [.758, .919]&+.565 [.365, .790]\\
+April 7&21&674&.320&.860 [.807, .898]&+.540 [.396, .729]\\\bottomrule
+\end{tabular}
+\end{center}
+\textbf{What changed?} Moving inward increases the measured response to changes in source intensity by a factor of 11 to 12. It also loses most high-count measurements to detector flags. The 70 outside windows comprise 14 hours of nominal slots with incomplete sampling. None of the admitted rows exceeds 29,000 DN/s on the first-read proxy.
+
+\textbf{A different episode.} Six usable September 22, 2023 pointings give $r=0.755$ [0.204, 0.929]. Two dominate the covariance. This is evidence of shared shapes on another date, with less support for generalizing to faint intervals there.
+
+\textbf{Decision.} Retain the common minute-scale structure as an exploratory observational result. Keep the historical calibration stop. The finer time sampling does not settle the interband delay.
+
+\ttl{What the detector measured}
+NIRCam split the field between short and long detectors. We reuse Stage 50's F210M short aperture S and nearby star, and its provisional F480M measurement O. We return to the Stage 45 NRCBLONG data for two new sums, A and B. All source coordinates below are zero-based SUB400P pixel centers. The photometry is local to the crowded Galactic Center field.
+\fig{.98}{geometry}{\textbf{2 \quad Footprints and the cost of moving inward.} The cross locates Sgr A* on April 7. Three circles lie in the older twelve-pixel sector. A and B avoid both previous footprints. Right, all integrations, before matching to the short camera. Bins include their upper boundary. The highest March bin contains just one observation.}
+\textbf{Choice before the new correlations.} O uses $(327,310),(326,311),(325,312),(325,313)$. We inspected horizontal pairs at $x=329,330$ across the projected source center. The most responsive row, $y=314$, left only 10, 16 and 13 candidate matched slots after early flags. Among pairs offering at least 20 on each date, row 313 (A) had the larger count response. Row 312 (B) checks a lower response. The rule was recorded after the long-detector survey. These are known visits, with no external registration of the procedure.
+
+The source center shifted from $(329.62,314.34)$ to about $(329.78,314.22)$. Pair A lies about 1.3--1.4 pixels from it. Both new footprints can use inner pixels excluded in the earlier core comparison. Here spatial separation refers to O and to one another. The new C1 control D at $x=285$ uses $y=316,317$ in March and $317,318$ in April. The inherited outer C1 sum provides a second measurement of that star.
+
+The 4,900 long records have four actual reads per pixel and ten groups of quality information. The new sums use only reads 1 through 3, as did O. F210M uses the calibrated integration slope. Nominal integrations last about 16.58 s, with 18.24 s between starts. The short midpoint is 6.45--6.51 s later than the effective early long midpoint.
+
+\ttl{From nondestructive reads to aperture changes}
+Let $a=R_2-R_1$, $b=R_3-R_2$ in DN and $h=1.65624$ s, the inherited read interval convention. For each pixel we compute
+\[
+ u={a+b\over 2h},\quad V={\max(a+b,0)\over g},\quad
+ \sigma_u={\sqrt{V+n^2}\over 2h},\quad Z={|a-b|\over\sqrt{V+3n^2}} .
+\]
+Here $g$ is the gain in electrons per DN and $n$ the archived CDS read-noise term in the Stage 45 convention. This is a working shot and read variance. We require finite measurements, a positive formal error, usable calibration arrays, zero pixel and flat flags, zero flags on \emph{each} early group, and $Z\le7$. Neither missing pixels nor paired jumps are repaired. Both pixels must pass. Later saturation stays recorded and never supplies a read.
+
+The input ramps already include reference-pixel, nonlinearity and dark processing. For each date and stamp take the median clean rate per pixel with at least 50 values. Fit local planes within 2.3 pixels on at least four such pixels to obtain gradient $\boldsymbol\gamma$. Use the inherited registration $\boldsymbol\delta$ and common field level $f$ in DN/s. The selected pixels all have adequate reference support. A sum is
+\[
+ L=\sum_{j}c_j\left(u_j+\boldsymbol\gamma_j\cdot\boldsymbol\delta-f\right)-L_0,\qquad
+ c_j=10^{12}\,{\rm PHOTMJSR}\ {\rm PIXAR\_SR}\ {\mathrm{AREA}_j\over\mathrm{flat}_j}.
+\]
+The visit median of valid sums sets $L_0$. Require at least 1,000 registration pixels and displacement at most 0.15 pixel. All passed. Quadrature errors use $\sum c_j^2\sigma_{u,j}^2$. No fit, flat, common offset, crowding or absolute conversion uncertainty enters that sum. Uniform offsets disappear in the residual statistic. Variable errors can survive.
+
+\subt{Which readings were lost?}
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+ &Total&A valid&B valid&A early jump&A early sat.& A valid above 30k\\\midrule
+March 21&1250&1035&1157&215&0&13/147\\
+April 5&1825&1265&1573&560&0&3/473\\
+April 7&1825&998&1428&827&10&7/642\\\bottomrule
+\end{tabular}
+\end{center}
+Flag counts overlap. Every rejected A row has an early jump bit. Every accepted A row has later saturation in at least one pixel. These flags alone cannot distinguish a real jump from pipeline behavior on a partially saturated ramp. Above 30,000 DN/s the surviving A points offer too little leverage for a trustworthy high-count response. Selection can also depend on short fluctuations inside a bin. The changes quoted in \uj{} refer to particular apertures before extinction correction. No validated throughput converts them to total source flux.
+
+\ttl{Coverage comes before correlation}
+\fig{.96}{coverage}{\textbf{3 \quad The comparison leaves large gaps.} Points are 12-minute O levels computed before matching. Gray spans show the fixed dominant runs. Black ticks mark windows retained on the joint O and A sample, including any inside the gray span. The March visit ends earlier.}
+
+On each date we start at the first nominal long integration and keep full 720 s slots. Stage 50's original selector uses valid, wholly contained long samples to form six 120 s means per slot, then averages the six. The highest eight consecutive levels in aggregate select slots 9--16, 24--31 and 33--40 (zero based). We reproduce these choices before considering either new footprint. The level medians are $-2.844$, $+0.336$ and $+0.322$ \uj. Zero is an aperture reference.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+ & Scheduled & O & A alone & O with A & O with B & O, A and B\\\midrule
+March 21&31&29&23&23 (742)&23 (765)&22\\
+April 5&46&44&30&30 (972)&30 (959)&29\\
+April 7&46&46&21&21 (674)&22 (717)&21\\\bottomrule
+\end{tabular}
+\end{center}
+
+Counts are complete windows, with integration counts in parentheses. Each sample requires valid S and the stated long series at the same IDs. Both nominal integrations must fit entirely in the same cell. Every cell needs at least four IDs. A alone adds one row on March 21 and April 5 relative to O with A. Neither new footprint adds a complete window to O. A loses 6, 14 and 25, including most dominant activity. Only 3, 1 and 0 dominant slots survive.
+
+
+\ttl{How much of the shape repeats?}
+For each window, let $s,l$ contain six unweighted means on matched short and long rows. With $t=-2.5,-1.5,\ldots,2.5$ and design columns $1,t,t^2$, set $P=I-X(X^TX)^{-1}X^T$. The residuals $u=Ps$ and $v=Pl$ have three remaining degrees of freedom. Compute
+\[
+ K_i={u_i^Tv_i\over3},\quad E_{S,i}={u_i^Tu_i\over3},\quad E_{L,i}={v_i^Tv_i\over3},
+ \qquad r={\sum_i K_i\over\sqrt{\sum_i E_{S,i}\sum_i E_{L,i}}}.
+\]
+Thus $r$ compares pooled shapes. Large excursions contribute more. A quadratic removes local curvature, but a sharp turn in a single flare can still leave a signal.
+
+\begin{center}\small
+\begin{tabular}{llrrrrrrr}\toprule
+Outside & Pair & $K>0$ & $\bar K$ & $\bar E_S$&$\bar E_L$& $r$ & $r$ drop & Full $r$\\\midrule
+March 21&S,O&15/20&1.63&7.28&3.73&.312&.452&.387\\
+&S,A&18/20&15.79&7.28&47.72&.847&.807&.902\\
+April 5&S,O&16/29&2.24&10.33&5.71&.292&.249&.336\\
+&S,A&29/29&18.82&10.33&46.66&.857&.848&.873\\
+April 7&S,O&15/21&1.67&7.44&3.64&.320&.279&.320\\
+&S,A&21/21&18.24&7.44&60.40&.860&.826&.860\\\bottomrule
+\end{tabular}
+\end{center}
+Mean cross-products and energies use aperture \sq. Drop removes that pair's largest $|K_i|$ outside. Full uses all surviving joint windows. On O's own original outside sample we reproduce the Stage 50 values .283, .359 and .462. The April 7 change to .320 therefore precedes the pixel comparison. Removing strong windows matters.
+
+\subt{Fainter observations carry a signal}
+At or below the visit median and outside the dominant run, A gives .790 [.552, .918] in 14 slots, .857 [.741, .930] in 23, and .860 [.807, .898] in 21. O gives .448, .286 and .320. In March the paired increase of .342 has an interval of $[-.095,.603]$. On the April dates the increases are .571 [.334, .836] and .540 [.396, .729]. The source correlation and the precision of its improvement are different questions. A faint window can contain a small flare.
+
+\textbf{Uncertainty.} We draw 20,000 circular moving-block replicates separately by date. Sample starts uniformly with replacement, take four adjacent original slots at each start and truncate to the original length. Preserve gaps and labels within blocks, sharing draws across estimates. Report percentile intervals on valid draws. None failed for the primary outside correlations. These intervals condition on the observed selection and fitted calibration. Circular edges, few events and longer dependence can all affect their width.
+
+\ttl{Can smooth changes predict the residuals?}
+\fig{.93}{scatter}{\textbf{4 \quad Two-minute residuals outside the dominant run.} Each column uses identical IDs above and below. Open circles denote fainter windows, filled triangles brighter windows. Dashed lines use the median of slopes learned from smooth variations elsewhere in that visit. The vertical scales differ by aperture. Points within a window are dependent.}
+
+Define the smooth, centered part $m_s=s-\bar s\,\mathbf{1}-Ps$ and likewise $m_l$. For test slot $i$, fit one scalar $b_i=\sum_j m_{s,j}^Tm_{l,j}/\sum_j\|m_{s,j}\|^2$ using valid slots on that date outside the dominant interval and with $|i-j|\ge4$. Require two or more training windows. Predict $v_i$ from the simultaneous $b_i u_i$. Gain is $100(1-\sum\|v_i-b_iu_i\|^2/\sum\|v_i\|^2)$ in percent. Fits are fixed during resampling. The method uses data on both sides of a test slot.
+
+\begin{center}\small
+\begin{tabular}{lrrrrrr}\toprule
+Outside & A median $b$ & A fast slope & A loss & A change & A gain [95\%] & O gain\\\midrule
+March 21&2.37&2.17&13.57&$-34.15$&71.6 [45.1,85.5]&8.8\\
+April 5&2.28&1.82&14.47&$-32.19$&69.0 [41.6,83.0]&8.5\\
+April 7&3.16&2.45&21.05&$-39.35$&65.2 [49.1,76.6]&8.3\\\bottomrule
+\end{tabular}
+\end{center}
+Loss is mean squared residual per degree of freedom in \sq. Change is relative to predicting zero residual. The descriptive fast slope $\sum K/\sum E_S$ lies below the median smooth scale. Noise in S, interband offsets, smoothing and variable source color can contribute. No brightness correction was fit. With O alone we recover the Stage 50 review's 7.3, 12.8 and 20.1\% gains. None of these comparisons predicts future emission.
+
+
+\ttl{The signal concentrates near Sgr A*}
+\fig{.91}{local}{\textbf{5 \quad A spatial check after the aperture analysis.} Correlate individual long-detector pixels with S (top) or the short comparison star (bottom). Crosses mark fewer than eight eligible windows. The scales are identical. High correlation is concentrated near $(330,314)$, close to the expected source position in all three visits.}
+
+For this diagnostic start with outside rows valid for S, O, A, the short star, C1 and D. Apply each extra pixel's own quality screen, rebuild six cells with at least four rows each, and recompute both short residuals. Pixel samples differ. Among displayed pixels the largest slopes on S are at $(329,314)$, $(329,314)$ and $(330,314)$. Median $r$ within two pixels is .81, .83 and .85. Beyond four pixels it is .05, .08 and .06. In the central region the corresponding star medians are .08, $-.06$ and $-.09$. The map is descriptive. No pixel from the map was added to A.
+
+\begin{center}\small
+\begin{tabular}{lrrcccccc}\toprule
+Same field rows & Slots & IDs & S,A & Star,A & S,D & Star,D & S,C1 & S,O\\\midrule
+March 21 &18&577&.853&.078&$-.058$&$-.213$&$-.017$&.302\\
+April 5 &29&935&.857&$-.063$&$-.110$&.011&.131&.288\\
+April 7 &20&640&.866&$-.246$&.251&$-.107$&.036&.308\\\bottomrule
+\end{tabular}
+\end{center}
+
+The table uses one common set per date. In the fainter outside subset S,A gives .795, .856 and .866 over 12, 23 and 20 field-complete windows. Every paired difference against star,A or S,D remains positive at both conditional interval endpoints. The April 7 control values are appreciable. Shared pointing, noise in nearby stars and residual field structure cannot be dismissed.
+
+\ttl{Why four pixels can be noisier than two}
+The original four pixels sample a faint wing. On the joint outside rows regress each long measurement with an intercept on the first-read core proxy in thousands of DN/s. A gives 24.95, 27.77 and 27.33 \uj{} per unit. O gives 2.29, 2.38 and 2.19. The resulting O/A response ratios are .092, .086 and .080. A shares pixels with the broader historical core and may share errors with the proxy. These slopes quantify effective sensitivity within the retained count range.
+
+For cell mean variance $d_c=\sum_{i\in c}\sigma_i^2/n_c^2$, the formal residual energy is $N=\mathrm{tr}(P\,\mathrm{diag}(d_c))/3$. This propagation assumes independent errors. In O it gives 4.60, 4.57 and 4.63 \sq, sometimes above the observed energy. In A it gives 3.18, 3.00 and 3.09 \sq, only about 5--7\% of the observed energy. This precludes a reliable simple subtraction of noise in O.
+
+\subt{A conditional attenuation calculation}
+If a hypothetical weak aperture were $fA+\epsilon$ with $\epsilon$ independent of both signals, its predicted correlation would be
+\[
+ r_{\rm weak}={f\bar K_{SA}\over\sqrt{\bar E_S(f^2\bar E_A+N_{\epsilon})}},\qquad
+ N_{\epsilon}=\max(0,N_O-f^2 N_A).
+\]
+With measured response ratio $f$, this gives .240, .227 and .240. Varying $f$ by $\pm20\%$ and the added variance by factors of one half and two gives ranges .140--.380, .131--.362 and .139--.380. Each contains the measured O value. These analytical scenarios chosen after inspection quantify a plausible noise effect without identifying its unique cause. A constant gain on an entire measured series alone leaves $r$ unchanged.
+
+\textbf{A curved response.} In a further stress test let $m,h$ be the midpoint and half-range of retained outside A values. Replace $A$ by $A\pm0.2(A-m)^2/(2h)$ before binning and refit the transfer. This tilts local gain from 0.8 to 1.2 or the reverse. Outside $r$ spans .826--.862, .849--.863 and .857--.861 by date. Gains stay above 62\%. The perturbation deliberately exceeds the modest slope changes below 30,000 DN/s. It cannot model missing bright readings or abrupt detector errors.
+
+\subt{The same detector still matters}
+On the O,A,B intersection outside, 19, 28 and 21 windows give S correlations of (.315, .860, .632), (.258, .850, .732) and (.320, .860, .614) in that aperture order. The additive A and B field corrections correlate at .96, .95 and .92, yet contribute direct cross-products of only .062, .030 and .031 \sq{} against measured A,B values 10.70, 11.12 and 12.36. Omitting both cameras' fitted motion and level corrections on the O,A rows changes S,A to .848, .852 and .864.
+
+After projecting out S by linear regression on pooled residuals, A and B still correlate at .33, .40 and .41. Shared read noise, imperfect response or true long-wave structure missed by noisy S could all enter. The two footprints count as one detector observation.
+
+\ttl{What happens at the native cadence?}
+The strong two-minute result motivated a finer test. Keep the outside samples with all field controls. First remove an intercept and linear trend separately within each two-minute cell using actual camera times. Correlate the pooled residuals. This suppresses a simple ramp inside the cell. Next take consecutive triples within each scored window, requiring both steps under 19 s in each band. Compare $S_{i+1}-S_i$ to $A_{i+1}-A_i$ and to $A_{i+2}-A_{i+1}$ on the same triples. Use normalized dot products with the same slot resampling. Overlapping triples remain together within a slot.
+
+\fig{.98}{finer}{\textbf{6 \quad Shorter time contrasts.} Filled squares denote S,A. Open circles substitute the short field star for S and open triangles substitute D for A. Bars give conditional 95\% intervals. The top test uses individual samples after a local line fit. The other two compare increments.}
+
+\begin{center}\small
+\begin{tabular}{lrrrrc}\toprule
+ & Within cell [95\%] & Triples & Same & Next & Next minus same [95\%]\\\midrule
+March 21&.104 [.016,.216]&345&.188&.161&$-.027$ [$-.177$,.156]\\
+April 5&.126 [.003,.280]&562&.334&.390&+.056 [$-.044$,.145]\\
+April 7&.222 [.149,.290]&379&.295&.180&$-.114$ [$-.280$,.091]\\\bottomrule
+\end{tabular}
+\end{center}
+
+For the fainter subset the within-cell values are .096, .165 and .222. March's interval crosses zero. Removing fitted field corrections on the full outside subset gives .056, .108 and .247. The controls and changes under correction weigh especially heavily at these small amplitudes. Curved light curves can also leak into a local line residual.
+
+\textbf{No preferred timing emerges.} An early long measurement precedes the same-ID short midpoint by about 6.5 s. The next follows it by about 11.8 s. These are asymmetric time filters. The intervals all allow equal correlations and the sign changes. The results allow weak shared structure within two minutes. They cannot resolve a physical delay or identify a shortest variability time.
+
+
+\ttl{A useful failure of the smooth scale}
+The second pair B is farther out, and admits different rows. On its own intersection with O the outside correlations remain positive. Its nominal precision and source response lie in a different regime from A. The right columns show the signed transfer gain and change in squared error relative to predicting zero.
+
+\begin{center}\small
+\begin{tabular}{lrrrcrc}\toprule
+ & Slots & IDs & S,O & S,B [95\%] & B change (\sq) & B gain [95\%]\\\midrule
+March 21 &20&666&.331&.626 [.497,.759]&$-1.90$&39.6 [16.4,55.1]\\
+April 5 &29&929&.285&.718 [.652,.786]&$-2.73$&47.3 [32.7,60.8]\\
+April 7 &22&717&.472&.739 [.475,.870]&$-1.49$&19.6 [$-8.8$,49.6]\\\bottomrule
+\end{tabular}
+\end{center}
+\subt{April 7, slot 41}
+The first window after the April 7 excluded interval accounts for 62.7\% of B's outside cross-product. It is the only brighter-half window in this sample. The six-cell residual shape tracks S closely, $r=.945$, but the smooth coefficient learned from other windows is .770 against a local residual slope of $138.59/377.86=.367$. Consequently the residual error rises from 56.91 to 67.52 \sq, a gain of $-18.7\%$. Even the ratio of smooth components in this particular window is only .459.
+
+Omitting this slot leaves the 21 fainter windows at $r=.628$ with gain 39.2\%. The correlation falls while the gain nearly doubles. A cannot arbitrate this event, since its sample lacks slot 41. A response change at higher count, delayed evolution, a rapidly changing source spectrum and detector selection all remain possible. One slot cannot determine a new color law.
+
+\subt{Transfer to field objects}
+For the common field sample on page 7 the same smooth training rule yields gains of $-13.4$, $-28.2$ and $-19.6\%$ when the short star predicts A, increasing mean squared errors by 6.70, 13.21 and 12.24 \sq. Using S to predict D gives gains of $-1.7$, $+0.3$ and $+1.4\%$ and changes of $+.047,-.010,-.058$ \sq. A noisy star can produce an unstable fitted scale. No comparison star reproduces the consistently large positive source gains.
+
+The accompanying tables include all slots, their coefficients and training counts. Isolated windows with three residual degrees of freedom carry little individual precision. The case above was inspected because it dominated the result, so its statistics are descriptive.
+
+\ttl{September 22, 2023 uses different clocks}
+\textbf{A new two-camera reduction for this project.} We inspected STScI product listings for program 2235 and first-exposure native CAL headers. April 13 and 16 have SUB640 RAPID data with ten groups and 19 integrations in the inspected short products. The published study reports guiding difficulties, especially on April 16. April 18 has long files and a nominal WCS prediction, but the observers report the wrong guide star and the target outside the long field. A header alone cannot establish coverage [1].
+
+September offers a previous Stage 48 early long-wave series, higher sampling rate and a different observation from 2024. We obtained all 17 corresponding NRCB1 F210M RATEINTS files, 4,597,344,000 bytes, using STScI's public archive. CAL headers supply astrometry. The rate cubes supply measurements, uncertainties, quality flags and integration times. The replay preserves native $65\times65$ cutouts and timing for every exposure. The original observers report a truncated visit [1].
+
+\subt{Photometry by detector position}
+The short-camera extraction uses pipeline slopes in DN/s. The recorded pipeline version is 3.0.0, context \texttt{jwst\_1584.pmap}. For each stable position fit a circular Gaussian and constant near the sky prediction in the short camera's 95th minus 5th percentile image. Fit the comparison star in its median image. Fix both centers before matching to the long series. Use all pixel centers within 1.7 pixels. Every included pixel requires zero DQ, finite slope and positive finite ERR.
+
+\begin{center}\small
+\begin{tabular}{lrrrcc}\toprule
+Position & Scheduled & S valid & Long valid & Short center & Matched slots\\\midrule
+P1&165&136&165&(229.75,240.29)&3\\
+P2&132&90&129&(251.56,261.77)&1\\
+P3&132&92&111&(231.14,260.43)&2\\
+P4&132&excluded&0&unstable&0\\\bottomrule
+\end{tabular}
+\end{center}
+
+Fit each frame minus the position median image to two spatial gradients and an offset away from both apertures. Subtract the fitted change and center each sum on its position median. Stage 48's long series uses the first read pair with threshold and slope checks, with R4 as its comparison. Full-ramp DQ cannot time a jump there. Its adjacent scatter scale includes source variability. We do not assign it a formal error or treat either DN/s sum as a calibrated color. P4 was rejected previously for motion and its short WCS prediction also moves several pixels.
+
+All 561 exposure and integration identities match. Each dwell has 33 integrations of about 20.94 s on a 25.13 s cadence with five groups. Nominal overlap exceeds 18.58 s. The short midpoint is 4.37--8.65 s after the effective long sample. No interpolation joins dwells.
+
+\ttl{Six pointings carry the September result}
+Use only the first 12 minutes of each roughly 825 s dwell. Anchor on the first nominal long start, taking at least two whole joint integrations per cell instead of four. This leaves six complete windows with 133 IDs. The other exposures have inadequate clean coverage or unstable pointing. Keep the same quadratic projection within each dwell. No dominant-run selector crosses the dithers.
+
+\fig{.98}{september}{\textbf{7 \quad Each dwell has its own zero and scatter.} Solid circles trace short-wave residuals, dashed open squares the long-wave residuals. Each vector is divided by its own rms for display. E is the one-based exposure number and P is the pattern position. A window with weak variability can look as large as a strong one here. The pooled calculation uses unscaled values.}
+
+Five of six cross-products are positive. In squared aperture DN/s, $\bar K=1697.0$, $\bar E_S=192.7$ and $\bar E_L=26204.2$. Pooling gives .755 [.204,.929]. Position values are .780 (three windows), .315 (one) and .758 (two). Exposure 5 supplies 55.2\% of summed $K$ and exposure 3 supplies 32.1\%. Dropping exposure 5 gives .598. The full-sample interval uses blocks of four scheduled exposures, preserving missing dwells. Ten of 20,000 draws had no usable pair. Repeated positions and few surviving blocks limit this uncertainty estimate.
+
+\textbf{Controls matter.} Requiring both comparison stars leaves 123 IDs in the same six slots. The source value is .776 [.207,.940]. The short star versus the long target gives .162, S versus R4 gives .427, and star versus R4 gives .034. The paired difference between .776 and .427 is .349 [.088,.554]. The sizable R4 comparison and position-dependent response weaken any claim that the entire measured product arises at Sgr A*. The visit adds evidence of similar shapes. It does not independently test persistence outside the brightest run.
+
+\ttl{Decision and physical interpretation}
+\textbf{Retain the association for the sampled range.} Different long-wave pixels give the same broad observational answer on three dates. The strong source correlation after local detrending survives restricting the measurements to fainter intervals and requiring field controls. In the main aperture, 68 of 70 outside windows have positive cross-products. The source-centered spatial pattern and small sensitivity to removing fitted field corrections favor a genuine contribution from Sgr A*. The observations leave room for residual detector dependence.
+
+\textbf{An ordinary physical explanation is available.} If a varying electron population radiates synchrotron emission over both bands, a small change in particle density or magnetic field can drive both light curves. A simple local description is
+\[
+ F_{\lambda,j}(t)=B_{\lambda,j}+a_{\lambda,j}\int W_{\lambda,j}(\tau)
+ I_\lambda(t-\tau)\,d\tau+e_{\lambda,j}(t).
+\]
+Here $B$ represents the local scene, $a$ the aperture response, $W$ a normalized time weighting and $e$ residual errors. If intensity fluctuations are approximately proportional over minutes, smooth and residual shapes should transfer. Different time weightings, electron cooling or nonlinear color evolution can degrade that relation. The data constrain its success, without uniquely distinguishing those causes. No injected measurements enter this study.
+
+Yusef-Zadeh et al. already reported correlated emission, spectral loops and delays of 3--40 s in this campaign [1]. The extension here is the matched residual comparison across disjoint pixels, with a strong lower-count signal outside selected intervals. The short-cadence test on selected rows cannot confirm or overturn the published delays. There is no measurement of electromagnetic carrier phase, gravitational memory or a second emission component.
+
+\textbf{Preserve the stops.} Stage 47's provisional O failed its reserved March response check, .832 versus a .850 lower bound. New correlations cannot change that decision. A and B are exploratory too. Stage 49's universal rise-versus-decline proposal remains unsupported. The historical forecasting method and the theoretical photon-shell model have no validation here.
+
+\textbf{Next experiment.} Reserve a fixed-pointing visit with short unsaturated ramps through a bright transition. Predict the residual scale from faint windows and compare simultaneous inner and outer sums on the same bright IDs. That would directly test the unresolved April 7 amplitude mismatch. Retain field comparisons and measure the actual read timing before any lag fit.
+
+{\small\textbf{Sources and responsibility.} [1] F. Yusef-Zadeh et al. (2025), \textit{ApJL} 980, L35, \href{https://doi.org/10.3847/2041-8213/ada88b}{doi:10.3847/2041-8213/ada88b}, especially \href{https://arxiv.org/html/2501.04096v1}{Table 1 and observing notes}. [2] NASA/ESA/CSA JWST programs 2235 and 3559, \href{https://doi.org/10.17909/0z7e-gf46}{MAST data}, STScI/AURA. The observing teams and pipeline staff provided the data and upstream processing. Project inputs are credited in the package. OpenAI's assistant wrote and executed this analysis and generated derivations, figures and text under Thomas McCurley's research direction. Code checks are internal. Independent student replication and peer review remain outstanding.}
+\end{document}
