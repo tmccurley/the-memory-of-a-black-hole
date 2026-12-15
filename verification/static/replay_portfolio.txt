@@ -1,0 +1,15 @@
+Replay of the original static inputs and code in a clean working directory.
+Running rays
+Running geometry_checks
+Running time_test
+Running limit
+Running exact_power
+Running precision
+Running radius
+Running mixture
+Running controls
+Running projection_strip
+Running figures
+Running crosscheck
+33 CSV files compared. Geometry, timing, likelihood, transfer, paired-flare, radius, projection and strip checks passed.
+Maximum absolute probability change on temporal refinement: 3.478299893211467e-05

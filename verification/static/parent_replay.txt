@@ -1,0 +1,8 @@
+Running verify
+Products cross-linked. Range identities checked against listings. 589 ranges.
+Running model
+Running tests
+Running benchmark
+Running check
+Running figures
+Offline analysis completed
