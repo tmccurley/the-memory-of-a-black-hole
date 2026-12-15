@@ -1,0 +1,503 @@
+% Manuscript for author review. See README.txt for build instructions.
+\documentclass[twocolumn]{aastex701}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[english]{babel}
+\hypersetup{hidelinks,pdftitle={Phase-Dependent Forcing of a Photon Shell},pdfauthor={Thomas McCurley}}
+\setlength{\emergencystretch}{1.5em}
+\journalinfo{}
+\shorttitle{Phase-Dependent Forcing of a Photon Shell}
+\shortauthors{McCurley}
+
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\uj}{\ensuremath{\mu\mathrm{Jy}}}
+\newcommand{\br}{\beta_{\mathrm{eff}}}
+\newcommand{\dem}{\mathrm{em}}
+\newcommand{\mc}{M_{\rm c}}
+\newcommand{\mt}{M_{\rm t}}
+\newcommand{\Tr}{\mathsf{T}}
+\begin{document}
+\title{Phase-Dependent Forcing of a Self-Gravitating Photon Shell and the Transmission of a Later Probe}
+\correspondingauthor{Thomas McCurley}
+\author{Thomas McCurley}
+\affiliation{Independent Researcher}
+\email[show]{tcmc921@gmail.com}
+
+\lefthyphenmin=3 \righthyphenmin=3
+
+\begin{abstract}
+We study whether two trains of electromagnetic pulses with identical incident intensity and Fourier power can drive different radial motions of a self-gravitating photon shell around a black hole. Fields from different pulses overlap after scattering. Reversing selected signs changes the local stress and the excitation of a growing perturbation. Across three matched Eulerian grids the fitted transition weights differ between histories by 2.68 to 2.72 parts per million. Particle calculations also give opposite departures for selected initial weights. A passive electromagnetic probe samples the resulting geometries. Over the final $13M$ of the comparison the ratio of the two received fluences is 2.345 for the primary particle pair and 2.037 and 2.181 on extended Eulerian grids. The norm of the discrepancy between the fine-grid and particle difference waveforms is $8.3\%$ of the particle difference norm. A fixed three-exposure test separates the stored histories with unknown gain and constant background. With a fitted drift the particle rule misclassifies the coarse Eulerian A signal even at zero noise. A matched refinement sequence reduces an early differential mass residual, but substantial local imbalance develops during departure and the material domain loses support. The calculations establish a distinction between finite numerical histories. They leave the continuum transition width and late transmission uncertain.
+\end{abstract}
+
+\section{Introduction}
+Can a change in the signs of incident electromagnetic pulses change the motion of a gravitating system if both the intensity as a function of time and the power spectrum remain unchanged? Separating the pulses in time removes interference at the source. Scattering can restore it at the location of the matter. We examine whether that local difference changes the outcome of a radial instability and whether an identical pulse sent later can distinguish the two resulting geometries.
+
+One way of studying this effect is to consider a distribution of massless particles orbiting a black hole. If the particles have sufficient energy, their contribution to the gravitational field must also be taken into account when determining their trajectories. An equilibrium configuration in which the particles remain confined to a finite range of radii is referred to here as a self-gravitating photon shell. The particles are treated as collisionless, meaning that they interact through their contribution to the gravitational field.
+
+Static solutions of the massless Einstein--Vlasov equations have been obtained for photon shells \citep{Shell}, including configurations surrounding a Schwarzschild black hole \citep{Hole}. Previous numerical studies of critical collapse and perturbations of static solutions have also examined the growth of radial disturbances \citep{Collapse,Pert}. In our calculations, a black hole is present initially. We are interested in how a small change in the electromagnetic stress affects the direction in which the surrounding shell moves.
+
+Several processes can produce a delayed signal near a black hole. The distribution of surrounding matter can affect the ringdown of a perturbed black hole \citep{Ring}, while reflections from an inner boundary have been studied as a possible source of echoes \citep{Echo}. In this investigation, a second pulse is propagated through the gravitational field resulting from each of two earlier pulse sequences. Since the calculation is spherically symmetric, it contains no tensor gravitational radiation. The change in the received electromagnetic pulse is distinct from the permanent change in strain associated with gravitational-wave memory \citep{Memory}.
+
+\section{A Self-gravitating Photon Shell and Its Illumination}\label{sec:theory}
+\subsection{Equations of Motion of the Shell Particles}
+
+The shell and the incident radiation play different roles in the calculation. The massless particles occupy a range of orbits and contribute to the gravitational field even before a pulse is emitted. We specify their distribution in position and momentum without assigning a phase to each particle. The incident radiation is described separately by an electromagnetic field. It is the relative phase of successive pulses in this field that we vary.
+
+There is no absorption of a pulse by the particles in the equations used here. A change in the electromagnetic stress changes the metric and, consequently, the trajectories of the particles. Since the particles themselves contribute to the metric, their subsequent motion can affect the propagation of another pulse.
+
+To calculate the trajectories of the particles, we used ingoing Eddington--Finkelstein coordinates. The initial mass $M$ of the central black hole was taken as the unit of length and time, with $G=c=1$. In terms of the advanced time $v$ and the areal radius $r$, the line element is given by
+\begin{align}
+ \dd s^2&=-B^2F\,\dd v^2+2B\,\dd v\,\dd r+r^2\dd\Omega^2,\\
+ F&=1-2m/r,\qquad C=BF .
+\end{align}
+Here $m$ is the mass enclosed within radius $r$ and $B$ determines the normalization of the null coordinate. Let $p=p_r>0$ be the covariant radial momentum and $L=p_\theta^2+p_\phi^2/\sin^2\theta$ the conserved squared angular momentum. Since each particle is massless, the scalar product of its four-momentum with itself is zero. In these coordinates the resulting constraint is $2p_v p/B+Fp^2+L/r^2=0$. Solving for $-p_v$ gives the Hamiltonian. The distribution function $f$ is constant along the corresponding trajectories, so that
+\begin{align}
+ H &=\tfrac12\left(Cp+\frac{BL}{r^2p}\right),\\
+ \dot r &= H_p,\qquad \dot p=-H_r,\qquad
+ f_v+H_p f_r-H_r f_p=0 .
+\end{align}
+Subscripts denote partial derivatives, and the dot represents differentiation with respect to $v$. Since $\dot r=(C-BL/r^2p^2)/2$, a particle with positive $p$ may be moving either inward or outward.
+
+The contributions of matter and radiation to the radial equations can be expressed in terms of two quantities, $P$ and $K$, which we refer to as loads. The spherical constraints are
+\begin{equation}\label{eq:constraints}
+ m_r=\tfrac12(FP+K),\qquad (\ln B)_r=P/r .
+\end{equation}
+On an ingoing cone the stress measure contains $(Bp^v)^{-1}=1/p$. Thus for groups with angle-integrated number weights $w_j$, the matter part of $P=4\pi r^2 T_{rr}$ and its companion are
+\begin{equation}
+ (P_{\rm m},K_{\rm m})=\sum_j w_j
+ \left(p_j,\frac{L_j}{r_j^2p_j}\right)\delta(r-r_j).
+\end{equation}
+These give $-4\pi r^2 T^v{}_{v,{\rm m}}=(FP_{\rm m}+K_{\rm m})/2$. Satisfying the radial constraints leaves a separate numerical check on $m_v$.
+
+To initialize the shell we included only the bound portion of the particle trajectories. The reference distribution on this radial component is
+\begin{equation}
+ f_0=10(1-\mathcal E/\mathcal E_0)_+(L-16)_+^{1/2},
+ \quad \mathcal E_0\simeq0.4168124 ,
+\end{equation}
+where $z_+=\max(z,0)$ and $\mathcal E$ uses the static Killing time normalized at infinity. Integrating the static mass and lapse equations (Appendix~\ref{app:material}) gives support from $4M$ to $4.955014M$ and total mass $1.8170175M$. The equilibrium vacuum light rings lie near $3M$ and $5.451M$. The optical potential on the initial particle grid has a minimum near $4.472M$. During forcing the potential evolves. To vary the initial mass of the shell, each particle weight was multiplied by $1+d$. We refer to the fractional change $d$ as the seed. The same value of $d$ was used for both pulse sequences in each comparison.
+
+\subsection{Spherical Symmetry of the Electromagnetic Stress}
+
+The stress produced by one electromagnetic multipole generally varies with angular position. To maintain spherical symmetry in the equations of motion, we used $2\ell+1$ independent Maxwell fields with angular vector potentials
+$\sqrt{4\pi\epsilon/(2\ell+1)}\,\psi X_a^{\ell m}$.
+The real transverse vector harmonics on the unit sphere obey
+$\sum_m X_a^{\ell m}X_b^{\ell m}=(2\ell+1)\gamma_{ab}/(8\pi)$, with $\gamma_{ab}$ the unit-sphere metric. Summing the individual stresses removes angular anisotropy. Within each field successive signals still interfere. In Gaussian units the additional loads are
+\begin{equation}
+ P_{\dem}=\epsilon\psi_r^2,\qquad K_{\dem}=\epsilon\Lambda\psi^2/r^2 ,
+ \quad \Lambda=\ell(\ell+1).
+\end{equation}
+Here $\epsilon$ sets the squared amplitude and $\ell=24$. In the two-dimensional radial metric $h$, Maxwell's transverse equation is $(\Box_h-\Lambda/r^2)\psi=0$. Using $\sqrt{-\det h}=B$ gives
+\begin{equation}\label{eq:wave}
+ 2\psi_{vr}+(C\psi_r)_r-B\Lambda\psi/r^2=0 .
+\end{equation}
+
+The emitter is idealized as a driven timelike boundary at $R=24M$, with $B_i(R)=1$ on the interior. Outside, use outgoing time $U$, reverse the sign of the metric cross term, and compactify with $x=1-R/r$. Take $B_e(\infty)=1$. Mass continuity and matching the tube clock give $\gamma=\dd U/\dd v=1/B_e(R)$, with $U(0)=0$. This is characteristic matching in the sense reviewed by \citet{Matching}, with a particular source prescription. On the tube define
+\begin{align}
+ a_i&=\psi_{i,v}+C_i\psi_{i,r}/2,\quad b_i=-C_i\psi_{i,r}/2,\\
+ a_e&=\gamma C_e\psi_{e,r}/2,\quad
+ b_e=\gamma(\psi_{e,U}-C_e\psi_{e,r}/2).
+\end{align}
+Impose $a_i=a_e+s$ and $b_e=b_i$. Subtracting the exterior characteristic power from $\epsilon(a_i^2-b_i^2)$ gives the work
+\begin{equation}\label{eq:work}
+ W=\epsilon\int (s^2+2sa_e)\,\dd v .
+\end{equation}
+The return $a_e$ matters even if the prescribed $s^2$ is fixed.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.95\textwidth]{figures/forcing.pdf}
+\caption{Numerical forcing and material response. (a) Signs of four disjoint slots above the offset drives. (b) Differences A minus B in the two electromagnetic loads at $r=4.47174M$ in the fixed-background calculation with zero return. (c) Number-weighted displacement in the coupled Eulerian calculation. The circles and triangles sample the finer grid, with a common seed retuned for that grid. (d) The much smaller early separation on a logarithmic axis. Curves in the lower panels include backreaction and live returns. The two lower panels show different portions of the same evolutions.}\label{fig:force}
+\end{figure*}
+
+\subsection{Construction of the Incident Pulses}
+
+To isolate the dependence of the gravitational response on phase, the duration and shape of each incident pulse were kept constant. The profile of a single pulse over the time interval $0<t<\tau=4M$ was given by
+\begin{equation}
+ q(t)\propto \frac{\dd}{\dd t}
+ \left[\sin^4(\pi t/\tau)\cos\{\omega_p(t-\tau/2)\}\right]
+\end{equation}
+with $\omega_pM=2.5228$, zero extension and $\int q^2\dd t=1/4$. The full sequence was constructed from $s=\sum_{j=0}^3 c_j q(v-j\tau)$ with sign sequences
+\begin{equation}
+ A=(+,+,-,+),\qquad B=(+,-,+,+).
+\end{equation}
+Each sign switch represents a relative $\pi$ shift. Disjoint supports imply pointwise equality of $s_A^2$ and $s_B^2$. For $z=e^{-i\omega\tau}$ the sign polynomials satisfy $S_B=z^3\overline{S_A}$ on the unit circle. Hence
+\begin{align}
+ |\widehat s_A|^2=|\widehat s_B|^2
+ =|\widehat q|^2[4-2\cos(\omega\tau)+2\cos(3\omega\tau)] .
+ \label{eq:spec}
+\end{align}
+The sampled live runs retain relative differences below $1.1\times10^{-18}$ in intensity and $6.1\times10^{-13}$ in Fourier power. On the coarse mesh $W_A/M=0.00040000214$ and $(W_B-W_A)/M=-1.60\times10^{-10}$. The nominal work scale is $4\times10^{-4}M$. In a separate nonlinear control with return suppressed, the two works agree at $0.000399407895M$ to recorded precision and the two exit signs still differ. Thus the small work inequality in the live pair is unnecessary for the sign effect.
+
+The restrictions on the incident pulses serve different purposes. From the upper and lower curves in Figure~\ref{fig:force}a, one can distinguish the sequences by the sign of the second pulse. Squaring either curve, after removing the offset used for display, eliminates this distinction. Equal intensity alone would still allow one sequence to supply more power than the other over a narrow range of frequencies for which radiation remains near the shell. Equation~(\ref{eq:spec}) removes this possibility for the prescribed drive.
+
+Consider a point near the minimum of the optical potential. Some of the radiation from the first pulse can still be passing through this point when radiation from the second pulse arrives. Reversing the second pulse then changes how the two fields add at this radius. The same reversal at the source has no effect on the intensity there because the first pulse has already ended.
+
+To calculate this interference term we first held the geometry fixed and suppressed the return from the exterior. Let $\psi_j$ be the response to slot $j$ alone. With $c=\psi_0+\psi_3$ and $e=\psi_1-\psi_2$, the fields are $c\pm e$. It follows that
+\begin{align}
+ K_{\dem,A}-K_{\dem,B}&=4\epsilon\Lambda ce/r^2,\\
+ P_{\dem,A}-P_{\dem,B}&=4\epsilon c_r e_r .
+\end{align}
+The linear superposition reproduces the direct fields at $4.47174M$ to a relative discrepancy of $1.27\times10^{-14}$. Peak absolute load differences there are $2.49\times10^{-4}$ and $1.19\times10^{-4}$, respectively (Figure~\ref{fig:force}). Propagation has made the slots overlap. This identity explains a local forcing term. Once each solution changes its own metric the superposition is no longer exact.
+
+The differences plotted in Figure~\ref{fig:force}b change sign several times. Their maxima give the size of a local difference in stress, but the sign at a particular time does not tell us whether the shell will contract or expand. By Equation~(\ref{eq:constraints}), the metric at the particles depends on the distribution of stress with radius. The trajectories then depend on how the metric changes during the passage of the pulses. The motion in Figure~\ref{fig:force}c was calculated by allowing both the particles and the radiation to contribute to this changing metric.
+
+\section{How the Shell Responds to a Change in Phase}\label{sec:numerical}
+
+\subsection{Determination of the Transition Value}
+
+The motion of the shell was characterized by the change in its mean radius, $X(v)=\langle r\rangle_N(v)-\langle r\rangle_N(0)$ with particle number weighting. For each trial, the time at which $|X|$ first reached a specified value $x_\star$ was recorded along with the sign of $X$. A negative sign indicates contraction and a positive sign indicates expansion. The seed at which the sign of the first crossing changes is referred to as the transition seed. We assume a single transition within each tested bracket. The difference between the two transition seeds is given by $\Delta d=d_B-d_A$.
+
+The use of a first crossing is important when the initial displacement is small. A particle distribution can move outward slightly before beginning a much larger contraction. Classifying it from the sign of the displacement at the end of the incident pulse would give no indication of the subsequent reversal. The crossing criterion specifies how far the mean radius must change before the direction is recorded. It does not establish the final fate of the particles.
+
+To understand how a small change in stress could affect this direction, suppose that a radial perturbation grows at a rate $\kappa>0$ while the shell remains close to equilibrium. A small contribution to its amplitude at time $v'$ grows by a factor $\exp[\kappa(v-v')]$ by time $v$. An earlier contribution therefore has longer to grow. Even two forces whose time integrals are equal can have different effects on the growing perturbation. Only the part of the gravitational forcing that excites this motion enters the argument.
+
+For an initial weight sufficiently far from the transition, changing the pulse sequence may alter the time of departure while leaving its direction unchanged. Close to the transition, the contribution from the initial change in weight nearly cancels that from the applied radiation. A small difference between the two sequences can then change the sign of the remaining perturbation. Subsequent growth increases the separation between the two mean radii. The separation can become appreciable even when the range of initial weights over which a reversal occurs is very small.
+
+This description assumes that a single growing perturbation dominates while the displacement is small. We tested its usefulness by estimating how much the initial weight would have to change to compensate for the change in forcing. This requires measuring the sensitivity of the displacement to each quantity separately.
+
+We used OpenAI ChatGPT (Codex) to implement the discrete equations, execute the numerical tests and compare their outputs. The primary particle calculation represents the distribution by 4560 groups of particles at different orbital phases. The force on each group is obtained by differentiating the discrete outer mass (Appendix~\ref{app:material}). To interpolate between the two drives, we propagated both multiplets on one common metric and combined their \emph{loads} with weights $1-\lambda,\lambda$. Interpolating fields instead would add artificial mutual interference. Write the evolution schematically as $\dot Y=\mathcal F(Y,d,\lambda)$ and set $J=X(T)$. Along the evolving reference,
+\begin{align}
+ \dot Y_\xi&=\mathcal F_Y Y_\xi+\mathcal F_\xi,\quad \xi=d,\lambda,\\
+ \Delta d_{\rm tan}&\simeq-\left.J_\lambda/J_d\right|_{J=0,\lambda=1/2}.
+ \label{eq:tangent}
+\end{align}
+To keep the final displacement fixed, a change $J_\lambda\,\dd\lambda$ must be canceled by $J_d\,\dd d$. The second line follows by implicit differentiation of $J=0$ and midpoint integration over a unit interval. This approximation assumes a simple root and smooth dependence. The discrete calculation differentiates all Runge--Kutta stages with prescribed return histories. It includes the weight dependence of the initial constraints.
+
+Using four combinations of grid spacing and particle sampling at full energy, the calculation at $T=90M$ yielded gaps of $(2.84708,2.94637,2.73765,2.73081)\times10^{-6}$. The half-energy control gives $1.36956\times10^{-6}$. The largest relative difference from corresponding two-point pure-drive secant estimates on those same preparations is $0.0027\%$. This tests local response prediction within each discretization. The spread across preparations is much larger.
+
+At $d=-520.8411\times10^{-6}$ on the primary particle grid, the A trajectory crosses $X=-0.12M$ at $105.142M$ and B crosses $+0.12M$ at $105.077M$. The difference grows at a fitted rate $0.108118/M$ over $80$--$95M$. For the larger $0.24M$ exit, the local gap bracket is $[2.66,2.83]\times10^{-6}$. Retuning the common seed at the finer spacing shifts it by $184\times10^{-6}$, about 67 times the gap. This shift affects the location of the interval in which opposite departures occur. An error that shifts both transition values by nearly the same amount largely cancels when one is subtracted from the other. Agreement in the width of the interval would therefore be insufficient to predict the outcome for a specified physical shell.
+
+\begin{table*}[t]
+\centering
+\caption{Nonlinear Eulerian histories with live returns\label{tab:live}}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Mass boundary & Cells $(r,u)$ & $10^6d$ & $v_A/M$ & $v_B/M$ & $10^6 d_{A,\rm fit}$ & $10^6 d_{B,\rm fit}$ & $10^6\Delta d_{\rm fit}$\\
+\midrule
+Tube & $124\times80$ & $-187.6013$ & 110.999 & 111.999 & $-188.953$ & $-186.254$ & 2.69841\\
+Tube & $186\times112$ & $-187.3794$ & 110.777 & 112.049 & $-188.757$ & $-186.040$ & 2.71697\\
+Inner cut & $124\times80$ & $-186.6680$ & 110.879 & 112.492 & $-188.023$ & $-185.395$ & 2.62822\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.94\textwidth}\footnotesize
+The third column gives the common seed for the reported first exits at $|X|=0.24M$, inward for A and outward for B. The final columns interpolate a fitted amplitude at $T=75M$ using multiple seeds. Gaps use unrounded roots. The inner-cut pair was retuned after a pilot and has poor late mass balance.
+\end{minipage}
+\end{table*}
+
+\subsection{Evolution of the Particle Distribution on a Fixed Grid}
+
+To determine how sensitive the results were to following individual particle groups, the distribution was also evolved on a grid in phase space. Defining $u=p/\sqrt L$ gives $H=\sqrt L\,\mathcal H$ with
+$\mathcal H=(Cu+B/(r^2u))/2$. The characteristics in $(r,u)$ are independent of $L$. For the phase density in Section~\ref{sec:theory}, the position angles give $4\pi$ and the tangential momentum plane contributes $\pi\,\dd L$ in canonical variables. Write $\bar f=4\pi^2 f(v,r,\sqrt L u,L)$. The two evolved moments are
+\begin{align}
+ n&=\int \sqrt L\,\bar f\,\dd L,\qquad g=\int L\,\bar f\,\dd L,\\
+ z_v&+\partial_r(\mathcal H_u z)-\partial_u(\mathcal H_r z)=0,
+ \quad z=n,g,\\
+ P_{\rm m}&=\int ug\,\dd u,\qquad K_{\rm m}=r^{-2}\int g/u\,\dd u .
+\end{align}
+The Jacobian $\dd p=\sqrt L\,\dd u$ gives the number density $n$ and the extra momentum factor gives $g$. Linearizing about the static solution, with the phase forcing evaluated from the two frozen fields, gives a second estimate of the seed displacement. For $128^2$ cells and $T=75M$, $-X_{\rm phase}/X_d=2.70993\times10^{-6}$. This response uses the stationary reference and supplied radiation histories. It does not use the subsequent nonlinear fits.
+
+In the nonlinear calculation the exterior and the interior exchange characteristics during each time step. We call this a live return to distinguish it from a supplied time series. There are two ways of determining the mass inside each radius. In the main calculation we used the power at the emitting boundary, or world tube, to evolve the mass there and integrated the radial constraint inward. As a check we also evolved the mass near the black hole and integrated outward. If the local flux and the radial constraint were satisfied exactly with consistent boundary data, the two integrations would agree. Table~\ref{tab:live} compares material grids and a change of closure. The paired signs persist with different material representations.
+
+The curves in Figure~\ref{fig:force}d follow the separation of the two mean radii on each grid. The nearly straight portion of the curves on the logarithmic scale is consistent with exponential growth over this interval. The early separation would be difficult to distinguish on the scale of panel~c, where the subsequent contraction of A and expansion of B are apparent. The agreement of the curves should be interpreted with care since the common particle weight was adjusted separately on each grid.
+
+\subsection{Comparison of the Calculated Transition Values}
+
+For each pulse sequence, the displacement was fitted to $X=b+a\exp[0.108(v-T)/M]$ over the final $20M$ up to $T$. The transition seed was then estimated by interpolating between the two values of $d$ for which the fitted amplitude $a$ changed sign. This removes a constant offset and uses the previously estimated growth rate. It differs from solving $X(T)=0$. At $75M$ the two tube gaps differ by $0.688\%$. At the \emph{same} coarse seed the displacement difference $(X_B-X_A)/M$ changes from $0.008979$ to $0.009045$ under refinement. Halving the coarse time step changes that difference by $0.0088\%$.
+
+For example, in the first row of Table~\ref{tab:live}, the common seed $-187.6013\times10^{-6}$ lies above the fitted transition for A and below that for B. Increasing the particle weight through either transition changes the first departure from outward to inward. Thus the same weight places A on the contracting side of its transition and B on the expanding side. The first crossings of $|X|=0.24M$ confirm these directions well after the interval used for the fit.
+
+The range of transition values obtained directly from the direction of motion is wider. Four previously selected coarse seeds were followed through $127M$ with live returns. In units of $10^{-6}$, A changes from outward to inward between $-189.30624$ and $-188.60624$, and B between $-186.59631$ and $-185.89631$. Subtracting opposite interval endpoints gives
+\begin{equation}\label{eq:bracket}
+ 2.00993 \ \leq\ 10^6\Delta d_{\rm exit}\ \leq\ 3.40993
+\end{equation}
+conditional on following the same local transition. All four exits occur at $123.35$--$124.56M$, beyond the earlier prescribed-return cutoff of $120M$. This bracket is a deterministic resolution statement, with no sampling probability attached. The earlier pilots preclude a blind-test interpretation.
+
+We checked local mass conservation by comparing the change in mass inside a fixed radius with the integrated flux through that radius (Appendix~\ref{app:material}). Through $60M$, the maximum difference between the two mass residuals near the shell falls from $8.13\times10^{-6}M$ to $9.07\times10^{-7}M$ with refinement. Through $114M$, it increases from $0.00376M$ to $0.00636M$. A small error in the total mass at a distant boundary can thus accompany a larger error in its distribution near the particles. We cannot convert the latter into an uncertainty in the transition seed. In particular, the $0.688\%$ change in the fitted gap measures agreement between two grids and gives no corresponding bound on the continuum error. Neither the digits of the interpolated roots nor the exponential fit establish a continuum threshold or critical exponent.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.95\textwidth]{figures/readout.pdf}
+\caption{The same weak probe propagated on two recorded particle geometries. Solid and dashed lines show signed electromagnetic news in the adopted unit normalization. The shaded interval at left is enlarged at right. Much of the relative late contrast occurs after the main received power. No detector light curve enters this calculation.}\label{fig:news}
+\end{figure*}
+
+\subsection{Refinement at a common seed and radius}\label{sec:levels}
+We carried out a further test to remove both the adjustment of the seed and the slight change in the location of the nearest radial face. For both drives we set $d=-0.00018760127683445322$. The $87j$ by $60j$ cells cover $3.30\le r/M\le5.91$ and $0.14\le u\le0.86$ in code units, with $j=1,2,3$. We initialized the reference moments by three-point Gaussian quadrature in each coordinate per cell. The spacings are $h/M=0.03/j$, $\Delta u=0.012/j$ and $\Delta v/M=0.01/j$. The exterior has $240j$ intervals. These six evolutions omit the passive probe.
+
+For each history let $\mathcal R$ be the difference between the change in enclosed mass and the integrated physical flux (Appendix~\ref{app:material}). We measure
+\[
+ B_T=\max_{k=0,\ldots,T/M}
+ \left|\mathcal R_B(kM)-\mathcal R_A(kM)\right|/M
+\]
+at $r=4.47M$. These maxima use common integer times. They give no guarantee about intervening values. As a check we also average the signed residual over radius before differencing, with Gaussian weights of width $0.18M$ centered on this face, truncated at four widths and normalized to sum to one.
+
+\begin{table}[ht]
+\centering
+\caption{Differential mass balance at fixed initial weight\label{tab:mass}}
+\begin{tabular}{rrrrr}
+\toprule
+$h/M$ & $10^6B_{60M}$ & $10^6B_{75M}$ & Averaged & Individual\\
+\midrule
+0.030 &18.37&44.34&1.668&1899\\
+0.015 &3.513&18.57&0.436&145\\
+0.010 &0.701&5.419&0.436&120\\
+\bottomrule
+\end{tabular}
+\tablecomments{Last two columns give the radially averaged differential maximum and the larger separate residual at the face through $75M$, both in units of $10^{-6}M$.}
+\end{table}
+
+The decrease at a single face is appreciable (Table~\ref{tab:mass}). The effective exponents $\log(B_{T,1}/B_{T,2})/\log(h_1/h_2)$ for adjacent spacings are 2.39 and 3.98 at $60M$, then 1.26 and 3.04 at $75M$. The averaged diagnostic changes very little on the last refinement at $75M$. The small differential error also depends on cancellation between much larger individual errors.
+
+A root error would involve the change in the fitted growing amplitude divided by its seed derivative. The flux residual has dimensions of mass and supplies neither quantity. The changing rates and the behavior of the averaged diagnostic give no defensible extrapolation of the root difference. Even a bound on the mass defect at this face would require a separate stability estimate to bound the error in the root.
+
+\subsection{Sensitivity of the fitted roots}\label{sec:roots}
+
+To evaluate the change in seed units directly, we repeated each matched calculation with $d$ displaced by $\pm3\times10^{-6}$. We chose this spacing after examining the central trajectories and the earlier displacement derivatives. Each of the twelve additional runs ends at $75M$. In each triplet, the fitted growing amplitude changes sign once. We interpolate between adjacent samples of opposite sign. This procedure measures the numerical sensitivity of a fitted zero. It cannot locate a first crossing after the end of a run.
+
+At $T=75M$, the three gaps are $(2.67532,2.71971,2.72456)\times10^{-6}$ in order of decreasing spacing (Figure~\ref{fig:robust}a). Between the last two grids the A and B zeros move by $0.154$ and $0.158$ parts per million, respectively. Their difference changes by just $0.00485$ parts per million, or $0.18\%$ of the fine gap. A large part of the motion of the two roots is common. Fitting a quadratic through the three weights gives gaps of $(2.67219,2.71799,2.72409)\times10^{-6}$. Ending the linear analysis at $60M$ gives $(2.67146,2.72653,2.73153)\times10^{-6}$. The change of fitting time on the finest mesh exceeds the last refinement increment. We retain the estimates separately.
+
+\section{Propagation of a Subsequent Electromagnetic Pulse}\label{sec:probe}
+
+To determine whether the change in the distribution of matter would affect radiation passing through the shell at a later time, we propagated the same weak $\ell=24$ field at $v=45M$ on each recorded geometry. The probe has no gravitational backreaction. Its input is proportional to $\sin^4[\pi t/(14M)]\cos(2.499t/M)$ on $0<t=v-45M<14M$, zero elsewhere, with unit incident squared norm. Part of the radiation from the initial sequence was still present when this pulse was introduced.
+
+Even if the matter were held fixed, the outgoing fields from the initial pulses could differ simply because the signs of the incident pulses differed. The advantage of introducing a separate pulse is that the waveform of this pulse is known and identical at emission. A difference at reception can then be attributed to propagation on the two recorded geometries. It remains to determine how much of the difference in geometry is associated with the motion of the particles.
+
+The outgoing radiation at large distances is described by the electromagnetic news $N=\partial_U\psi_{\rm pr}|_{x=1}$. We compared the two signals over the same interval $\mathcal G$ in Bondi time without adjusting their relative arrival times. The integrated power $E_j$ and the normalized difference $D$ were calculated using
+\begin{align}
+ E_j&=\int_{\mathcal G}N_j^2\,\dd U,\qquad
+ Q_N=\int_{\mathcal G}(N_B-N_A)^2\,\dd U,\\
+ D&=(Q_N/E_A)^{1/2}.
+\end{align}
+An ideal power measurement with uniform exposure instead gives $E_j/|\mathcal G|$ up to a common conversion. Squaring the news discards its sign. For example, two signals of opposite sign at every instant would give identical power measurements for any exposure length. The cross term $\int N_A N_B\,\dd U$ in $Q_N$ cannot be recovered from the two fluences.
+
+For the primary particle pair, $45\le U/M\le178$ gives $E_A=0.60423$, $E_B=0.60961$ and $D=0.09208$. In the late gate $165$--$178M$ the corresponding values are $0.0040755$, $0.0095580$ and $1.12057$ (Figure~\ref{fig:news}). The late power ratio is 2.345, compared with 1.0089 over the full interval. Only $0.67\%$ of A's recorded fluence is late. A large relative difference there is compatible with a small change in total power. A separate retuned particle preparation gives late $D=1.071$ and a power ratio of 2.199.
+
+To estimate the contribution of the remaining radiation from the initial pulses, a separate calculation exchanges particle loads between the two histories while keeping the pump, outer mass, exterior and clock together, then resolves the radial constraints. Averaging the two exchange orders assigns the pump and boundary a late difference norm only $1.46\times10^{-4}$ of the full one (Appendix~\ref{app:material}). This supports a predominantly material contribution under this convention. Exchanged backgrounds are auxiliary metrics, and the attribution depends on the slicing and grouping of sources.
+
+\subsection{A second material discretization through the late gate}\label{sec:continuation}
+
+On $75$--$105M$, $10^5D$ is 1.92 for the particle calculation and 1.87 and 1.95 on the live Eulerian grids. We extended the latter calculations from the saved states at $v=110M$ to $180M$. Both the incident sequence and the probe have ended at the injection boundary. Their remaining fields and the exterior evolution must be carried through the restart. We retained the grid-specific weights in Table~\ref{tab:live}. We disabled the stop at $|X|=1.5M$ for this diagnostic and kept the numerical checks on finite displacement, negative material weight and tube mass. Positions calculated from a small surviving fraction no longer track the original shell.
+
+For each evolution we tabulate the passive news every five time steps and interpolate linearly on its own Bondi clock. We take the union of the time knots and the two endpoints in $165\le U/M\le178$. For $\delta=N_B-N_A$ let subscripts $p$ and $h$ denote the primary particle pair and an Eulerian pair. Define
+\begin{equation}
+ \epsilon_N=\frac{\|\delta_h-\delta_p\|_2}{\|\delta_p\|_2},
+ \quad c_N=\frac{\langle\delta_h,\delta_p\rangle}
+ {\|\delta_h\|_2\|\delta_p\|_2}.
+\end{equation}
+We integrate products of the linear interpolants exactly on each subinterval. There is no adjustment of the relative phase, amplitude or time origin.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.97\textwidth]{figures/extension.pdf}
+\caption{(a) Difference of the received fields in the final gate, for particles and the two Eulerian grids with the last support extension. (b) Maximum differential mass residual up to each sampled time in the separate fixed-weight runs. The grids in panel (b) use the same face and phase-space limits. They end at $75M$ and give no estimate of the waveform error in panel (a).}\label{fig:late}
+\end{figure*}
+
+\begin{table}[ht]
+\centering
+\caption{Comparison of late probe signals\label{tab:late}}
+\begin{tabular}{lrrrr}
+\toprule
+Calculation & $E_B/E_A$ & $D$ & $\epsilon_N$ & $c_N$\\
+\midrule
+Particles & 2.34523&1.12057&\ldots&\ldots\\
+Original, coarse &2.03674&0.94469&0.18078&0.99833\\
+Original, fine &2.18058&1.03299&0.08277&0.99991\\
+Wider, coarse &2.03706&0.94485&0.18058&0.99834\\
+Wider, fine &2.18073&1.03305&0.08271&0.99991\\
+Final, coarse &2.03706&0.94485&0.18058&0.99834\\
+Final, fine &2.18073&1.03305&0.08271&0.99991\\
+\bottomrule
+\end{tabular}
+\tablecomments{Each pair uses one initial weight. Changing material support at $110M$ leaves the prior evolution intact. Agreement at the quoted precision measures sensitivity to these particular changes.}
+\end{table}
+
+By $180M$ less than one percent of the original particle number remains on either original grid in either history. We therefore inserted the distributions and their equilibrium references into larger arrays at $110M$, filling the new cells with zeros. The first expansion extends the radial range from $1.56M$ to approximately $15.5M$ and $u$ from about 0.12 to 1.10. Material still crosses the outer faces. On the finer grid only 1.12\% of B remains at the end of the late gate.
+
+After inspecting these losses we extended the radial grid for B nearly to the tube at $24M$. For A we used $1.56M$ to approximately $9M$ with a larger momentum interval, about 0.065 to 2.05. B uses approximately 0.105 to 1.10. The boundaries follow the original mesh. This history-dependent allocation is a diagnostic. The common rectangles provide the comparisons in Table~\ref{tab:late}.
+
+At the last sample before $v=178M$ the final fine grid retains 99.999\% of B. For A, 93.14\% of the initial number has crossed the inner cut since the restart and 5.91\% has left through the other boundaries. Only 0.95\% remains. Inner flux can represent capture. Loss through the other faces and any loss before the restart remain sources of error. Even with the larger domains, the fine-grid differential mass residual at the shell face reaches $0.305M$ by $v=178M$. On the coarse grid, suppressing equilibrium flux subtraction after $110M$ greatly reduces the subsequent imbalance but changes the late $E_B/E_A$ only from 2.03706 to 2.03646 (Appendix~\ref{app:switch}).
+
+The fine-grid change of support from the original to the final domain changes the signed difference by $1.22\times10^{-4}$ of its original norm. The change between the two final grids is 0.121 of the coarse norm. The close alignment in Figure~\ref{fig:late}a therefore coexists with substantial amplitude sensitivity. These evolutions share the field equations and differ in the treatment of the matter and in their tuned preparations. The late result is a consistency check on computed signals, with no controlled continuum error.
+\section{Which Histories Can an Observer Distinguish?}\label{sec:break}
+
+\subsection{Gain and Background}\label{sec:distinguish}
+
+An observer comparing the power ratios 1.0089 and 2.345 might choose to observe only the last part of the probe. Little energy arrives then. More importantly, a single positive measurement can be fitted to either history by changing the conversion from incident energy to recorded counts. We can ask which additional measurements would resolve the ambiguity.
+
+Let $s_j$ be the vector of responses to a specified history $j$ after exposure averaging. For a gain $g>0$ and additive terms with known time dependence in the columns of $Z$, write the mean measurement as
+\[
+                   y=g s_j+Z\eta .
+\]
+To make the role of the source explicit, write $s_j=W\mathcal T_j(x)$, where $x$ is the incident signal, $\mathcal T_j$ propagates it and forms the received power, and $W$ averages and samples the result. The map $\mathcal T_j$ can be nonlinear. Let $\mathcal X$ contain all allowed inputs. With $P$ the orthogonal projection off the columns of $Z$, the set of possible projected means is
+\begin{equation}\label{eq:sets}
+ \mathcal Y_j=\{gPW\mathcal T_j(x):x\in\mathcal X,\ g>0\}.
+\end{equation}
+A point in the intersection of the two sets is a measurement that both alternatives can explain. In the probe calculation $\mathcal X$ contains just the pulse of Section~\ref{sec:probe}.
+
+Each fit uses one gain for the whole record. Competing fits may assign different values to $g$ and $\eta$. The possible projected means now lie on the rays $gPs_j$. For unrestricted additive coefficients, two nonzero projected responses can give identical data exactly when one is a positive multiple of the other. The forward implication follows by applying $P$. Conversely, the remaining difference lies in the column space of $Z$ and can be absorbed in $\eta$. If both projections vanish the alternatives coincide, while a zero and a nonzero projection differ for strictly positive gain. Noise can still make them difficult to separate.
+
+For the calculated probe let $s_j$ contain mean values of $N_j^2$ and take the background to be constant. Consider two gates separated at $165M$ in the record from $45M$ to $178M$. Both histories have lower mean power in the later gate. After subtracting a constant, only the sign of the difference remains independent of gain. It is the same in both cases.
+
+The ambiguity occurs even with nonnegative background. The late fractions of the recorded energies are 0.006745 for A and 0.015679 for B. A flat background places $13/133$ of its counts in the late gate. If the background supplies 9.82\% of the total counts for A, the resulting late fraction equals that for B with no background. Matching the total by a change of gain then matches both counts in expectation. An arbitrarily large number of counts cannot distinguish these particular alternatives.
+
+Split the earlier gate at $105M$, the end of the early comparison in Section~\ref{sec:probe}. Let $e,m,l$ denote mean rates in the resulting $60M$, $60M$ and $13M$ gates. The ratio
+\[
+                   R_{\rm pr}=\frac{l-e}{m-e}
+\]
+cancels gain and constant background. For A and B it gives 0.02830 and 0.07075, or 0.02844 and 0.06645 after retuning. The weak early signal constrains the background. The three gates separate the recorded templates. Robustness to late-time numerical errors remains unverified.
+
+We applied the particle midpoint $0.049523$ without refitting to the new Eulerian profiles. The final coarse pair gives $R_{\rm pr}=0.02798$ and 0.06049 for A and B. The fine pair gives 0.02831 and 0.06561. The same decisions hold on both common domains. The sign of this comparison survives the change of material representation even though the predicted rates differ. A common bias in the computed fields could still affect both methods.
+
+We can quantify how little this split adds when the background is already known to vanish. Set $p_{ji}=\int_{G_i}N_j^2\,\dd U/E_j$ for gates $G_i$ partitioning the record. The squared Hellinger distance, normalized to lie between zero and one \citep{Metrics}, is
+\[
+                H^2=1-\sum_i\sqrt{p_{Ai}p_{Bi}} .
+\]
+For time-resolved intensity replace the sum by $\int |N_AN_B|\,\dd U/\sqrt{E_AE_B}$. Omitting the absolute value gives the corresponding overlap of the normalized signed fields. Taking absolute values increases the overlap, as does binning by the Cauchy--Schwarz inequality on each gate. The distance from unit overlap falls from 0.004211 for the signed fields to 0.003883 for resolved intensity and 0.0009383 for two gates. Splitting the early gate increases $H^2$ by only $1.03\times10^{-11}$. Thus a measurement of almost no use for distinguishing the two specified intensity profiles at zero background can decide whether they can be distinguished at all when the background is unknown. Appendix~\ref{app:order} examines finite counts.
+
+\subsection{The Cost of Removing a Trend}\label{sec:criterion}
+
+A constant rate is the simplest background. A slow drift removes another independent piece of information. To allow unequal or correlated errors, let the covariance be $LL^\Tr$ with $L$ nonsingular. Work in units in which the error covariance is the identity. For each measured template $s_j$ define
+
+\begin{align}
+ D&=L^{-1}Z,\qquad P=I-DD^+,\\
+ v_j&=P L^{-1}s_j,\qquad u_j=v_j/\|v_j\| ,
+\end{align}
+
+where $+$ denotes the Moore--Penrose inverse. The direction $u_j$ is defined for nonzero $v_j$. In these coordinates the gain changes the length of a projected vector and leaves its direction fixed.
+
+With $n_g$ measurements there are $n_g-\mathrm{rank}(D)$ available contrasts. For a polynomial of degree $d$ integrated over distinct consecutive gates, $d+2$ gates generally leave one contrast. Opposite signs suffice in one dimension. Equal signs require an additional contrast, and even then separation depends on the signals. No fixed contrast detects every possible history.
+
+For two distinct directions form $q_*=(u_B-u_A)/\|u_B-u_A\|$ and choose B if $q_*^\Tr L^{-1}y>0$. Let $\theta=\arccos(u_A^\Tr u_B)$. Let $\Phi$ be the standard normal cumulative distribution. Under Gaussian noise the signed distance of the mean from the boundary is $g\|v_j\|\sin(\theta/2)$ in standard deviations. The gain required for at least 95\% correct under each label is
+\begin{equation}\label{eq:threshold}
+ g_{95}=\frac{\Phi^{-1}(0.95)}
+ {\min_j\|v_j\|\sin(\theta/2)} .
+\end{equation}
+For a fixed direction with unwhitened errors use the actual projected standard deviation in the numerator. This is a classification probability for fixed inputs and clocks. It is neither a confidence limit on a fitted physical amplitude nor a false-alarm calculation for a search.
+
+In orthonormal coordinates on the projected subspace, two unit-covariance Gaussian laws have squared Hellinger distance $H^2=1-\exp(-\|\mu_A-\mu_B\|^2/8)$. At equal radii $\|\mu_j\|$ the correct fraction is $\Phi(\sqrt{-2\ln(1-H^2)})$. This identity follows by projecting the difference of the means on its own direction. For unequal radii the two individual margins in Equation~(\ref{eq:threshold}) matter.
+
+For the probe, start with the boundary at $165M$ and insert $105M$, $135M$ and $75M$ successively. Average the polynomial terms over each gate. With three gates a linear drift restores the ambiguity removed by splitting the early exposure. Each increase in degree costs one further split in this example (Table~\ref{tab:gates}). Even after the split the directions are close. A small perturbation of either waveform could change these angles appreciably. The thresholds quantify the discrimination of the stored numerical profiles under assumed errors. We have no bound showing that the error of the evolving metric is smaller than the effect.
+
+\begin{table}[ht]
+\centering
+\caption{Discrimination of the recorded probe powers\label{tab:gates}}
+\begin{tabular}{lrrrr}
+\toprule
+Background & Same sign & Split & $\theta$ & $g_{95}/\sigma$\\
+ & gates & gates & (deg) & \\
+\midrule
+Constant & 2 & 3 & 2.210 & 605\\
+Linear & 3 & 4 & 1.035 & 927\\
+Quadratic & 4 & 5 & 1.252 & 1039\\
+\bottomrule
+\end{tabular}
+\tablecomments{For each row the first design has one remaining dimension. The last two columns apply after a split. Both powers are divided by the maximum instantaneous A power. Equal independent errors $\sigma$ on the gate means are illustrative. A photon counter would generally give unequal errors.}
+\end{table}
+
+\subsection{Using the particle decision on the Eulerian fields}
+
+A rule derived from one calculation may perform poorly on another even when the differences between the fields are nearly parallel. We held $q_*$ fixed at its particle value for each design in Table~\ref{tab:gates}. Divide the Eulerian powers by the same peak particle A power. With equal independent errors the relevant signed margins per unit gain are $-q_*^\Tr s_A$ and $q_*^\Tr s_B$. Subtraction of a background in the fitted subspace leaves both unchanged. A negative value means that even the expectation is assigned the wrong label.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.96\textwidth]{figures/sensitivity.pdf}
+\caption{Sensitivity of two different inferences to the numerical representation. (a) The fitted zeros move together under refinement. Segments connect the two zeros on each grid and numbers give their separation in parts per million. (b) Smaller of the two signed margins with the particle decision direction fixed. Each background uses the split design in Table~\ref{tab:gates}. Eulerian points use the final support extensions. A negative margin indicates misclassification in the absence of noise. The lines connect discrete designs.}\label{fig:robust}
+\end{figure*}
+
+For constant background both margins stay positive. The fine Eulerian signals need $g/\sigma\simeq808$ for 95\% correct under both labels, compared with 605 on the particle templates. For a linear or quadratic drift, the coarse A margin changes sign on all three domains. Increasing the signal relative to the noise then makes the incorrect choice more probable. The corresponding fine-grid margins remain positive, but the requirements rise to 1660 and 2098 (Figure~\ref{fig:robust}b). These are separate designs with different gate boundaries. This comparison tests transfer of a fixed decision, whereas a direction recomputed from each grid can distinguish its own nonparallel pair by construction.
+
+\section{Discussion and conclusions}
+Holding the incident intensity fixed removes one route by which the forcing could change. Holding the spectrum fixed also rules out a redistribution of incident power toward a more efficiently trapped frequency. Neither restriction fixes the interference term after propagation. In the tested discretizations its effect can be amplified near a radial transition. Which initial shell lies near that transition depends sensitively on how the equilibrium is represented.
+
+The later probe tests a different part of the calculation. Its illumination is prescribed, and most of its fluence arrives before the largest relative contrast. Comparing the two material descriptions now tests the late signed difference directly. Both place more late power in B and give the same noiseless decisions under the three-exposure rule. The failure of the coarse calculation under the more flexible background assumptions shows how a numerical discrepancy can reverse an inference. The change in the B fluence under refinement, together with the local imbalance, prevents a precision prediction of this enhancement. Even the early refinement sequence cannot certify a nonzero continuum transition width.
+
+A further test should keep a common physical initial state and track the transported mass through a sufficiently large domain, with a local flux update consistent with the radial constraint. One would need to bound the induced error in the unstable amplitude and in the received field separately. Increasing the photon count in the idealized discrimination experiment cannot answer either question.
+
+\section*{Data and code availability}
+The \texttt{driven\_shell} directory of the accompanying research archive contains the Eulerian code, saved states, particle waveforms and gate calculations. The \texttt{verification} directory supplies the local mass checks. The particle waveforms come from earlier integrations. The companion \texttt{static\_shell} study shares an equilibrium prescription but assumes a fixed metric. No telescope data enter these evolutions. \input{record.tex}
+
+\begin{acknowledgments}
+Thomas McCurley directed the research.
+
+\textit{AI use disclosure.} Thomas McCurley used OpenAI ChatGPT (Codex) to help derive equations, write and run the evolution and verification software, interpret the numerical results and draft the text. Python scripts generated the figures from numerical output. Revision suggestions included feedback from Google Gemini. The verification scripts provide internal computational checks.
+\end{acknowledgments}
+
+\clearpage
+\appendix
+\renewcommand{\theHequation}{app.\Alph{section}.\arabic{equation}}
+\renewcommand{\theequation}{\Alph{section}\arabic{equation}}
+\makeatletter\@addtoreset{equation}{section}\makeatother
+
+\section{Numerical Evolution and Conservation of Mass}\label{app:material}
+
+\subsection{Initial Conditions and Numerical Integration}
+
+In static coordinates with lapse $e^\nu$, integrate $m'=4\pi r^2\varrho$ and $\nu'=(m+4\pi r^3p_{\rm rad})/[r(r-2m)]$ using the energy density and radial pressure in the local orthonormal frame. Match the inner and outer vacuum solutions and normalize at infinity. Circular null orbits occur at extrema of $e^{2\nu}/r^2$. The bound component is selected before sampling. The finite tube lapse used during evolution is a separate clock convention.
+
+The primary particle discretization samples 38 orbits at 120 phases each, with nominal mesh spacing $0.014M$. Deposit with a three-point quadratic B-spline. For cell-integrated loads $P_i,K_i$ at $r_i$, the first equation of (\ref{eq:constraints}) is linear in $m$. Holding the cell coefficients fixed gives
+\begin{equation}
+ a_i=P_i/r_i,\qquad m_{i,+}=e^{-a_i}m_{i,-}
+ +\tfrac12(P_i+K_i)\varphi(a_i),\qquad
+ \varphi(a)=\frac{1-e^{-a}}a,\quad\varphi(0)=1 .
+\end{equation}
+Here $a_i$ denotes a cell coefficient, separate from the boundary characteristic. Compose these maps to obtain outer mass $\mathcal M_h$. At fixed inner mass the group force is $-w_j^{-1}\partial_{r_j}\mathcal M_h$, with velocity $w_j^{-1}\partial_{p_j}\mathcal M_h$. Both derivatives include deposition. The radial field term uses squared edge differences shared between adjacent cells. The integrator uses $\ln p$ and fourth-order Runge--Kutta. After inner excision, a group ceases to deposit but its clamped position remains in the radius diagnostic. That late diagnostic loses its interpretation as a physical mean of the surviving matter. The strong exterior return is iterated in the particle calculation. The passive probe exchanges characteristics on the recorded metric.
+
+A check with fixed particle data and step $0.004M$ gives $(X_B-X_A)/M=(1.828,1.932,2.045)\times10^{-3}$ near $60M$ as the mesh spacing decreases from $0.0175M$ to $0.0140M$ and $0.0112M$. There is no plateau. Retuning the common seed to align the departures answers a different question.
+
+For the stationary Eulerian calculation put $\boldsymbol a=(\mathcal H_u,-\mathcal H_r)$. Varying the transport and radial equations gives
+\begin{align}
+ (\delta z)_v+\nabla\cdot(\boldsymbol a_0\delta z+z_0\delta\boldsymbol a)&=0,\\
+ (\delta m)_r+P_0\,\delta m/r&=(F_0\delta P+\delta K)/2,\qquad
+ (\delta\ln B)_r=\delta P/r .
+\end{align}
+The seed perturbation starts with $(\delta g,\delta n)=(g_0,n_0)$ at fixed central mass. The phase perturbation starts at zero, with the frozen B-minus-A radiation loads as forcing. Both include metric feedback. The linear material domain is $[3.7,5.3]\times[0.17,0.70]$ in code units.
+
+For nonlinear evolution the domain expands to about $[3.3,5.9]\times[0.14,0.86]$. The radiation domain extends from $1.56M$ to $24M$ and then to infinity. Evolve $z_-=(6n-g)/2$ and $z_+=(g-4n)/2$, so $n=z_-+z_+$ and $g=4z_-+6z_+$. The two nonnegative variables represent moments. Subtract the equilibrium numerical flux and limit outgoing donor flux to the available content. These operations introduce discretization error. For example, removing equilibrium subtraction in the prescribed-return runs changes the seed required to center the transition, although the paired signs persist.
+
+In the live scheme put $c_e=C_e(1-x)^2/R$. Integrating the two wave equations with their respective boundary values gives
+\begin{align}
+ \partial_v\psi_i&=a_i-\tfrac12\left[C_i\partial_r\psi_i+
+ \int_r^R B_i\Lambda\psi_i/r'^2\,\dd r'\right],\\
+ \partial_v\psi_e&=b_i+\tfrac{\gamma}{2}\left[c_e\partial_x\psi_e-
+ \int_0^x B_e\Lambda\psi_e/R\,\dd x'\right].
+\end{align}
+Use $a_e=\gamma c_e(0)\partial_x\psi_e(0)/2$ at each stage of the three-stage strong-stability-preserving Runge--Kutta update. The coarse and fine runs use 241 and 481 exterior nodes and steps $0.008M$ and $M/167$ respectively.
+
+\subsection{Local Conservation of Mass}
+
+At fixed radius the physical mass flux from $4\pi r^2 T^r{}_v$ gives
+\begin{equation}
+ \mathcal J=-\frac12\int\left(Fu+\frac{1}{r^2u}\right)\mathcal H_u g\,\dd u
+  +\frac{\epsilon}{B}\psi_v(\psi_v+C\psi_r),\qquad
+ \mathcal R=m(v)-m(0)-\int_0^v\mathcal J\,\dd v' .
+\end{equation}
+For the original grids we use the archived integer-time series, including the endpoint at $114M$. The five-step fine-grid output of the separate probe extension last samples $113.982M$ before that endpoint. The diagnostic uses fourth-order face reconstruction and three-point momentum quadrature independently of the transport flux. At the shell gate the maximum $|\mathcal R_B-\mathcal R_A|/M$ through $60M$ decreases from $8.13\times10^{-6}$ to $9.07\times10^{-7}$. Yet the separate fine-grid residuals reach $1.68\times10^{-4}$ and $1.67\times10^{-4}$. By $114M$ the maximum differential residual grows from $0.00376$ on the coarse mesh to $0.00636$ on the fine mesh. Early cancellation of common errors supplies no late error bound.
+
+Global Bondi balance is a weaker diagnostic of local transport. The coarse tube runs have maximum residual $1.43\times10^{-9}M$ through $114M$. Evolving the inner mass from the electromagnetic flux at $1.56M$ and then integrating outward changes the fitted gap by $-2.60\%$ and yields a residual of $1.39\times10^{-3}M$ through $116M$ in the retuned pair. These are different numerical closures and end times. No calibrated projection of their errors onto the growing perturbation is available.
+
+\subsection{Origin of the Late Coarse-Grid Imbalance}\label{app:switch}
+The Eulerian update subtracts the equilibrium flux and limits outgoing transport to preserve positivity. These operations interact. Subtracting a reference flux can leave transport out of a nearly empty cell. Limiting the result need no longer preserve the cancellation of the reference flux.
+
+We tested this explanation retrospectively on the two final coarse runs. Write $\Delta\mathcal R=\mathcal R_B-\mathcal R_A$. At integer $v/M$ from 110 to 178, we differentiated the radial mass constraint along the discrete evolution and subtracted $\mathcal J$ at $r=4.47783M$. We used centered steps $10^{-3}M$ and $10^{-4}M$. Trapezoidal integration of the differential rate with the smaller step gives $0.28574M$, close to the recorded change $0.28559M$. With the same states, subtraction alone gives $-0.00199M$, limiting alone $0.000288M$ and neither operation $0.000266M$. Only the first rate calculation follows the update that generated the states.
+
+\begin{figure}[htb]
+\centering\includegraphics[width=.97\textwidth]{figures/restart.pdf}
+\caption{Restart at $v=110M$ on the coarse grid. (a) Absolute change in the differential mass residual at the shell face. The dashed curve retains the positivity limiter and omits the equilibrium subtraction. (b) Original signed contrast of the probe fields (solid) and the effect of this change on that contrast (dashed), magnified by 500. The two panels use different clocks.}\label{fig:restart}
+\end{figure}
+We then evolved both histories again from $110M$ to $180M$, disabling only the reference subtraction after restart. By $v=178M$ the signed change in $\Delta\mathcal R$ was $0.000151M$, leaving $-0.001493M$ including the inherited imbalance. In the late gate (Figure~\ref{fig:restart}) the change in $N_B-N_A$ had $7.07\times10^{-4}$ of its original coarse norm, without realignment. The coarse A decision remained incorrect under both fitted drifts. About $7.0\%$ of A still left through faces other than the inner cut. This test changes the treatment of equilibrium and leaves earlier errors intact. Advanced time at the material face and Bondi time at reception label different events. The small response to this switch supplies no bound on the error in the received signal.
+
+\subsection{Contributions of Matter and Radiation to the Received Pulse}
+
+Write $N_{ij}$ for the passive news with material loads from history $i$ and pump loads, outer mass, exterior and clock from $j$. Reintegrate the radial constraints for each exchange. Then
+\begin{align}
+ \delta N_{\rm m}&=\tfrac12(N_{BA}-N_{AA}+N_{BB}-N_{AB}),\\
+ \delta N_{\rm p}&=\tfrac12(N_{AB}-N_{AA}+N_{BB}-N_{BA}).
+\end{align}
+Their sum is $N_{BB}-N_{AA}$. Their squared norms need not add because the vectors need not be orthogonal. The quoted pump fraction uses the norm ratio, not a fraction of radiated energy. A reference calculation of each integral uses the union of time knots and both gate endpoints. For linearly interpolated values $y_0,y_1$ the integral of the square across an interval $\Delta U$ is $\Delta U(y_0^2+y_0y_1+y_1^2)/3$.
+
+\section{Observability Checks}\label{app:order}
+
+The particle exposure design was chosen after the particle signals were known. We use the archived passive news, interpolated linearly on each clock. We integrate products exactly between the combined knots, splitting at field zeros for absolute products. For signed fields the gap from unit overlap is half the squared distance between unit-normalized fields. It differs from $D$ in Section~\ref{sec:probe}. The Hellinger calculation describes signal shape with total counts fixed. It assigns no noise law to a measurement of signed field.
+
+For an illustrative counter with independent Poisson counts proportional to integrated power plus a constant rate, conditioning on the total $n$ gives multinomial probabilities $(1-f)p_{ji}+f|G_i|/(133M)$ for a background fraction $f$. With two gates, $f=0$ and equal priors, half the summed minimum of the two binomial mass functions gives error probabilities 0.0840 and $7.11\times10^{-6}$ at $n=1000$ and 10,000. These values assume the primary templates are exact.
+
+For three gates choose B if $(l-e)-c(m-e)>0$, with $c=0.049523$ from the primary midpoint. Using the linear contrast avoids division by a noisy rate difference. We evaluated the probabilities by conditioning on the early count and summing the binomial tails for the late count among the remaining events. We also drew 100,000 count vectors per case (Monte Carlo standard errors at most 0.0016). At the nominal times with $f=0$, the exact conditional probabilities of correct classification at 1000 counts are 0.952 and 0.866 for primary A and B. At 10,000 counts the smaller fraction over both preparations and histories exceeds 0.998. Shifting all boundaries by either $-1M$ or $+1M$ leaves all noiseless decisions unchanged. Combining the earlier shift with $f=0.10$ lowers the 10,000-count fraction for retuned B to 0.796. These are design calculations for the given signals. They do not model time-dependent backgrounds or errors in the late numerical evolution.
+
+\bibliography{references}
+\bibliographystyle{aasjournalv7}
+\end{document}
