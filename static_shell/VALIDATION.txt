@@ -1,0 +1,45 @@
+Static shell experiment, revision 3
+Checks of new calculations and replay boundary
+
+The two source archives were checked against their manifests before editing.
+The previous replay ZIP has SHA-256
+e2ee8315e885781c374ff82ebe60b7911ddf4a413113c5236fe75a51aa27f930
+The starting Stage52_Light_Curves.csv has SHA-256
+e07a14d2803270e95f036e08529807b2bf4857c3607349a1a423404da73b62d5
+
+The previous 31 saved numerical tables, input files and four vector figures
+are byte-identical to those in version 2. The article source differs in
+Sections 2.3 and 4.3 and in the accompanying ZIP name. The bibliography
+and class files are unchanged. A clean build of the Overleaf ZIP was compared
+with the reference PDF page by page, including text and raster output.
+
+A fresh replay from the reduced photometry ran the complete analysis driver
+in a separate directory with Python 3.12.16. The regenerated 33 CSVs were
+compared with the reference files with rtol 1e-6, atol 2e-7 and selected
+tighter tests. All figures were compared after rendering, and the output of
+crosscheck.py matched CROSSCHECK.txt. The master synthesis and earlier
+releases are unnecessary to run this archive.
+
+The projections used the 24 previously retained masks. The new implementation
+uses a pseudoinverse and a chord length. The quadratic margins and angles
+were checked against the QR and inner product calculation on every block.
+The strip calculation uses one emission time and a common radial reference.
+Endpoint differences were checked by changing the ray quadrature and by
+integrating the impact parameter over the strip. The internal tolerance
+for both time checks was 1e-6 second. See docs/PROJECTION_AND_STRIP.md.
+
+No telescope data were newly acquired. The custom raw detector reductions
+were not repeated. The two additional calculations concern model responses.
+All automated checks were performed with AI assistance. They give no
+independent human validation or proof of astrophysical applicability.
+
+Numerical comparator
+33 CSV files compared. Geometry, timing, likelihood, transfer, paired-flare, radius, projection and strip checks passed.
+Maximum absolute probability change on temporal refinement: 3.478299893211467e-05
+
+Rendering checks
+main.pdf  12 pages checked at 144 dpi
+light.pdf  1 pages checked at 144 dpi
+optics.pdf  1 pages checked at 144 dpi
+pulse.pdf  1 pages checked at 144 dpi
+sensitivity.pdf  1 pages checked at 144 dpi

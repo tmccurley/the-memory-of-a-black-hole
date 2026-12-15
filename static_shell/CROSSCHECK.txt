@@ -1,0 +1,7 @@
+Leading six finite-bundle weight check, maximum fractional difference 2.3504636015303504e-08
+2024-03-21 direct sum-of-squares score 0.07420207806121688
+2024-04-05 direct sum-of-squares score 0.06041212327261067
+2024-04-07 direct sum-of-squares score -0.05830238663314276
+Equal-eigenvalue check 0.82 absolute power error 1.7763568394002505e-15
+Equal-eigenvalue check 1.2 absolute power error 0.0
+Product entropy and all four binary bounds verified.
