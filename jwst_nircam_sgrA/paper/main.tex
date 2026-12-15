@@ -1,0 +1,448 @@
+% Manuscript for author review. See README.txt for build instructions.
+\documentclass[twocolumn]{aastex701}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[english]{babel}
+\hypersetup{hidelinks,pdftitle={Infrared Variability of Sagittarius A*},pdfauthor={Thomas McCurley}}
+\setlength{\emergencystretch}{1.5em}
+\journalinfo{}
+\shorttitle{Infrared Variability of Sagittarius A*}
+\shortauthors{McCurley}
+\newcommand{\sg}{Sgr~A$^{*}$}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\um}{\ensuremath{\mu\mathrm{m}}}
+\newcommand{\uj}{\ensuremath{\mu\mathrm{Jy}}}
+\newcommand{\br}{\beta_{\mathrm{eff}}}
+\newcommand{\dem}{\mathrm{em}}
+\newcommand{\mc}{M_{\rm c}}
+\newcommand{\mt}{M_{\rm t}}
+\newcommand{\Tr}{\mathsf{T}}
+\begin{document}
+\title{How Aperture and Read Selection Affect the Infrared Variability of Sagittarius A$^*$ Measured with JWST/NIRCam}
+\correspondingauthor{Thomas McCurley}
+\author{Thomas McCurley}
+\affiliation{Independent Researcher}
+\email[show]{tcmc921@gmail.com}
+
+\lefthyphenmin=3 \righthyphenmin=3
+
+\begin{abstract}
+The two infrared light curves of Sagittarius A$^*$ can agree closely in shape even when a change in one band predicts the wrong amplitude in the other. We reanalyze three 2024 James Webb Space Telescope visits using the same integration identifiers for comparisons between detector pixels. Outside the brightest continuous 96 minutes of each visit, the correlation of the 2.1 and 4.8~\um\ residuals ranges from 0.292 to 0.320 with four outer long-wavelength pixels. On the same samples it ranges from 0.847 to 0.860 with a more responsive pair. In 62 of 72 lower-count windows a signed contrast in the long camera selects the observed short-camera order over its reversal. Both statistics characterize previously reported interband variability. During high counts on April 7 the residual correlation is 0.967, yet the long-to-short slope is only 0.408 of the calibration transferred from smoother, fainter intervals. The corresponding smooth slope changes by a factor of 0.440. Most of the discrepancy is therefore present in the smooth component. Read timing matters for individual windows. The limited number of bright episodes and uncertainty in detector response preclude a unique interpretation of the change in slope.
+\end{abstract}
+
+\section{Introduction}
+An aperture centered on a bright variable source can lose its most informative measurements just as the source brightens. Pixels farther from the center may remain usable while receiving too little of the variable flux to track its smaller fluctuations. A change in correlation across a flare can therefore originate in the choice of detector samples.
+
+Measurements of the near-infrared flux distribution of Sagittarius A$^*$ (\sg) have long raised the question of how variability changes with brightness \citep{IR,Gravity}. With simultaneous observations at 2.1 and 4.8~\um, \citet{JW} found correlated variations, a change in the relation between the flux densities and short interband delays. We analyze those same observations. Our aim is to determine which features of the relative variability persist when we change the pixels or the intervals of accumulated charge used to estimate a count rate.
+
+We first compare apertures on exactly the same exposures outside the most prominent activity. We next ask how much of the bright-state amplitude change is already present in the smoother variations. A complementary test gives each lower-count window a single vote on the ordering of the short-camera fluctuations. This last comparison limits the influence of the largest excursions on the statistic.
+
+\section{Observations and measurement design}\label{sec:data}
+\subsection{JWST Observations and Aperture Selection}
+
+The JWST observations were obtained by \citet{JW} using the Near Infrared Camera (NIRCam) in F210M on NRCB1 and F480M on NRCBLONG. Program 2235 supplied 2023 April 13 and 2024 March 21. Program 3559 supplied 2024 April 5 and 7. We use STScI pipeline products, reference arrays and detector cutouts. The photometry below is a custom reanalysis. The fixed 2024 pointings have 1250, 1825 and 1825 paired integrations, respectively. Each SUB400P RAPID integration contains ten groups with frame time $h=1.65624$~s, nominal duration about 16.58~s and cadence about 18.24~s.
+
+Each of the two NIRCam detectors records an image of the same field. At 2.1~\um\ we can follow the source in the calibrated images made from successive integrations. At 4.8~\um\ the central pixels collect charge rapidly enough that some of the later measurements become unusable during a flare. One way to retain an estimate of the brightness is to measure the light falling farther from the center of the image. Another is to measure the central pixels earlier in the exposure. The former reduces the amount of source light collected in the aperture. The latter reduces the time available to measure it.
+
+To see why a direct comparison of the resulting light curves can be misleading, consider an aperture for which only the brightest part of a flare is missing. Even if the remaining fluxes were measured without error, their variance could be considerably smaller than that of the complete light curve. We therefore restricted both measurements to the same observations before calculating the effect of changing apertures.
+
+\begin{table*}[t]
+\centering
+\caption{Measurements of \sg\ at the fixed NIRCam pointings in 2024\label{tab:channels}}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{llll}
+\toprule
+Label & Aperture in subarray pixels & Rate estimate & Use in the comparison \\
+\midrule
+\multicolumn{4}{l}{\emph{F210M, 2.1~\um\ (NRCB1)}}\\
+T & Short comparison star & Pipeline ramp fit & Short-camera field control \\
+S & Radius 1.7 pixels & Pipeline ramp fit & Reference on all three dates \\
+R & Same as S & Line through reads 1--10 & Check the pipeline weighting \\
+Q & Same as S & $(R_3-R_1)/(2h)$ & Match the read range of A and B \\
+X & Same as S & $R_1/h$ & Compare first reads with H \\
+\midrule
+\multicolumn{4}{l}{\emph{F480M, 4.8~\um\ (NRCBLONG)}}\\
+O & Four outer pixels$^a$ & $(R_3-R_1)/(2h)$ & Provisional outer comparison \\
+A & $x=329,330$ at $y=313$ & $(R_3-R_1)/(2h)$ & More responsive pair outside peaks \\
+B & $x=329,330$ at $y=312$ & $(R_3-R_1)/(2h)$ & Adjacent pair farther from the core \\
+H & $x=329,330$ at $y=314$ & $R_1/h$ & Central pair through bright intervals \\
+U & Same as A & $R_1/h$ & Compare row 313 with H \\
+V & Same as B & $R_1/h$ & Compare row 312 with H \\
+F & Star pair, $x=285$ & $R_1/h$ & Long-camera field control \\
+J & Same as H & $(R_3-R_1)/(2h)$ & Test sensitivity to the reset level$^b$ \\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.95\textwidth}\footnotesize
+Coordinates $(x,y)$ refer to zero-based pixel centers. F uses rows 316 and 317 in March, 317 and 318 in April. S includes 9, 11 and 10 pixels on March 21, April 5 and April 7, respectively. R, Q and X use the April 7 aperture only. $R_j$ is the accumulated signal at read $j$ in the indicated camera and $h=1.65624$~s. The pipeline may omit affected reads. R uses an unweighted least-squares fit to all ten reads.\\
+$^a$The O pixels are $(327,310)$, $(326,311)$, $(325,312)$ and $(325,313)$ (Figure~\ref{fig:pix}a).\\
+$^b$Among the long-wavelength differences, only J permits repeated jump flags on reads 2 and 3 (Appendix~\ref{app:detector}).
+\end{minipage}
+\end{table*}
+
+\subsection{Selection at High Count Rates}
+
+The first F480M comparison measured a rank correlation between brightness and the covariance of linearly detrended residuals in 24-minute windows of twelve two-minute cells on the accepted core measurements, assigning different integrations within each cell to brightness and to the two residual series. March 21 served for engineering and the two April visits were reserved for that comparison. The five comparison apertures showed much smaller changes in residual covariance. A separate extraction from the wings recovered 263 of the 264 April integrations rejected by the core. It also lost 87 integrations that had contributed to the original statistic. These are different sets of measurements. Requiring every originally scored integration to survive removes six of the nine brightest April windows.
+
+Restricting the April measurements to complete common windows lowered the equal-date mean core rank correlation from 0.695 to 0.423 before changing apertures. On that same sample the wing gave 0.319. The paired wing-minus-core difference was $-0.104$. Its conditional 95\% interval $[-0.385,0.314]$ included zero. The matched comparison remained inconclusive.
+
+A subsequent fixed four-pixel extraction recovered 86 of those 87 missing measurements, increasing the number of complete matched windows from 29 to 35. It gave a reserved March response of 11.23~\uj\ against 13.50~\uj\ predicted in the 30,000--35,000~DN~s$^{-1}$ band. The ratio 0.832 missed the required 0.850. The 74 pairs came from one late episode. The missed criterion stands, although it does not establish a persistent bias. We treat the four outer pixels, denoted O, as provisional throughout.
+
+\subsection{Aperture and Read Selection}
+
+A nondestructive read measures the accumulated charge in a pixel without resetting it. For two such measurements, the increase in charge divided by the time between reads gives an estimate of the count rate. Any fixed offset common to the two reads cancels. A rate obtained from the first read alone includes light collected immediately after the reset and is more sensitive to an error in the initial level. Thus two estimates from the same integration can differ even if neither read is saturated.
+
+Table~\ref{tab:channels} identifies the measurements used in the two comparisons. Each light curve gives the change in flux density within the selected aperture, expressed in \uj. We made no correction for the light falling outside the aperture or for extinction along the line of sight. The short-wavelength reference, S, is the field-corrected sum over a circular aperture of radius 1.7 pixels in the calibrated images for each integration (CALINTS). In the first comparison we retain S and change the long-wavelength pixels, keeping the same read interval. In the second we use an early measurement of the central pair, H, to follow the bright portions of the light curve. The letter designations for apertures are independent of the names of the theoretical pulse sequences.
+
+For A and B, the long camera measurements require clean groups through read 3 in the available RAMP cutouts. Among horizontal pairs offering at least 20 candidate windows per date, A had the larger detector response. B samples the next row outward (Figure~\ref{fig:pix}). This engineering choice followed inspection of the long-camera data.
+
+During the brightest portions of the observations, the detector processing frequently identified abrupt changes in accumulated charge on both the second and third reads. These changes are recorded as jump flags. A flag or early saturation in either pixel removes the entire pair from the three-read measurement. The later analysis therefore uses H, the sum from two central pixels measured with $R_1/h$. U and V apply this same rule to the A and B locations. A valid first read precedes many of the later flags, but can include a reset offset or an unrecognized hit. Each estimator is applied across its whole sample. In particular, the low-count measurements used to calibrate H are also made from the first read of the central pair. Otherwise, a change in aperture at the onset of a flare could itself produce a change in the measured ratio of the two fluxes. No gaps are filled with a different estimator. Appendix~\ref{app:detector} gives the reductions, missing counts and timing assumptions.
+
+\subsection{Time Intervals and Brightness Classification}
+
+The exposures from both cameras were matched by visit, segment and integration number. We refer to each matched pair by its integration identifier (ID). Each 12-minute window was divided into six two-minute cells. An integration pair was included only if both exposures fell entirely within the same cell. We required at least four pairs in each of the six cells and calculated the arithmetic mean in each cell. No values were interpolated. Changing the required channels can change both the means and which complete windows survive. For each direct comparison we first selected the IDs common to all measurements in that comparison. Requiring only that the same windows be present would have allowed the two apertures to sample different parts of a rapid rise within a single cell.
+
+The earlier pixel comparison excludes the eight contiguous windows with the highest mean long-wave level. The run was selected before short-camera matching, using six equally weighted cell means per window. These are zero-based windows 9--16, 24--31 and 33--40 in chronological date order. Windows outside a run can still include flares. The later amplitude comparison classifies each scheduled window by the median weighted first-read core proxy \emph{before} matching. Low means at most 27,000~DN~s$^{-1}$ and outside the run. High means above 30,000~DN~s$^{-1}$ irrespective of run. Intermediate windows do not enter these two strata. Some of the pixels used to classify the brightness also enter H. These exploratory definitions were applied to known visits. They do not provide an untouched validation sample.
+
+\subsection{Scope of the comparisons}
+Only the earlier single-band comparison reserved the April dates. We had inspected all three fixed pointings before the matched two-band analysis. The choice of A and B followed examination of long-camera response and coverage. We kept the definitions fixed within each reported comparison. The order test was specified internally after the interband correlations were known. All subsequent intervals condition on the selected measurements. They omit uncertainty from choosing the extraction and from observing a different set of dates. The 2023 dither sequence provides a separate test of sampling and calibration with the same instrument (Appendix~\ref{sec:2023}).
+
+\section{Shape and amplitude on common integrations}\label{sec:obs}
+\subsection{Calculation of the Correlation and Relative Amplitude}\label{sec:statistics}
+
+During a rapid increase in brightness, even a smoothly varying light curve can have a large standard deviation. To separate this change from the smaller fluctuations about it, a second-degree polynomial was fitted to the six cell means in each band. A measurement above the fitted curve has a positive residual even if the source was fading at the time. If the corresponding measurement in the other band also lies above its fitted curve, the two residuals make a positive contribution to the covariance. Two measurements below their respective curves make a positive contribution as well.
+
+Let $x_i$ and $y_i$ represent the six short- and long-wavelength means, respectively, in window $i$. At cell centers $t=-2.5,-1.5,\ldots,2.5$ define
+\begin{align}
+ D_2&=(\boldsymbol 1,t,t^2),\qquad
+ P_2=I-D_2(D_2^\top D_2)^{-1}D_2^\top,\\
+ u_i&=P_2 x_i,\quad v_i=P_2 y_i,\qquad
+ m_i=x_i-\bar x_i\boldsymbol 1-u_i .
+\end{align}
+Define $n_i$ analogously for $y_i$. The residuals have rank three and the centered fitted changes have rank two. Curvature is removed locally. Neither component is a sharp frequency band. Write
+\begin{equation}
+ (K_i,E_i,F_i)=\tfrac13(u_i^\top v_i,u_i^\top u_i,v_i^\top v_i).
+\end{equation}
+$K_i$ is signed and measured in squared aperture units. Sum over windows before forming
+\begin{align}
+ r&=\frac{\sum K_i}{\sqrt{\sum E_i\sum F_i}},\qquad
+ b_f=\frac{\sum K_i}{\sum E_i},\\
+ b_s&=\frac{\sum m_i^\top n_i}{\sum m_i^\top m_i}.
+\end{align}
+The correlation coefficient $r$ describes the similarity in the shape of the two residual light curves. The slope $b_f$ measures the change in the 4.8~\um\ residual per unit change in the 2.1~\um\ residual. A corresponding slope $b_s$ was obtained using the fitted portions of the light curves after subtracting their means. Multiplying all long measurements by a positive constant changes both slopes while leaving $r$ unchanged. Large excursions carry more weight in $r$ than small ones.
+
+This distinction can also be seen by plotting each 4.8~\um\ residual against the corresponding 2.1~\um\ residual. If all the points fall on a straight line of positive slope through the origin, $r=1$, however steep the line may be. Suppose we estimate the slope using the gradual increase in brightness during a flare. The points representing fluctuations about the increase may lie close to a second line with a smaller slope. In this case we would correctly determine the sign of nearly every fluctuation while systematically overestimating its magnitude.
+
+To determine how accurately the relative amplitudes could be predicted from the smoother emission, we calculated a calibration factor $\beta_i=\max(0,b_s)$ using at least two low-count windows on the same date. The starting time of each of these windows had to differ from that of window $i$ by at least 48 minutes. Calibration can use both earlier and later windows. This is a reconstruction test, with no claim of real-time forecasting. Define
+\begin{align}
+ \br &=\frac{\sum\beta_i E_i}{\sum E_i},\qquad
+ \rho=\frac{b_f}{\br},\label{eq:ratio}\\
+ L_i&=F_i-2\beta_i K_i+\beta_i^2 E_i,\qquad
+ G=100\left(1-\frac{\sum L_i}{\sum F_i}\right).
+ \label{eq:gain}
+\end{align}
+$L_i$ is the squared residual error per degree of freedom. $G$ is the percentage reduction relative to predicting zero long residual. For one window with positive slope, completing the square gives $G=100r^2[1-(\beta/b_f-1)^2]$. Even $r$ close to unity cannot offset a scale more than twice the fitted slope. With varying $\beta_i$ we use Equation~(\ref{eq:gain}) directly.
+
+Unless specified otherwise, intervals in this section are 95\% within-date block percentiles. Scheduled gaps and masks travel with the blocks. They quantify sampling sensitivity on the observed visits, conditional on the data reduction and state labels. They exclude uncertainty in throughput, empirical selection rules and any model of the intrinsic spectrum (Appendix~\ref{app:uncertainty}).
+
+\subsection{Effect of Aperture Selection on the Correlation}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{figures/pixels.pdf}
+\caption{Changing pixels at fixed observing times. (a) Zero-based long-camera subarray coordinates. A and B use read differences, U and V use first reads at the same locations, H uses the central pair, and the four O pixels are spatially separate. (b) Each date compares O with A on the same source integrations outside the previously selected 96-minute interval. Bars are conditional 95\% block percentiles for each correlation. Paired differences are reported in the text.}\label{fig:pix}
+\end{figure*}
+
+The initial April 7 analysis with the outer aperture gave $r=0.712$ on 1534 matched integrations. Removing the originally selected 96-minute interval gave 0.454. The common selection rule of Section~\ref{sec:data} moved that exclusion one window later. On the available S/O samples outside each date's selected run, $r$ was $0.283$ $[-0.037,0.568]$ on March 21, $0.359$ $[0.209,0.514]$ on April 5 and $0.462$ $[0.327,0.614]$ on April 7. The 22, 37 and 38 windows here include integrations for which the more responsive pixels could not be used. To isolate the effect of the aperture we therefore recomputed both correlations on the smaller common sample.
+
+Using the same integrations outside the previously selected runs, S and A give $r=0.847$, 0.857 and 0.860 on March 21, April 5 and April 7, respectively. With O the correlations are 0.312, 0.292 and 0.320 (Figure~\ref{fig:pix}). The samples contain 20, 29 and 21 windows with 647, 941 and 674 paired integrations. Paired differences $r_A-r_O$ are $0.535$ $[0.136,0.913]$, $0.565$ $[0.365,0.790]$ and $0.540$ $[0.396,0.729]$. The larger correlations survive a further restriction to windows at or below the visit median long-wave level, giving 0.790, 0.857 and 0.860 for A. In this fainter March subset the interval for the improvement includes zero.
+
+The large change in correlation is consistent with dilution of the signal in O. Relative responses to the count proxy in O are only about 8--9\% of those in A. The largest individual proxy on any of these three outside samples is below 29,000~DN~s$^{-1}$. On April 7, A retains only 7 of 642 integrations above 30,000~DN~s$^{-1}$ before matching. Of the 635 losses, 625 involved repeated jump flags and ten involved early saturation (Table~\ref{tab:loss}). The close agreement of the residuals outside the selected runs therefore gives little information about the performance of A near the brightest peaks.
+
+Since the same 2.1~\um\ measurements enter both correlations, the increase in $r$ cannot be explained by having observed a different portion of the flare with A. A constant factor multiplying the entire O light curve would also leave its correlation unchanged. The advantage of a more responsive aperture is that a given change in source brightness can produce a larger change in the measured signal relative to the errors. This is particularly important after the smooth component has been subtracted.
+
+\subsection{Relative Amplitudes During Bright Intervals}
+
+All 4900 H measurements pass the first-read test. To compare the bright central pixels with the outer pixels, we required S, H, U, V and O on each integration. U and V are complete, so only S and O reduce the H sample. We used O to determine which integrations the two apertures had in common. Its measured flux does not enter the calculation of the slope for H. This restriction leaves 29, 44 and 46 complete windows across the three visits.
+
+An individual integration can exceed the high-count threshold even when most of the measurements in its window fall below it. Conversely, an interval classified as bright can include part of a rapid decline to lower counts. The individual losses in Table~\ref{tab:loss} and the classification of complete windows in Table~\ref{tab:high} consequently refer to different samples. In the high-count windows on each date the residuals are strongly correlated, although the slope relating them is smaller than that estimated from the smooth variations at low counts. March contributes just two high windows. April 5 has a smaller deficit than April 7 and retains positive reconstruction gain.
+
+\begin{table*}[t]
+\centering
+\caption{Measured 2024 short-to-long transfer using the first-read central pair H\label{tab:high}}
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Date & Low & High & High IDs & $r$ & $b_f$ & $\br$ & $\rho$ [95\%] & $G$ (\%) & Invalid\\
+\midrule
+March 21 &20&2&69&.916&2.937&4.628&.635 [.538,.755]& 56.0&1067\\
+April 5 &28&12&404&.915&2.382&3.801&.627 [.521,.855]&53.7&13\\
+April 7 &25&16&532&.967&2.193&5.378&.408 [.349,.579]&$-103.6$&5\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.94\textwidth}\footnotesize
+Count classes are assigned before requiring all five apertures. Statistics after the counts apply to high windows. Slopes are in long aperture \uj\ per short aperture \uj. Invalid counts refer to undefined high-state transfer draws out of 10,000. The corresponding intervals for $G$ in date order are [22.7,65.7], [12.8,79.3] and $[-232.6,41.9]$ percentage points.
+\end{minipage}
+\end{table*}
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.95\textwidth]{figures/april7.pdf}
+\caption{Intensity and residual amplitude on 2024 April 7. (a) Each curve has its own zero. For display, H is divided by the pooled low smooth slope. Gray spans mark all high windows. (b,c) The same short-wave residuals paired with H and O. Each window supplies six dependent points. Open circles are low and filled triangles high. Dashed lines show the effective low calibrations for the high sample and solid lines the fitted high residual slopes. Axes are differential aperture measurements.}\label{fig:apr}
+\end{figure*}
+
+In Figure~\ref{fig:apr}a the 4.8~\um\ curve has been divided by the smooth low-count slope for April 7. The curves nearly coincide during much of the first half of the visit. During the large flare the peaks still occur close together, but the scaled 4.8~\um\ curve falls well below the 2.1~\um\ curve.
+
+The 532 paired integrations in the 16 high-count windows were averaged in two-minute cells. Each filled triangle in Figure~\ref{fig:apr}b represents the residuals of a single cell. The triangles lie close to the solid line, giving $r=0.967$ with a 95\% interval of $[0.895,0.981]$. Yet the slope of this line is only $0.408$ $[0.349,0.579]$ of the slope predicted from the smooth low-count variations (dashed line).
+
+For each 1~\uj\ change in the short-wavelength residual, the fitted change in the long-wavelength residual was 2.193~\uj\ in the H aperture. The corresponding change estimated from the low-count calibration was 5.378~\uj. The discrepancy appears on both sides of the origin. The dashed line predicts too large an increase for positive residuals and too large a decrease for negative residuals. The resulting mean squared error was approximately twice that obtained by assuming zero residual variation in the longer wavelength band. The interval for $G$ includes positive values, so its sign is less secure than the substantial scale mismatch.
+
+\subsubsection{Dependence on Brightness and Time Scale}
+The comparison of the two slopes changes both the brightness of the source and the portion of the light curve used to estimate the slope. To separate these effects, we first compared the fluctuations with the smooth variations in the \emph{same} high-count windows. We then compared the smooth variations at high and low counts. Inserting the corresponding slopes into Equation~(\ref{eq:ratio}) gives
+\begin{equation}\label{eq:factor}
+ \rho=\frac{b_{f,H}}{b_{s,H}}
+       \frac{b_{s,H}}{b_{s,L}}
+       \frac{b_{s,L}}{\br} .
+\end{equation}
+Here the subscripts $H,L$ indicate high and low count states. The long-wavelength pixels are those of aperture H throughout. The smooth slope changes from $5.376$ to $2.367$. The three factors are $0.927$, $0.440$ and approximately unity. The first factor has a 95\% interval of $[0.788,1.081]$. The ratio of the smooth slopes has a paired interval of $[0.351,0.664]$. The small difference between $5.376$ and $5.378$ arises because each test window has its own training exclusions. The largest change in scale is therefore already present in the smoothly varying emission.
+
+If the discrepancy had been confined to the more rapid fluctuations, we would have expected the smooth slope to remain nearly unchanged as the source brightened, and the first factor to account for most of the reduction. Instead, the high-count residual slope is close to the high-count smooth slope. The interval on their ratio permits a further change and does not establish equivalence. Even at low counts the residual slope is only $3.822$, or 0.711 of the low smooth slope. Comparing residuals alone gives a high-to-low ratio of 0.574. This last comparison holds the method of removing the trend fixed. The factor 0.408 describes the accuracy of using a smooth low-count calibration for high-count fluctuations, whereas 0.574 describes how the slope of the fluctuations themselves changes with brightness.
+
+\begin{table*}[t]
+\centering
+\caption{Spatial and temporal sensitivity on April 7 at high counts\label{tab:tests}}
+\begin{tabular}{llrrrrr}
+\toprule
+Sample & Short / long & IDs & $r$ & $b_f$ & $\br$ & $\rho$\\
+\midrule
+Spatial & S / H &532&.967&2.193&5.378&.408\\
+ & S / U &532&.958&1.312&3.261&.402\\
+ & S / V &532&.938&.319&.695&.459\\
+ & S / O &532&.859&.103&.307&.337\\
+\midrule
+Short read weighting & S / H &532&.967&2.193&5.378&.408\\
+ & R / H &532&.966&2.190&5.391&.406\\
+ & Q / H &532&.976&2.229&5.216&.427\\
+ & X / H &532&.963&2.311&4.537&.509\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.94\textwidth}\footnotesize
+Each panel compares the same integrations in 16 windows. The spatial panel uses the four disjoint long footprints of Figure~\ref{fig:pix}. R uses all ten short reads, Q differences the third and first, and X uses only the first. Each pairing recalibrates on its own low sample. Values are aperture slopes, with a common change of units canceling in $\rho$.
+\end{minipage}
+\end{table*}
+
+\subsubsection{Effect of Individual Bright Intervals}
+Consecutive high-count windows were grouped into episodes, allowing one intervening window below the threshold. The first April 7 episode contributes two windows and 67 IDs with $\rho=0.626$. The later episode contributes 14 windows and 465 IDs with $\rho=0.406$. A single window (36) supplies 48\% of the absolute high cross-product. Removing the largest contributor gives 0.449. Lowering or raising both count boundaries by 1000~DN~s$^{-1}$ gives 0.391 or 0.460. Retaining the original sizes of the high and outside-low samples but selecting windows by short-camera rank gives 0.408. Dropping the requirement of valid O adds just three high IDs and again gives 0.408. These variations probe the accepted measurements. None reconstructs the missing peaks.
+
+A separate comparison used the smooth variations during one bright episode to estimate the response during the other on the same date. The time separation requirement was retained. This exploratory substitution raises April 7 gain to $-1.5\%$. Its paired change is 102.0 percentage points with interval $[-10.4,215.2]$ and 4479 invalid draws. Removing the late episode leaves little training information. The improvement therefore remains uncertain.
+
+\subsection{Sensitivity to Detector Response and Read Timing}
+
+\subsubsection{Spatially Separate Pixels}
+The reduction in slope appears in all four spatially separate measurements (Table~\ref{tab:tests}). Figure~\ref{fig:apr}c shows the result of replacing the central pair by the four outer pixels. The range on the vertical axis decreases considerably. Comparing the solid line with the dashed line \emph{within} each panel allows for the difference in the fraction of the image sampled by each aperture. The ratio of the high-to-low \emph{residual} slope change in U to that in H is $0.988$ $[0.907,1.068]$. This disfavors a large loss confined to H. The corresponding estimate for O is $0.729$ $[0.543,1.228]$, considerably less precise. Different pixels share the same instrument, pointing solution, illumination history and short-camera signal. They cannot bound a common gain change.
+
+\subsubsection{Loss of Measurements at High Counts}
+A later-read sensitivity J on the H pixels admits a restricted class of repeated jump flags (Appendix~\ref{app:detector}). Requiring J removes six high windows. On the remaining sample H's fraction increases from 0.408 to 0.488. Replacing H by J \emph{on that subset} then changes 0.488 to 0.450. Of 460 usable J measurements above the individual count boundary, 458 use the repeated-flag allowance. Selection alone changes the estimate more here than switching between the two estimators. J supplies a check on reset sensitivity, with very limited clean confirmation.
+
+\subsubsection{Exposure Duration}
+Matching the two first reads raises the fraction to 0.509 $[0.418,0.756]$. The low-state correlation falls from 0.854 to 0.538, and the short first-read median formal error on high IDs is 4.08~\uj\ against 1.69~\uj\ for S. The calibration denominator itself changes. A common-driver timing calculation also leaves a substantial unexplained discrepancy (Appendix~\ref{app:detector}). In zero-based window 41, using long pair B and a fixed historical slope 0.770, changing S to Q turns $G=-18.7\%$ into $+24.2\%$ on the same 31 IDs. Omitting that window entirely gives pooled $\rho=0.410$ for S and H. A timing effect that reverses a local score need not dominate the pooled scale.
+
+\subsubsection{Comparison Stars}
+On the 525 high IDs also supporting field measurements, S against H gives $r=0.966$, a short comparison star against H gives $-0.007$, and S against a long comparison star gives $-0.044$. Removing the explicit field corrections changes the source fraction to 0.410. Different stellar illumination and blending limit this check. A post hoc second-moment diagnostic in Appendix~\ref{app:uncertainty} also disfavors independent additive noise as the sole origin of the change. It cannot isolate a nonlinear response common to the source measurements.
+
+\subsection{Recovering the Order of the Fluctuations}\label{sec:order}
+
+A few large fluctuations can dominate a pooled correlation. We therefore apply a reversal test to individual windows in the same data used by \citet{JW}. The test characterizes the reported interband agreement. It provides no independent confirmation of that correlation and cannot establish an intrinsic arrow of time.
+
+Consider the six short-camera cell means $x$ and let $J$ reverse their order. The alternatives $x$ and $Jx$ have the same distribution of brightness and the same discrete Fourier power on the cell grid. The Fourier coefficients change by conjugation and a phase factor. Equivalently, we can leave the fitted quadratic in place and reverse only the residuals, since $P_2J=JP_2$. In this case the equality of Fourier power applies to the residuals. The second ordering is constructed from the data. Only the first was observed.
+
+Suppose the long-camera signal follows one ordering with unknown positive scale and an arbitrary additive quadratic within the window. The nuisance space is spanned by the columns of $D_2$ before grouping. With three successive pair means, the grouped quadratic has rank three. Either order fits any data. Regroup the cells as $1\mid2,3\mid4,5\mid6$. Merging the two interior means again gives a three-bin design of full rank. Keeping all four means leaves one independent contrast after subtracting the grouped quadratic, proportional to
+\[
+         C(x)=4(x_6-x_1)+5(x_2+x_3-x_4-x_5).
+\]
+Its weights sum to zero against $1,t,t^2$, and $C(Jx)=-C(x)$. Thus the remaining responses have opposite signs unless the contrast vanishes. We select the observed order if $C(x)C(y)>0$, with half credit for a tie. Each window contributes one vote. We assume positive response within a window. The sign supplies a single binary choice. It cannot recover six arbitrary cell values.
+
+We used the low-count windows outside the dominant runs and required common IDs for S, H, U, O and the short and long comparison measurements T and F. Of 73 such scheduled windows, 72 survived, containing 2394 paired integrations. H selected the observed short-camera order in 18 of 19 windows on March 21, 24 of 28 on April 5 and 20 of 25 on April 7. The equal-date mean was 0.868 $[0.791,0.937]$. Pairing different low-count windows within each date gave 0.480--0.490. The simultaneous controls S/F and T/H gave 0.528 and 0.533 (Figure~\ref{fig:order}).
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{figures/order.pdf}
+\caption{Ordering the fluctuations in the 72 lower-count windows. (a) The short and long contrasts $C/\sqrt{132}$ have the same sign in the upper right and lower left quadrants. Each point is one complete window. (b) Equal-date agreement and conditional 95\% block intervals on a common selection. Open symbols replace one source by a field star. The bottom row uses the full six-cell residuals. The vertical line marks one half.}\label{fig:order}
+\end{figure*}
+The disjoint pair U gave 0.842 and the provisional outer measurement O gave 0.725. Using the sampled midpoint times gave 0.882 for S/H. With all six cells the fraction was 0.928. The paired gain over four groups was 0.060 $[-0.007,0.132]$, leaving the size of the improvement uncertain. These are retrospective comparisons on the same visits (Appendix~\ref{app:order}).
+
+An agreement in sign does not guarantee that we have estimated the probability of agreement correctly. Of 54 S/H windows assigned probability at least 0.95 under a simple transfer of formal errors, six disagreed, compared with 0.22 expected. Appendix~\ref{app:order} examines this discrepancy and the effect of changing the relative time assigned to the two cameras.
+
+\section{Discussion}
+\subsection{Variability Outside the Brightest Intervals}
+
+A prominent flare visible in both bands can contribute most of the covariance of a visit. The correlation calculated over the entire visit could then be large even if the smaller fluctuations in the two bands were unrelated. The comparison in Figure~\ref{fig:pix} addresses this possibility in two ways. The brightest continuous interval was removed from each date, and the local change in brightness was fitted separately in each of the remaining windows. Much of the structure left after these operations was still common to the two bands when the more responsive pair of pixels was used.
+
+The weaker correlation obtained with the outer pixels on exactly the same integrations is important in interpreting the fainter measurements. In the wings of an image a small error in the correction for image motion can be comparable to the change in light from the source. The contribution of such an error to the measured variance need not decrease in proportion to the source signal. This would reduce the measured correlation even if the relative variations of the source were unchanged. The disagreement between apertures therefore gives us little basis for assigning a brightness below which the variations in the two bands become unrelated.
+
+The field stars provide a partial check. A change in background extending over both fields might also be seen when a comparison star is substituted for the source. The small correlations for these pairs on April 7 make this explanation less likely. However, a star of nearly constant brightness does not pass through the same range of detector counts as \sg\ during a flare. It is a poor measure of a change in response that occurs only at the highest count rates.
+
+\subsection{Comparison with Previously Published Flux Relations}
+
+\citet{JW} reported a broken relationship between dereddened fluxes, color evolution and short lags in these data. Their Equation~4 and Table~6 (arXiv:2501.04096v1) give bright-to-faint slope ratios of $2.02/3.70\simeq0.546$ over the visits and $1.82/4.04\simeq0.450$ on April 7. The latter is close to the smooth ratio 0.440 in Equation~(\ref{eq:factor}). If relative aperture response is constant across states, it cancels in such a slope ratio. As a retrospective check, multiplying all April 7 low calibrations by 0.546 raises the high gain to $82.7\%$, and using the date-specific factor gives $92.4\%$. The fits use overlapping observations and different state definitions. Neither substitution tests prediction on an independent visit. The multiwavelength study of \citet{Multi} adds X-ray and radio context to the April 5 infrared activity. Coincidence in another band does not calibrate these pixels.
+
+The published relation compares flux densities, whereas our slopes describe changes about a local mean or a fitted curve. There is a reason to expect a connection between the two. If the long-wavelength flux is a smooth function of the short-wavelength flux, a small fluctuation samples the local slope of that function. The slope can decrease as the source brightens even when both bands follow the same underlying variation. A quadratic fit over a finite interval averages over part of this relation, particularly during a rapid rise. Consequently the slopes estimated by the two methods need not be identical.
+
+The agreement on April 7 is consistent with this interpretation. It does not require an additional change in the emitting material specific to the shorter fluctuations. Conversely, the uncertainty in the residual-to-smooth ratio leaves room for such a change. Our contribution is to examine how much of the published trend is recovered from different detector pixels at the same observing times and how the result depends on the method of estimating the count rate. We make no claim to the first detection of the trend or to priority for the individual procedures.
+
+\subsection{Distinguishing Source and Detector Response}
+
+An aperture collects only part of the light from the source. To interpret the change in slope we must consider whether this fraction, or the conversion from accumulated charge to flux density, changes with brightness. For band $j$ and integration $k$ a simple measurement model is
+\begin{equation}
+ d_{jk}=a_{jk}\int w_{jk}(t)F_j(t)\,\dd t+B_{jk}+\eta_{jk},
+\end{equation}
+with normalized exposure weight $w$, effective aperture response $a$, local contamination $B$ and random error $\eta$. For small synchronous changes at constant $a$ and matched $w$, the slope approximates $(a_L/a_S)\,\dd F_L/\dd F_S$. A constant background disappears on projection. A moving blend and count-dependent gain can change a derivative. A delay also changes the projection when the windows contain sharp turns. Even perfectly correlated curves could have different slopes in the two states.
+
+For example, a decrease in the response of the long-wavelength detector at high counts would decrease the measured slope even if the spectrum of the varying source remained fixed. A greater relative increase in the short-wavelength emission would produce the same effect with a constant detector response. Taking the ratio of slopes between count ranges removes a fixed multiplicative calibration error. It cannot remove a calibration error that depends on the count rate.
+
+The comparison of H and U is useful because the same source illuminates the two rows at different levels. If the central row alone lost a substantial fraction of its response as the source brightened, the change in slope should be greater in H than in U. We found little difference between them. The two estimates would also agree if both rows lost the same fraction of their response or if the short-wavelength measurement used for both changed its response. The outer pixels do not provide an absolute calibration of the central pair. In particular, O failed the earlier test of its response between 30,000 and 35,000~DN~s$^{-1}$.
+
+Changing the read interval introduces a further ambiguity. For a rapidly varying source, an average over the entire integration may differ appreciably from the average over its first read. Near the maximum of a flare, observations on opposite sides of the maximum can even give residuals of opposite sign. The example of window 41 shows the importance of read timing for an individual interval. Over the full bright sample the slope remained below the transferred value when we used the first read in both cameras. This test also increased the noise in the short-wavelength measurement. We therefore cannot assign the difference between 0.408 and 0.509 entirely to time averaging.
+
+Reconciling the high-count H residuals with the calibration from the smooth low-count emission by rescaling H alone would require a factor $1/0.408\simeq2.45$, while a factor of 1.74 would match the low-count residual slope. Neither factor is a measurement of detector bias.
+
+\subsection{Interpretation of the Bright Intervals}
+
+\citet{JW} modeled the light curves using synchrotron emission from an evolving distribution of electrons. In the optically thin limit, the electrons contributing most strongly at 2.1~\um\ generally have higher energies than those contributing at 4.8~\um\ for the same magnetic field and pitch angle. An increase in the relative number of higher-energy electrons could then produce a larger increase in the short-wavelength flux and a shallower slope. Synchrotron cooling, overlapping components with different spectra or motion affecting the observed portion of a curved spectrum could also change this relation. The slope relating changes in flux need not equal the ratio of the total flux densities. A steady source blended with \sg\ would enter the latter ratio even if it disappeared entirely from the residuals. The differential measurements alone are insufficient to infer an absolute spectral index, a distinct population of radiating particles or a unique lag.
+
+The number of separate episodes limits how far this interpretation can be extended. On April 7 one interval contributed nearly half of the absolute cross-product. Removing it changed the estimated scale but left a substantial discrepancy. This indicates that the result extends beyond that interval within the same flare. It gives considerably less information about the range of slopes expected in another flare. The April 2023 data allow a comparison with a different pointing sequence and read interval. They show correlated fluctuations, but the higher group was selected relative to the other dwells at each position. The interval for the measured slope divided by the predicted slope includes unity. It would be inappropriate to combine these measurements with April 7 as repeated determinations of a single physical coefficient.
+
+A useful test would sample the rise and decline with simultaneous unsaturated reads and independently calibrated inner and outer apertures. The inner pixels reach a given count rate at lower source brightness. A slope change at the same count rate in each aperture would favor an instrumental effect. A change at the same brightness despite different count rates would favor intrinsic color evolution.
+
+\section{Conclusions}
+The correlations obtained from the more responsive long-camera pixels remain high after the dominant interval is removed. The contrast test shows how often the sign of a single measured fluctuation pattern agrees across cameras, with substantial uncertainty in the predicted error rate. On April 7 a single low-count calibration overpredicts bright residual amplitudes. Comparing the residual and smooth slopes at high counts places most of this change in the relation already seen at longer time scales. The measurements do not establish a separate physical transition in the rapid variations.
+
+\section*{Data and code availability}
+The \href{https://doi.org/10.17909/0z7e-gf46}{MAST observations} are from JWST programs 2235 and 3559 \citep{JW}. The accompanying archive includes the integration table, matched cells, control measurements and analysis code in \texttt{jwst\_nircam\_sgrA}. Its README identifies the separate detector archives required for a full reduction. The companion timing analysis in \texttt{static\_shell} uses the same 2024 photometry and April 7 slope comparison. \input{record.tex}
+
+\begin{acknowledgments}
+Thomas McCurley directed the research. We credit F. Yusef-Zadeh and collaborators for the JWST observations and published analysis. STScI, operated by AURA for NASA, provided data products and calibrations for NASA/ESA/CSA JWST.
+
+\textit{AI use disclosure.} Thomas McCurley used OpenAI ChatGPT (Codex) to help develop and execute the reduction and statistical analysis, derive the estimators, check calculations, interpret results and draft the text. Python scripts generated the figures from archived measurements or calculations. Revision suggestions included feedback from Google Gemini. The verification scripts provide internal computational checks.
+\end{acknowledgments}
+\facilities{JWST(NIRCam)}
+\appendix
+\renewcommand{\theHequation}{app.\Alph{section}.\arabic{equation}}
+\renewcommand{\theequation}{\Alph{section}\arabic{equation}}
+\makeatletter\@addtoreset{equation}{section}\makeatother
+
+\section{Photometric Reduction and Exposure Timing}\label{app:detector}
+
+\subsection{Fixed Pointings in 2024}
+
+For 2024 the long stamps contain four actual reads and ten groups of quality flags. Flags at later groups carry no missing intensity samples. For H, U and V require good static calibration and a clean first group on both pixels. For A and B require three clean groups, valid registration, finite rates and errors, and a consistency check on adjacent differences. O uses four fully valid pixels and the first-to-third difference with no jump allowance. The provisional J sensitivity admits clean groups or the repeated pair of jump flags $(4,4)$ on groups 2 and 3 after a good first read. With adjacent differences $a,b$ in DN, gain $g$ and correlated-double-sampling read noise $\sigma_{\rm RN}$ in DN, the step check requires
+\begin{equation}
+ |a-b|/\sqrt{\max(a+b,0)/g+3\sigma_{\rm RN}^2}\le7 .
+\end{equation}
+This does not turn the flagged J data into clean ramps. H and J share the first read.
+
+\begin{table}[ht]
+\centering
+\caption{High-count integrations and the separate window selection\label{tab:loss}}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{Individual proxy above 30,000 DN s$^{-1}$} & \multicolumn{3}{c}{All counts, S/H/O sample}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-9}
+2024 & Total & A & B & H & Used & Scheduled windows & Complete & IDs\\
+\midrule
+March 21 &147&13&105&147&62&31&29&970\\
+April 5 &473&3&324&473&355&46&44&1477\\
+April 7 &642&7&415&642&531&46&46&1534\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.9\linewidth}\footnotesize
+A, B and H are individual long acceptance counts. Used counts the high-proxy integrations entering the complete S/H/O sample. Table~\ref{tab:high} classifies whole windows by their median, so the ID totals differ. Of the 635 A losses on April 7, 625 involve repeated flags and 10 early saturation. Of 445 individual IDs above 35,000 DN s$^{-1}$, only 373 enter the main sample.
+\end{minipage}
+\end{table}
+
+For the first-read pairs estimate a median scene per visit and object. Fit a local plane within 2.3 pixels of each template pixel to obtain the gradient $\boldsymbol g_i$. Given field displacement $\boldsymbol d_t$, estimate background change $b_t$ after motion correction at radii of at least five pixels using at least 25 references in a $13\times13$ stamp. For rates $v_{it}$ in DN~s$^{-1}$, subtract the visit median from
+\begin{equation}
+ \sum_i c_i(v_{it}+\boldsymbol g_i\cdot\boldsymbol d_t-b_t),
+ \qquad c_i=10^{12}\,\mathrm{PHOTMJSR}\,\mathrm{PIXAR\_SR}\,
+ \mathrm{AREA}_i/\mathrm{flat}_i .
+\end{equation}
+The factor converts to differential aperture \uj. Aperture-specific constant references disappear under projection. Early detector corrections include a reference linearity correction. Residual count response, pixel covariance and moving blends are uncertain.
+
+\subsection{Effect of the Integration Time on the Measured Amplitude}
+
+The nominal short midpoint is 6.45--6.51~s later than the inherited three-frame long midpoint. For an idealized pixel clock relative to each integration start, a first read samples $[0,h]$, a read difference $[h,3h]$, and an equal-weight slope on ten reads centers at $5.5h$. Rewriting the least-squares slope as a weighted sum of successive increments gives weights $j(10-j)/165$ for $1\le j\le9$, obtained by summing the centered read indices after each increment. The actual pipeline may use different segments and weights.
+
+A conditional timing calculation interpolated the measured short curve at nominal midpoints across gaps no larger than 75~s. It applied both exposure kernels to that same unit-scale driver with imposed long delays of 0, 20 and 40~s, using eight substeps per interval. Repeating the matching and calibration gave synthetic high-state fractions 0.992, 0.943 and 0.851, compared with the measured 0.397 on the extra timing mask. Simple time averaging of that driver does not reproduce the pooled deficit. The driver is already smoothed and noisy. No subcadence variability was recovered and these delays were imposed, not fitted.
+
+\section{The 2023 April 13 dither sequence}\label{sec:2023}
+
+Visit 02235001001 used SUB640 RAPID with ten groups at $h=4.18584$~s. Transform the 2024 field templates using local sky coordinates, mask the central five pixels, cross-correlate the high-pass fields and refine translation by least squares. For each position fit the median image gradients and an offset to surrounding pixels. Require shifts at most 0.20 pixel and complete static support inside a 1.7-pixel radius. Keep separate zero points by position.
+
+The long pipeline rates are affected by saturation. For the early raw measurements subtract superbias and apply the reference linearity polynomial. Reject nonpositive raw values, bad reference masks and counts at or above 94\% of the saturation reference. The maximum long raw fractions through the first and second reads are 0.606 and 0.910. Permit only saturation and jump bits in the accompanying long rate flags. P2 and L2 are the short and long second increments divided by $h$. In each dwell keep triples with at least two valid pairs. Centers are about 138~s apart. No polynomial fit crosses a pointing change. For each lower test dwell omit it from calibration and require at least two distinct lower training dwells. No reliable formal errors were assigned to the custom raw sums.
+
+Unlike the fixed observations obtained in 2024, the pointing of the telescope was shifted between exposures on 2023 April 13. Four positions were repeated over 24 exposures, each consisting of 19 integrations. We refer to the time spent at each position during one exposure as a dwell. A header-only location misses the field match at the first pointing by roughly 82 short and 40 long pixels. Registration against surrounding stars was essential. All long target apertures have a saturation flag in the pipeline rate products. For this reason, we used the early raw reads after bias and linearity corrections and constructed a separate template at each pointing. We preserve differential aperture DN~s$^{-1}$ and make no conversion to the 2024 scale.
+
+Since successive integrations began 46.06~s apart, the first 18 integrations in each dwell were divided into six groups of three. The nineteenth remains in the template and the brightness ranking. At each position, the six dwells were ranked by their median short-camera pipeline measurement. The highest two were assigned to the higher activity group and the lower four were used for calibration. These are relative activity labels. In particular, higher does not imply the 2024 detector threshold.
+
+A pipeline short slope paired with the first long read gives $r=0.890$ on 432 scored IDs. Requiring zero short quality flags leaves no complete higher dwell. This motivated a post-inspection comparison of the second minus first reads on \emph{both} cameras, labeled P2 and L2. The raw measurements lack group-by-group jump certification. The nominal integration starts differ by just $-0.028$ to $+0.053$~s. The 288 lower and 144 higher IDs give $r=0.905$ and 0.933, respectively. In the higher group a short comparison star against L2 gives 0.069. The source fraction $\rho$ is $0.777$ $[0.567,1.128]$ with gain $82.0\%$. Dwell 6 contributes 81\% of $\sum|K_i|$ there. Removing it leaves $r=0.882$ and $\rho=0.735$ (Figure~\ref{fig:dither}). This date supports shared structure. Its interval includes unit transfer, and its activity scale differs from April 7.
+
+\begin{figure*}[t]
+\centering\includegraphics[width=.93\textwidth]{figures/april13.pdf}
+\caption{A separate dithered visit. (a) Second-increment residuals on both cameras in the eight higher-ranked dwells, with the short axis scaled by the lower-activity calibration for that position. The dashed line denotes equal amplitudes after scaling. (b) Each dwell's fraction of the summed absolute cross-products. Dwell 6 dominates the pooled estimate.}\label{fig:dither}
+\end{figure*}
+
+\section{Statistical Uncertainty and Comparison Sources}\label{app:uncertainty}
+
+We report the 2.5th and 97.5th percentiles of defined draws. Circular blocks within each date preserved scheduled gaps, labels and paired comparisons. The core--wing comparison used three-window blocks (9984 of 10,000 draws defined). The 2024 two-band comparisons used four-window blocks, with all 20,000 paired differences defined outside the bright runs. For the transfer test we refitted the calibration in 10,000 draws using the original window separations and resampled multiplicities. The six residuals per window are dependent. Correlations can extend beyond a block. For April 13 we resampled six four-position cycles with replacement and refitted the position slopes. Of 10,000 draws, 1235 lacked a valid higher-state P2--L2 transfer estimate. The higher P2--L2 gain interval is $[14.2,89.8]\%$. A separate implementation of the projection from released light curves in the internal computational review reproduced 2387 window-pair records. The check of first-read sums used the archived field corrections. This verifies arithmetic without validating the crowded-field model. These procedures cannot create independent dates. Exploratory variations and multiple subsets were not assigned discovery significances.
+
+Table~\ref{tab:field} shows how the 2023 star correlation changes with read weighting. Both intervals are broad.
+
+\begin{table}[ht]
+\centering
+\caption{Source and control pairs on common high-activity samples\label{tab:field}}
+\begin{tabular}{llrrrr}
+\toprule
+Date & Short / long & IDs & Mean $K_i$ & $r$ & 95\% interval for $r$\\
+\midrule
+2024 April 7 & S / H &525&2061.96&.966&[.893,.980]\\
+ & S / long star F &525&$-3.43$&$-.044$&[$-.227$,.209]\\
+ & Short star T / H &525&$-0.28$&$-.007$&\multicolumn{1}{c}{\ldots}\\
+\midrule
+2023 April 13 & Pipeline / L1 &144&33833&.897&[.733,.931]\\
+ & Short star T / L1 &144&936&.425&[$-.698$,.797]\\
+ & P2 / L2 &144&35182&.933&[.826,.952]\\
+ & Short star W2 / L2 &144&594&.069&[$-.592$,.349]\\
+\bottomrule
+\end{tabular}
+\par\smallskip\begin{minipage}{.9\linewidth}\footnotesize
+L1 denotes the first long read divided by frame time. W2 is the short star's second increment divided by frame time. Mean cross-products are in aperture $\mu\mathrm{Jy}^2$ for 2024 and (DN s$^{-1}$)$^2$ for 2023. Intervals use the original block or cycle draws where tabulated. The ellipsis marks an untabulated interval. The two dates have different activity definitions.
+\end{minipage}
+\end{table}
+
+For independent errors the variance of a cell mean is the summed variance divided by the squared count. Its projected noise contribution is $\mathrm{tr}(P_2\,\mathrm{diag}(\sigma_c^2))/3$. On April 7 subtracting formal short noise changes the low and high residual slopes from 3.822 and 2.193 to 3.935 and 2.195. This excludes calibration and correlated field errors.
+
+A separate post-inspection diagnostic writes the projected measurements as $x=z+e_x$ and $y=bz+e_y$, with positive $b$ and mutually uncorrelated signal and errors. For population moments, $K=b\,\mathrm{Var}(z)$ while $E$ and $F$ include nonnegative noise terms. Hence $K/E\le b\le F/K$. The sample analogues for April 7 are $[3.82,5.24]$ at low and $[2.19,2.35]$ at high counts. The low lower edge minus the high upper edge is 1.47 with a paired interval $[0.35,2.11]$. These ranges bound the model slope only under the stated assumptions. Both earlier dates allow zero gap. Selection on noisy counts, asynchronous response and correlated errors can violate this restricted model.
+
+\section{Comparison with reversed fluctuations}\label{app:order}
+For the six-cell infrared comparison the two projected templates have equal norm. The observed order is closer at any fixed positive scale when $(P_2 y)^\top(I-J)P_2 x>0$. In the timing check we averaged the first two powers of the nominal exposure midpoints within each cell for each camera. We used the contrast perpendicular to the grouped constant and these two columns, with sign aligned to $C$. This checks leakage from a smooth trend on irregular samples. The exact reversal symmetry refers to the cell grid.
+
+We resampled four scheduled windows per circular block within date for 20,000 paired draws. All primary draws were defined. For each of three one-sided lower bounds we used quantile $0.05/3$. The margins of S/H over one half, S/F and T/H were at least 0.282, 0.189 and 0.209, respectively, by this criterion. This adjustment covers only those three comparisons. Omitting one date gave 0.829--0.902. Residual motion, common corrections or response changes within a window could affect the test. Two grouping schemes need not retain the same information even if they use the same integrations.
+
+\subsection{Reliability and timing}\label{app:det}
+
+For Section~\ref{sec:order} take the normalized contrast
+
+\begin{equation}
+ q_R=(-4,5,5,-5,-5,4)^\Tr/\sqrt{132}.
+\end{equation}
+
+Assume that a latent short contrast is measured with Gaussian error and has a locally flat prior. Let the latent long contrast be a positive multiple $\beta$ of the short one. At fixed slope and independent camera errors the conditional probability of agreement is
+\begin{equation}\label{eq:vote}
+ p_{\rm agree}=\Phi\!\left(
+ \frac{\beta|q_R^\Tr x|}{\sqrt{\beta^2\sigma_S^2+\sigma_H^2}}
+ \right).
+\end{equation}
+The variances propagate formal errors of cell means through $q_R$. For each window we regress demeaned quadratic fits of the long band on those of the short band, using the other eligible windows on that date at least four window slots away. The slope is constrained nonnegative. The calculation assumes that a scale obtained from the smooth component transfers to the fluctuations. It omits uncertainty of the slope.
+
+For $H$ the model predicts 0.935 equal-date agreement. Among 54 windows with $p_{\rm agree}\ge0.95$, it predicts only 0.22 disagreements in total. We observe six. In $U$ six of 48 high-probability votes also disagree. Three failures occur in both measurements among 48 windows assigned high probability by both. The tests share the same short reference and some field corrections. We cannot assign the discrepancy to a particular camera or to spectral evolution, and independent binomial errors would be inappropriate.
+
+For a separate timing check we interpolated the long series at the short midpoint and one integration earlier and later, retaining 2391 common IDs in 72 windows. The H first-read center precedes the short midpoint by about 8.1~s. The mean projected cosine for H changed from 0.825 at alignment to 0.813 one step later. The change was $-0.012$ $[-0.051,0.025]$ for H and $+0.023$ $[-0.017,0.063]$ for U (20,000 paired four-window block draws). These adjacent shifts do not resolve a common lag.
+\bibliography{references}
+\bibliographystyle{aasjournalv7}
+\end{document}
