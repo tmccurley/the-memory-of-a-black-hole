@@ -1,0 +1,343 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,array,tabularx,fancyhdr,microtype}
+\usepackage[margin=.87in,top=.86in,bottom=.88in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}\setlength{\headheight}{14pt}\setlength{\emergencystretch}{15pt}
+\pagestyle{fancy}\fancyhf{}\lhead{\footnotesize THE MEMORY OF A BLACK HOLE}\rhead{\footnotesize STAGE 52\quad /\quad BRIGHT TRANSITIONS}
+\lfoot{\footnotesize Research direction by Thomas McCurley}\rfoot{\small\thepage}
+\newcommand{\ttl}[1]{\clearpage{\LARGE\bfseries #1\par}\vspace{5pt}}
+\newcommand{\subt}[1]{{\large\bfseries #1}\par}
+\newcommand{\fig}[3]{\begin{center}\includegraphics[width=#1\linewidth]{figures/#2.pdf}\end{center}{\small #3}\par}
+\renewcommand{\arraystretch}{1.15}
+\hypersetup{pdftitle={Stage 52 | Infrared response in Sagittarius A*},pdfauthor={OpenAI | Research directed by Thomas McCurley}}
+\newcommand{\uj}{\ensuremath{\mu\mathrm{Jy}}}
+\newcommand{\sq}{\ensuremath{\mu\mathrm{Jy}^2}}
+\begin{document}
+
+{\small\bfseries OBSERVATIONAL RESEARCH REPORT \quad / \quad STAGE 52 \hfill 12 December 2026}\par
+\vspace{5pt}
+{\fontsize{21}{24}\selectfont\bfseries Infrared response changes in Sagittarius~A*\par}
+{\large How much of the April 7 mismatch survives different pixels and read times?}\par
+\vspace{4pt}
+\textbf{Main result.} On 7 April 2024 the two JWST cameras traced remarkably similar fluctuations through the bright activity. On 532 paired measurements in 16 high-count windows the residual correlation was 0.967. Yet each unit of short-wave fluctuation corresponded to only 2.19 units in the central long-wave pixel pair. Smoother variations at low counts predicted 5.38. The measured fraction was \textbf{0.408} (conditional 95\% interval 0.349--0.579).
+
+The larger change was already present in the smooth light curves. Their long-on-short slope fell from 5.38 to 2.37 between lower and higher counts. Within the high state the residual slope was 0.93 times the smooth slope. Most of the mismatch can therefore be described without invoking a process unique to fast fluctuations.
+\fig{.955}{01_visits}{\textbf{Figure 1.} Individual measured aperture changes. The long pair H is divided by three only for display. Gray spans mark high-count windows, hatching marks failed windows. The ordinate changes by date. Exposure times and selections are retained in the released light curves.}
+\textbf{Decision.} Keep the change in relative response as an observational result, strongest during one long episode. The sign of the reconstruction benefit in the original single window depends on how the short exposure is formed. A similar amplitude change on separate pixels survives that concern. A scale change of the size already published explains much of the discrepancy. Its intrinsic fraction remains unknown.
+
+{\small Research direction by Thomas McCurley. JWST observations by F. Yusef-Zadeh and collaborators. New reductions, calculations, graphics and text by OpenAI Codex. Internal report.}
+
+\ttl{1 \quad What is being measured?}
+A brightening can produce almost the same sequence of peaks and troughs in two cameras while changing the amount of flux in each peak. This investigation asks whether a scale learned during gentler changes still reconstructs the other camera's \emph{simultaneous} fluctuations. A calibration can use separate earlier or later windows. This is a reconstruction test, with no future forecast.
+
+Yusef-Zadeh et al.\ (2025, Table 1, \S3.3, Figs.\ 7--8) already report correlated infrared variability, a shallower bright-state flux relation, spectral loops and short interband delays. This study uses some of the same photons. Its additional contribution is to quantify how the measured response depends on detector support, time weighting and the state in which a scale is learned. It tests a differential aperture relation. The detector sums do not provide a calibrated spectral index.
+
+\subt{Starting point and numerical checks}
+I used the supplied Stage 51 integration series, its long-camera stamps and the separate review. Rebuilding six cell means on the exact historical IDs and fitting a polynomial directly recovered the archived window cross-products and transfer coefficients. The table concerns the old matched O and A sample \emph{outside} each date's designated eight-window interval.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+2024 & Windows & Paired IDs & $r(S,O)$ & $r(S,A)$ & A gain & A, wider cut$^*$\\
+\midrule
+March 21&20&647&.312&.847&71.57\%&.819 / .819\\
+April 5 &29&941&.292&.857&68.98\%&.895 / .902\\
+April 7 &21&674&.320&.860&65.15\%&.860 / .864\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small $^*$The review code buffered the \emph{surviving} dominant windows by four slots. It retained 12, 26 and 21 windows. Buffering the entire scheduled interval leaves 12, 21 and 20. Values in each pair follow that order. Neither treatment removes the lower-count association.}
+
+The maximum individual proxies on the three historical outside O and A sets are 28.54, 28.86 and 28.03 thousand DN/s. They exclude the most important regime for the current question. The more responsive A aperture cannot be used to infer what happened there.
+
+On April 7 the different O and B sample gave $r=0.739$ and gain 19.6\% for B outside the interval. Removing window 41 reduced $r$ to 0.628 and raised gain to 39.2\%. That window motivated this study. It was known before any new definitions.
+
+\subt{Historical scope}
+Stage 47's reserved March response was 0.832 against a required 0.850. Its repair stopped and its matched test remains inconclusive. O below is an exploratory outer measurement. Stage 49 did not establish a general rise-versus-decline difference. Here the high state refers to detector counts and can include a rise, a decline or a plateau. Neither earlier decision changes. The six accepted September 2023 dwells in Stage 51 remain a separate comparison.
+
+
+\ttl{2 \quad Exposure selection changes the question}
+NIRCam observed simultaneously in F210M on NRCB1 and F480M on NRCBLONG. The fixed pointings used RAPID, SUB400P, ten reads per integration. There were 1,250 paired integrations on March 21 and 1,825 on each April date. The cadence was about 18.24 s. The inherited S measurement sums a 1.7-pixel-radius short-camera CALINTS aperture after field correction. T is the short comparison star.
+
+The historical long pairs A and B use $(R_3-R_1)/(2h)$ from pipeline-corrected nondestructive reads in DN, with frame interval $h=1.65624$ s. They demand clean flags through group 3. Repeated group-2 and group-3 jump flags become common when the signal is large. Treating every such pair as reliable would assume the answer to a detector question.
+\fig{.95}{02_support}{\textbf{Figure 2.} Pixel centers are zero-based. The cross marks the inherited target location. Each label pair shares its two pixels but uses different reads. The right panel counts individual measurements before any cell cuts. The four April 7 denominators are 929, 254, 197 and 445. The near-zero bars for A at high counts correspond to five and two IDs.}
+
+\subt{A deliberately different measurement}
+H uses $R_1/h$ from two bright central pixels. U and V repeat this construction at the A and B positions. They require a clean first group and valid static calibration on both pixels. Later flags do not certify or invalidate an earlier sample. All 4,900 H measurements survive this rule. A reset offset, unrecognized hit or imperfect nonlinearity correction can affect an individual first read. A constant offset disappears on centering.
+
+On April 7, among 642 IDs above 30,000 DN/s, A retains 7 and B retains 415. Of A's losses, 625 have at least one pixel with the repeated jump code and 10 have early saturation. B loses 227 with repeated flags. Such counts can overlap. Above 35,000 DN/s there are 445 records, of which just 373 enter the main analysis. Neither repeated flags nor the missing peaks can be ignored.
+
+\ttl{3 \quad From detector counts to matched windows}
+\subt{Long-wave reduction}
+For each date, object and read estimator, let $v_{it}$ denote a rate for pixel $i$ at integration $t$. Build a temporal median template on good samples (minimum 50), then estimate its local gradient $\boldsymbol g_i$ by a plane within 2.3 pixels. Use the archived long-field displacement $\boldsymbol d_t$. The background $b_t$ is the median change after motion correction at radii of at least five pixels in the $13\times13$ stamp, with at least 25 references. The differential pair sum subtracts the visit median of
+\[
+ \sum_i c_i(v_{it}+\boldsymbol g_i\cdot\boldsymbol d_t-b_t),\qquad
+ c_i=10^{12}\,\mathrm{PHOTMJSR}\,\mathrm{PIXAR\_SR}\,{\mathrm{AREA}_i\over\mathrm{flat}_i}.
+\]
+The factor converts a pipeline rate to aperture \uj. It supplies no missing point-source throughput. Upstream ramp processing already includes a linearity correction. The data contain only four long reads, although ten groups of flags survive. All detector tests here use real reads.
+
+J tests the H pixels with the first-to-third difference. It permits either clean later groups or exactly $(4,4)$ per pixel, rejecting unequal steps above seven nominal standard deviations. For successive differences $a,b$, the statistic is $|a-b|/\sqrt{\max(a+b,0)/g+3\,\mathrm{RN}^2}$, with gain $g$ and CDS read noise in DN. This deliberately flagged sensitivity shares $R_1$ with H. O retains its inherited four-pixel extraction. F repeats the H method on the C1 field star. D is its older pair estimate.
+
+\subt{Define the state before testing the transfer}
+Use the median of the original weighted first-read core proxy across each scheduled 12-minute slot before common-ID selection. In thousands of DN/s, low is $\leq27$ outside the inherited dominant interval, intermediate is $(27,30]$, high is $>30$ including that interval, and the peak subset is $>35$. Dominant slots are 9--16, 24--31 and 33--40 respectively. Low-count dominant slots contribute only to broader summaries. The proxy shares pixels with H. An alternative selector uses short-camera ranks.
+
+Intersect S, H and O by visit, segment and integration. Both entire integrations must lie within the same two-minute cell. Keep a slot only if all six cells contain at least four pairs. Means use identical IDs and equal weights per cell. This retains 29/31, 44/46 and 46/46 slots (970, 1,477 and 1,534 IDs). Slots 13 and 30 in March and 2 and 30 on April 5 fail. No time interpolation enters these measurements. A high-state run is consecutive. Group runs separated by one non-high slot into one episode. These are bookkeeping units, not independently identified flares.
+
+\ttl{4 \quad Shape, scale and reconstruction error}
+Let $x_i,y_i$ be six cell means in slot $i$, short and long respectively. For nominal centers $t=-2.5,\dots,2.5$ in cell units, form the design matrix $D=(1,t,t^2)$ and $P=I-D(D^\top D)^{-1}D^\top$. The residuals $u_i=Px_i$, $v_i=Py_i$ have three degrees of freedom. The smooth changes $m_i=x_i-\bar x_i-u_i$ and $n_i=y_i-\bar y_i-v_i$ remove the mean from the fitted curves. These filters separate shapes inside 12 minutes. They are not sharp frequency bands.
+
+\[
+ K_i=u_i^\top v_i/3,\qquad E_i=u_i^\top u_i/3,\qquad F_i=v_i^\top v_i/3 .
+\]
+Pool before normalizing. The signed cross-product $K$ preserves amplitude, $r$ measures shape, and $b_f$ estimates the descriptive long-on-short residual slope.
+\[
+ r={\sum K_i\over\sqrt{\sum E_i\sum F_i}},\qquad
+ b_f={\sum K_i\over\sum E_i},\qquad b_s={\sum m_i^\top n_i\over\sum m_i^\top m_i}.
+\]
+The signed covariance has units of aperture flux squared. A factor of two change in long signal multiplies $K$ by two and $F$ by four, leaving $r$ unchanged. All slopes in this study put the shorter band on the horizontal axis unless an alternative pair is explicitly named.
+
+The first model fits $\beta_i=\max(0,b_s)$ on at least two distinct low slots on the same date at least four slot indices away from $i$. The second uses high slots in another episode, with the same separation. Smooth calibration never uses the tested residuals. Templates and positions use the visit, so this is conditional on the reduction. Define
+\[
+ L_i=F_i-2\beta_iK_i+\beta_i^2 E_i,\qquad
+ G=100\left(1-{\sum L_i\over\sum F_i}\right),\qquad
+ \rho={\sum K_i\over\sum\beta_i E_i}.
+\]
+$G$ is percent error reduction against zero residual. Negative means increased error. $\rho$ is the descriptive slope divided by the short-energy-weighted calibration. A value of 0.4 means the fitted scale is 2.5 times too large along the measured short-wave direction. For one positive-slope window, $G=100r^2[1-(\beta/b_f-1)^2]$. A high correlation cannot keep gain positive if $\beta>2b_f$.
+
+\subt{What the uncertainty covers}
+Draw 10,000 circular moving-block samples per date, four scheduled slots per block, truncating at the original slot count. Gaps travel with the draws. Reweight the original IDs of the windows, preserve their exclusions, and refit both calibrations. Report 2.5 and 97.5 percentiles of defined draws. An omitted test set, insufficient training or a zero denominator can invalidate a draw. These summaries condition on the aperture, selection and observed states. They omit uncertainty in episode boundaries, common calibration and between-night diversity. The internal analysis notes document exploratory choices. There was no external registration or blind test.
+
+
+\ttl{5 \quad Bright structure, smaller relative amplitude}
+\begin{center}\small
+\begin{tabular}{llrrrrrrr}
+\toprule
+Date & State & Slots / IDs & $\bar K$ & $r$ & $b_f$ & $\beta_{\rm eff}$ & $\rho$ & Gain \%\\
+\midrule
+Mar 21 & Low &20 / 671&23.5&.877&3.87&4.67&.829&73.6\\
+       & High &2 / 69&76.3&.916&2.94&4.63&.635&56.0\\
+Apr 5 & Low &28 / 939&31.9&.872&3.09&3.79&.814&72.2\\
+      & High &12 / 404&443.8&.915&2.38&3.80&.627&53.7\\
+Apr 7 & Low &25 / 838&38.7&.854&3.82&5.26&.727&60.4\\
+      & High &16 / 532&2076.6&.967&2.19&5.38&.408&$-103.6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small S and H on the common S, H, O sample. $\bar K$ is mean signed cross-product in \sq. $\beta_{\rm eff}=\sum \beta_i E_i/\sum E_i$. These rows omit intermediate slots. Each high window had positive $K$.}
+\fig{.96}{03_states}{\textbf{Figure 3.} Left, the fraction of the transferred response observed in residuals. Right, slopes fit within the indicated state. Open symbols denote low counts and filled symbols high. Bars show conditional block percentiles. Two March high slots cannot describe a population.}
+
+High-state $\rho$ intervals are [0.538, 0.755], [0.521, 0.855] and [0.349, 0.579]. For gain the intervals are [22.7, 65.7], [12.8, 79.3] and [$-232.6$, 41.9] percentage points, with 1,067, 13 and 5 invalid gain draws. On April 7 the mean long residual energy was 4,875 \sq, increasing to 9,923 \sq\ after subtracting the transferred estimate. Its point estimate is poor, but the interval does not fix the sign of benefit in another realization.
+
+The intermediate windows yield $\rho=0.836,0.935,0.577$ (4, 3 and 5 slots). The peak subset contains no March windows, two on April 5 ($\rho=0.536$) and eleven on April 7 ($\rho=0.404$). Sparse coverage precludes a universal monotone response or a measured physical breakpoint.
+
+\ttl{6 \quad Most of the April 7 change is already smooth}
+\fig{.97}{04_curves}{\textbf{Figure 4.} Late April 7 measurements. The long curve is divided by the low smooth slope and both retain their own median zero. Gray shows the historical 96-minute interval. Hatching marks slot 41. The lower panel shows two-minute field-star means on common field IDs. The F division is for display only. The long star drifts late in the visit.}
+
+On April 7 the high-to-low smooth slope ratio is $2.367/5.376=0.440$ [0.351, 0.664]. The high residual slope divided by the \emph{high} smooth slope is $2.193/2.367=0.927$ [0.788, 1.081]. Their product is 0.408 to rounding. This is a descriptive factorization using the high state itself, not an out-of-sample improvement. The analogous low-state residual-to-smooth ratio is 0.711 [0.625, 0.869]. The scale mismatch is already apparent before examining fast bright changes.
+
+High-to-low \emph{residual} slope ratios reach 0.759 [0.694, 0.909] in March, 0.772 [0.609, 1.090] on April 5 and 0.574 [0.489, 0.801] on April 7. Fast and smooth estimates weight the component flares differently, so this comparison cannot assign a physical share to each process.
+
+\subt{Dependence on the state definition}
+Moving both boundaries down or up by 1,000 DN/s gives 18 or 15 high windows on April 7 and $\rho=0.391$ or 0.460. Selecting the same numbers of high and outside-low slots by S rank gives 0.408. Dropping O as a requirement adds three high IDs and leaves 0.408. None of these tests removes selection on the observed light curves.
+
+\ttl{7 \quad Why the original window is fragile}
+The April 7 OB window beginning about 12:45 UTC has 31 matched integrations in cells of 6, 5, 6, 5, 4 and 5. For S versus B, $K=138.59$, $E=377.86$ and $F=56.91$ in \sq. With $r=0.9451$, the best descriptive scale is 0.3668. The original smooth scale 0.7700 is just above the zero-gain boundary $2b_f=0.7335$. The error rises to 67.52 \sq. O on those same historical observations gives positive gain of about 49\%.
+
+\fig{.97}{05_windows}{\textbf{Figure 5.} Measured long residuals (solid circles) and simultaneous reconstructions. Left, B and a fixed historical scale for two short read choices on the same 31 IDs. Right, central H in the most influential high window, with each short measurement calibrated from separate low slots. Only six values and three residual degrees of freedom enter each curve.}
+
+\subt{A direct exposure experiment}
+I retrieved all four April 7 NRCB1 RAMP segments. Their 1,825 integration IDs and start, mid and end times match the earlier short measurements. I used the original aperture, its area correction and flat, and required clean flags throughout the selected reads. X is the first read, Q the first-to-third difference and R an equal-weight linear fit to ten reads. S remains the original pipeline slope. The middle segments were added after the first and last showed a time-weight effect.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Short input to B & $r$ & $b_f$ & $G$ at 0.7700 & New low $\beta$ & New $G$\\
+\midrule
+S, pipeline &.945&.367&$-18.7\%$&.767&$-16.8\%$\\
+R, ten reads &.943&.370&$-15.4\%$&.768&$-14.3\%$\\
+Q, first three &.959&.414&$+24.2\%$&.737&$+36.2\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fixed-scale change is 42.9 percentage points. The sign flips even without refitting. Q also changes the noise and readout sensitivity. All three fitted amplitudes still fall well below their calibrations. Only this one high OB window survives on April 7. It cannot represent the full bright transition.
+
+
+\ttl{8 \quad What happens across the full transition?}
+For a paired comparison require S, H, O, X, Q and R as well as the first-read star controls. The intersection retains the same 532 high IDs and 838 low IDs as the April 7 main sets. The long measurement below is always H. Each short scale is trained separately.
+\begin{center}\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Short & Low $r$ & High $r$ & High $b_f$ & $\beta_{\rm eff}$ & High $\rho$ & High $G$\\
+\midrule
+S &.854&.967&2.193&5.378&.408&$-103.6$\%\\
+R &.853&.966&2.190&5.391&.406&$-105.9$\%\\
+Q &.834&.976&2.229&5.216&.427&$-75.6$\%\\
+X &.538&.963&2.311&4.537&.509&$+6.8$\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+Matching both first reads raises $\rho$ to 0.509 [0.418, 0.756]. The low-state X correlation drops sharply and the trained slope itself decreases. On high IDs the median formal short error is 4.08 \uj\ for X and 1.69 \uj\ for S. In the low state X gives $G=-91.5$\%. A noisy first read can depress the fitted slope. Interpreting this entire change as a physical lag correction would be unjustified. On the 335 high IDs surviving J, comparing matched Q and J gives $r=0.941,\ \rho=0.463$ versus 0.921 and 0.449 for S and J.
+
+\subt{A conditional calculation with fixed delays}
+The inherited long midpoint represents the first three frames, about $1.5h$ after start. The nominal short midpoint is 6.45--6.51 s later. For a rate difference the collected signal between reads 1 and 3 occupies $[h,3h]$ in an ideal pixel clock. Use center $2h$ for that kernel, $h/2$ for the first read, and $5.5h$ for the ten-read slope. The cameras start about 0.65--0.71 s apart. Row timing and pipeline weighting remain approximate.
+
+As a sensitivity calculation only, interpolate measured S at its nominal midpoints, rejecting gaps above 75 s. Give both bands that same unit-scale driver. Average eight substeps per read interval. For a ten-read least-squares fit, normalized weights on increments $j=1,\ldots,9$ are $j(10-j)/165$. Also try uniform weights. Delay the long driver by exactly 0, 20 or 40 s. Reapply matching and low calibration to these constructed series.
+
+For H the synthetic high-state $\rho$ values are 0.992, 0.943 and 0.851 ($r=0.996,0.962,0.905$). Uniform weights change them by less than 0.001. The measured counterpart is 0.397 under this extra training mask. In window 41 alone the simulated B fractions are 0.839, 0.365 and $-0.034$. Near cancellation after detrending makes one slot extremely sensitive. The model starts with a smoothed noisy curve and cannot recover unresolved variability or constrain a unique delay.
+
+\ttl{9 \quad Do separate detector pixels agree?}
+\fig{.94}{06_scatter}{\textbf{Figure 6.} Identical April 7 two-minute residuals for H and the spatially separate outer four pixels O. Open circles are low, solid triangles high. The dashed line uses the high-test energy-weighted low calibration. The solid line fits the high residuals for description. Different ordinates reflect different aperture throughputs. Points in a window are dependent.}
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Long footprint & High $r$ & High $\bar K$ & High $\rho$ & $b_{f,H\!i}/b_{f,Lo}$ & Relative to H\\
+\midrule
+H, row 314 &.967&2076.6&.408&.574&1.000\\
+U, row 313 &.958&1241.9&.402&.567&.988 [0.907, 1.068]\\
+V, row 312 &.938&301.9&.459&.534&.930 [0.691, 1.275]\\
+O, outer &.859&97.9&.337&.419&.729 [0.543, 1.228]\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column divides each footprint's high-to-low residual slope ratio by H's using shared draws. Agreement is closest for U. These pair sums differ greatly in illumination and source sensitivity. A large response loss confined to H is hard to reconcile with U. A short-camera effect or a common long-camera artifact could affect every row.
+
+The main outer-aperture high $\rho$ is poorly determined on the other dates, 0.164 [$-1.070$, 0.508] and 0.620 [0.438, 1.225]. On April 7 it is 0.337 [0.264, 0.660]. The old validation failure still matters. A low-signal aperture can also give a noisy calibration denominator.
+
+\subt{How much does flag selection matter?}
+Requiring J removes six of the 16 bright April 7 windows. H's fraction rises from 0.408 to 0.488 on that subset. Replacing H by J there changes 0.488 to 0.450. Of 460 individually valid J measurements above 30,000 DN/s, 458 involve the repeated flag pattern. These readings provide a reset-sensitive comparison with explicit risk. They cannot validate all the highest peaks. The four-row comparison above was added after observing this loss.
+
+\ttl{10 \quad Field controls and a noise-only explanation}
+\subt{Compare the same IDs}
+Require both short and long field measurements including D and the inherited C1 aperture, then recompute every source and control residual on the resulting intersection. Entries below are high-state correlations. The long star F and the short star T sample different field locations.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Date & Slots / IDs & S with H & S with F & T with H & T with F\\
+\midrule
+March 21&2 / 69&.916&$-.135$&.062&$-.205$\\
+April 5&11 / 367&.914&.282&$-.104$&$-.205$\\
+April 7&16 / 525&.966&$-.044$&$-.007$&.046\\
+\bottomrule
+\end{tabular}
+\end{center}
+April 7 source $\bar K=2062$ \sq\ against $-3.43$ and $-0.28$ \sq\ for the two mixed controls. F drifts by roughly 15 \uj\ between windows 34 and 43. In window 41 alone T against H reaches $-0.830$ on the field set. Its T energy is only 0.074 \sq\ versus 298 for S. Large one-window correlations therefore deserve little weight. Removing the explicit S and H field corrections changes high $\rho$ to 0.410. Using the smaller 1.25-pixel short aperture gives 0.408. These tests leave local crowding and errors in the shared templates possible.
+
+\subt{A second-moment test added after inspection}
+Suppose $x=z+\epsilon_x$ and $y=bz+\epsilon_y$ after projection. With positive $b$ and mutually uncorrelated errors and signal, population second moments satisfy
+\[
+ {K\over E}\ \leq\ b\ \leq\ {F\over K}.
+\]
+Indeed $K=b\,\mathrm{Var}(z)$, while noise adds nonnegative energy to $E$ and $F$. On April 7 the sample ranges are [3.82, 5.24] at low counts and [2.19, 2.35] at high counts. The low lower edge minus the high upper edge is 1.47 [0.35, 2.11] from paired block draws. In March and on April 5 those gap intervals include zero. These moment ranges are diagnostics, not confidence limits. Correlated errors, selection on noisy counts, time offsets or intrinsic scatter tied to brightness violate the assumptions.
+
+Independent formal short errors account for 2.9\% of low and about 0.1\% of high residual energy on April 7. Subtracting that energy raises $b_f$ from 3.822 to 3.935 and 2.193 to 2.195. A hypothetical 20\% upward correction of all high H amplitudes gives $\rho=0.489$ and gain $-8.3$\%. Matching the transferred scale would need a factor 2.45. Matching just the low residual slope would need 1.74. These are required corrections, not measured detector errors.
+
+
+\ttl{11 \quad Does a separate bright episode help?}
+A two-state model gets no credit for fitting the test episode. For each high window use smooth changes in the other high episode on the same date. Keep the time exclusion and require at least two distinct training slots. March has only two usable high windows, one in each episode. It supplies no test of this model.
+\begin{center}\small
+\begin{tabular}{llrrrr}
+\toprule
+Date & Test windows & IDs & $\rho$ from low & Low $G$ & Other-high $G$\\
+\midrule
+April 5 &24, 26--29, 31&202&.582&42.8\%&71.6\%\\
+        &40--45&202&.837&75.6\%&75.2\%\\
+April 7 &25--26&67&.626&60.5\%&82.1\%\\
+        &31--44&465&.406&$-107.3$\%&$-3.4$\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first April 5 episode spans two scheduled high runs separated by slot 25. Slot 30 also fails completeness. Across April 5, replacing low calibration with the other episode increases gain from 53.7\% to 72.8\%. The paired improvement is 19.1 points [$-4.9$, 54.7]. April 7 improves from $-103.6$\% to $-1.5$\%, a difference of 102.0 points [$-10.4$, 215.2]. Respectively 2,424 and 4,479 of 10,000 paired draws are invalid. Small training sets often vanish from a block resample.
+
+The first April 7 episode has a smooth slope of 4.40. The second has 2.26. Training on the two short early slots still overpredicts the later, much brighter activity. The high-state correlation in each episode is near 0.97. A single scale for every bright state does not solve the problem.
+
+\subt{Influence of individual windows}
+Omitting window 41 from the April 7 main high sample leaves $r=0.970$, $\rho=0.410$ and gain $-99.9$\%. Omitting window 36 instead removes 48.2\% of absolute cross-product. This leaves $r=0.951$, $\rho=0.449$ and gain $-45.5$\%. That window starts around 11:45 UTC and contains 33 paired IDs. Its residuals are shown in Figure 5.
+
+The high-to-low contrast survives the loss of one window. Removing the \emph{entire} later episode leaves two windows, a fraction of 0.626 and positive gain. The sample contains only two high episodes per date, with three scheduled high runs on April 5. Neither block sampling nor adding pixels turns those episodes into new observing nights. The result supports state-sensitive calibration studies, with little evidence of a portable two-state correction.
+
+\subt{A published scale explains much of the discrepancy}
+A final descriptive check uses Yusef-Zadeh et al.\ (2025, Eq.\ 4 and Table 6 of the cited preprint). Their all-date bright-to-faint slope ratio is $2.02/3.70=0.546$. If relative throughput is constant, a multiplicative aperture conversion cancels in such a ratio. Multiply each low calibration by 0.546 for the high test only. On these same high IDs $G$ becomes 82.2\%, 82.2\% and 82.7\%. The April 7 conditional interval is [63.1, 93.6]\%. Its residual slope is still only 0.747 of this adjusted calibration.
+
+Their April 7 slope ratio $1.82/4.04=0.450$ is close to our smooth ratio 0.440. Applying it gives 92.4\% gain. This is a scale comparison chosen after inspection. Their thresholds and data reductions differ, their fits include these observations, and the intervals hold their coefficients fixed. It suggests an effect of an already reported size can account for the discrepancy. It supplies no independent validation of a fitted correction.
+
+\ttl{12 \quad A different observation on April 13, 2023}
+The MAST NIRCam F480M time-series search returned the three known fixed pointings for this target. This does not cover every imaging visit. I acquired program 2235 visit 02235001001, with 24 paired exposures from 06:03:49 to 12:33:00 UTC. Guiding and detector placement required a new extraction. It was selected for contemporaneous coverage before fitting the new dwell results. Its published activity was already known.
+
+\subt{Find the source from the surrounding stars}
+At the first of four dither positions the approximate header sky solution put the source at $(240.80,250.19)$ and $(475.79,475.61)$ on the two subarrays. Matching the surrounding field gives $(284.45,180.23)$ and $(497.63,441.33)$. The offsets are about 82 and 41 pixels. Apertures centered only on the header positions would sample the wrong stars.
+
+Rotate and scale 2024 templates using the local WCS transformation. High-pass filter the compressed images, mask the inner five pixels, maximize normalized field correlation, and refine the translation by least squares. Search the short CAL image and the long superbias-subtracted first-read field at each position. Peak scores span 0.830--0.902 and 0.678--0.750. A shared astrometric error is still possible. The short stamps were recentered before measuring the light curve.
+
+\subt{Use the native reads and cadence}
+Each SUB640 RAPID exposure has 19 integrations of ten groups, frame time 4.18584 s. Starts are 46.06 s apart within a dwell and paired nominal overlap exceeds 41.82 s. Keep the first 18 integrations in six consecutive triples, requiring two valid pairs per triple. A triple spans roughly 134 s including resets, with centers about 138 s apart. ID 19 remains in the curves, position template and dwell median. A dither boundary never lies inside a fit.
+
+Within position use a median scene and a clipped linear fit of both image gradients plus an offset on more than 400 background pixels, excluding the target and star neighborhoods. Require fitted shifts at most 0.20 pixel. Use radius 1.7, fixed static support and all selected pixels per ID. S has 9--10 pixels. Long L1 has nine except eight at position 3. Subtract a separate zero for each position. Individual changes are in aperture DN/s. The data do not supply a common level across positions or a common scale with 2024.
+
+Rank the six dwell medians of S separately at each position. Designate the two highest per position as higher activity (5, 6, 11, 20--24). Fit the smooth scale from the lower four at the same position, omitting the test if lower. Require two distinct training dwells. The ranks use measured emission and are conditional. They do not identify the same brightness threshold as in 2024.
+
+\ttl{13 \quad Shared structure on a fourth date}
+\fig{.96}{07_dither}{\textbf{Figure 7.} Upper panel, short pipeline rates and long first-read changes. Gray spans mark the eight higher-ranked dwells. Lines break at new pointings. Lower panel, contribution to the sum of absolute cross-products over \emph{all} 24 dwells. Dwell 6 contributes 53\% here and 85\% within the higher group.}
+
+The primary short rates are finite RATEINTS slopes with positive errors and flags zero or 4 (jump detected). A flagged slope may use surviving segments. Its exact contributing reads cannot be reconstructed from this flag. On the long side every target aperture has bit 2 in the pipeline DQ, including 432 of 456 with both bits 2 and 4. I used the actual early UNCAL reads instead of the compromised full-ramp long measurement.
+
+For each raw pixel subtract the superbias, evaluate the reference linearity polynomial, and use either the first value divided by frame time (L1) or the second minus first divided by frame time (L2). Reject nonpositive raw counts, values at or above 94\% of the saturation reference and bad reference masks. Allow only bits 2 and 4 in the accompanying long rate flags. The largest raw ratios to the saturation reference are 0.606 for read 1 and 0.910 through read 2. The first two reads are below this threshold, but missing group flags prevent certifying them free of jumps. Field subtraction is approximate. Neither a full detector pipeline nor flat-corrected point-source photometry is claimed.
+
+All 432 scored pairs give $r=0.890$ for S and L1. The lower 16 dwells give 0.884, the higher eight 0.897. Short star versus L1 reaches 0.425 in the higher subset. Requiring S flag zero leaves six complete lower dwells with 103 IDs and $r=0.861$, and \emph{no} higher dwells. This loss motivated the following raw short-camera comparison.
+
+\ttl{14 \quad Matched early reads on both cameras}
+For a post-inspection check I acquired the short raw cubes and their own superbias, linearity and saturation references. P1 and P2 repeat the first-read and next-increment calculation on the short detector. Its highest raw fractions are 0.216 and 0.254. Nominal starts differ by $-0.028$ to $+0.053$ s. A comparison of P2 and L2 therefore avoids the roughly 19 s offset of the nominal pipeline midpoint against L1. Pixel readout phase and shared field systematics remain uncertain.
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Pair & Lower $r$ & Higher $r$ & Higher $\rho$ [95\%] & Higher $G$ & $r$ omit 6$^*$\\
+\midrule
+S, L1&.884&.897&.804 [.469, 1.329]&78.8\%&.750\\
+S, L2&.874&.902&.763 [.462, 1.182] &76.5\%&.749\\
+P1, L1&.853&.897&.707 [.470, 1.097]&68.2\%&.682\\
+P2, L2&.905&.933&.777 [.567, 1.128]&82.0\%&.882\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small $^*$Remaining seven higher dwells. Each row uses the same 288 lower and 144 higher IDs. Raw short controls W1 with L1 and W2 with L2 give higher-state $r=0.056,0.069$.}
+\fig{.91}{08_matched}{\textbf{Figure 8.} Matched second increments in the higher group. Compare long residuals with the short target (filled) or short star (open), both scaled by the target's position-specific calibration. Dashed lines are equality. The axes change between panels.}
+
+Dwell 6 supplies 81\% of absolute P2--L2 cross-product. Omitting it still gives $\rho=0.735$ and gain 67.3\%. Resampling six successive four-position cycles with replacement and refitting all position slopes gives 95\% gain intervals of [$-31.3$, 86.3] for S--L1 and [14.2, 89.8] for P2--L2. There are 1,235 invalid higher-state fits in 10,000 draws. This date supports shared structure under different time weighting. The amplitude intervals include unity. A repeated April 7 deficit is unproven.
+
+
+\ttl{15 \quad What could produce a smaller slope?}
+An aperture response in band $j$ can be written schematically as
+\[
+ d_j(t)=a_j(t,F)\int k_{jt}(u)F_j(t+u)\,du+B_j(t)+\epsilon_j(t).
+\]
+Here $a_j$ includes throughput and any uncorrected count response, $k$ is a normalized exposure kernel, and $B_j$ is local field contamination. For small synchronous perturbations at fixed throughput and similar time weighting, the local slope is approximately $(a_L/a_S)\,dF_L/dF_S$. A constant background cancels. A moving blend, changing gain or time-dependent physical spectrum need not cancel. This is why the aperture slope alone cannot yield $F_L/F_S$.
+
+\subt{Reading the evidence}
+The amplitude change extends to spatially separate long pixels and to a second estimator using later increments. Large jump-related losses explain why the earlier sample was unrepresentative. On shared IDs the difference between first and later reads is smaller than the full state contrast. Time weighting can reverse the sign of a single-window score. It does much less to the pooled bright-state slope. Neither independent additive noise nor removing the measured field correction reconciles the low and high April 7 scales.
+
+A shared change in camera response, persistence following high illumination, changing PSF wings or a short-camera response error is still possible. A field star is not an equally bright artificial source at the target position. The historical response check does not bound these errors in the bright regime. The available data do not identify a percentage of the discrepancy that must be intrinsic.
+
+In ordinary synchrotron emission a relative increase of the higher-energy electrons can boost the shorter wavelength more strongly. This would lower the long-on-short incremental slope. Cooling, changing optical depth or superposition of events with different colors and delays can also change a local derivative. Orbital modulation of a curved spectrum can move the observed bands across that curvature. Two aperture signals cannot distinguish those mechanisms. A single power law of fixed shape varying only in normalization would need substantial measurement or timing effects to account for these results. No separate emitting population, unique cooling time, carrier phase, echo or gravitational memory is inferred.
+
+\subt{The next useful observation}
+Reserve another bright fixed pointing with low emission on both sides. Obtain contemporaneous short and long ramps with a read mode that retains clean later differences at the expected peak. Measure a stable, comparably illuminated star through the same count range or use separate detector response calibration. Fit the low-state scale once, then compare matched early and later slopes across several distinct transitions. The decisive comparison is whether a smooth slope drop repeats on independently calibrated bright episodes.
+
+\ttl{16 \quad Reproduction, limits and credit}
+\subt{Numerical record}
+The standalone release contains 5,356 paired integration records, including rejected and unscored measurements. It starts from the Stage 51 observations plus new archive cutouts. For example, select 2024-04-07, sample \texttt{main}, $x=\mathrm{S}$, $y=\mathrm{H}$ and subset \texttt{high} in \texttt{Stage52\_Results.csv}. In \texttt{results/windows.csv}, sum $K$ and the two energies over the corresponding used high slots. In \texttt{results/cells.csv} each set of six signed residuals supplies those products. The 2023 tables carry a 23 suffix. Exposure-level selectors begin with \texttt{take\_}.
+
+Direct polynomial fits from the light curves checked 4,426 pair-window records across selected samples. The maximum absolute discrepancy in cross-product or energy divided by one plus its absolute value was below $2\times10^{-13}$. These are code consistency checks. No independent student reproduction or external peer review of Stage 52 has occurred.
+
+\subt{Errors and evidence classes}
+For independent per-integration variances, cell-mean variances are sums divided by squared cell counts. The expected residual noise energy is $\mathrm{tr}(P\,\mathrm{diag}(\sigma_c^2))/3$. Formal errors include available photon and read terms or pipeline ERR. The first-read calculation uses a CDS-scale read term as a proxy. No formal error is assigned to the custom 2023 raw sums. Position errors, reset behavior and covariance between pixels or fitted backgrounds are not captured by those diagonal variances. Block intervals and systematic stress tests answer different questions.
+
+The measured data comprise the four visits described here. Time-shifted driver calculations and multiplicative scale changes are conditional experiments only. The astrophysical explanations are hypotheses. All new analyses are exploratory, including the change of detector estimator and the additional April 13 read comparison.
+
+\subt{Sources and attribution}
+{\small
+F. Yusef-Zadeh et al.\ (2025), \emph{ApJL} 980, L35, \href{https://doi.org/10.3847/2041-8213/ada88b}{doi:10.3847/2041-8213/ada88b}. See \href{https://arxiv.org/html/2501.04096v1}{the open paper} for the observing log, guidance issues, flux relations and lags. Data context at \href{https://doi.org/10.17909/0z7e-gf46}{doi:10.17909/0z7e-gf46}.
+
+NASA/ESA/CSA JWST, programs 2235 and 3559. Original observations and published reductions by the source team. Archive and pipeline products from STScI, operated by AURA for NASA. See \href{https://mast.stsci.edu/}{MAST}, \href{https://jwst-crds.stsci.edu/}{CRDS} and the \href{https://jwst-pipeline.readthedocs.io/en/stable/jwst/ramp_fitting/description.html}{STScI ramp-fitting documentation}. The accompanying provenance file identifies individual products, reference arrays and retrieval ranges.
+
+Thomas McCurley directed this project. OpenAI Codex performed the supplementary archive retrieval, custom photometry, mathematical analysis, software checks, visualization and writing. The supplied Stage 51 review concerns prior results. The observing team has not endorsed these interpretations.}
+\end{document}
+
