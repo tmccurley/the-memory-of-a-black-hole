@@ -40,4 +40,4 @@ The [original JWST observations](https://doi.org/10.17909/0z7e-gf46) are credite
 
 The [earlier synthesis](archive/) is a historical record. The [technical note](analysis_notes/Forecasting.md) preserves the negative forecasting result and the separate Spitzer comparison. The [verification record](verification/) explains which calculations were repeated and which inputs were inherited.
 
-**Author review copy.** Research used AI assistance in mathematical and computational work, interpretation and drafting. The manuscripts document the contributions. [Human checks](release/review.csv) remain open. The repository contains third-party products and historical copies. Complete the [release review](release/) before public distribution. No project DOI or blanket license is claimed.
+**Author review copy.** Research used AI assistance in mathematical and computational work, interpretation and drafting. The manuscripts document the contributions. The repository contains third-party products and historical copies. Complete the [release review](release/) before public distribution. No project DOI or blanket license is claimed.
