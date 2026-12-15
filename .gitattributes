@@ -1,0 +1,6 @@
+# The verification manifests cover the delivered bytes, including historical data tables.
+* -text
+*.pdf binary
+*.npz binary
+*.npy binary
+*.zip binary
